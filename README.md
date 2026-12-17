@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="apps/web/public/assets/imgs/primary-logo-white.png" alt="Kureator Logo" width="140" />
+<img src="apps/web/public/assets/imgs/primary-logo-white.png" alt="Kureator Logo" width="250" />
 
 # Kureator
 
