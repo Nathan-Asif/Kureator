@@ -4,12 +4,28 @@ Python FastAPI backend organized around modular domain boundaries, run natively 
 
 ## Entry Point & Structure
 
-- `app/main.py` — `create_app()` factory and `app` ASGI entry point with CORS for local Next.js (`http://localhost:3000`)
-- `app/api/v1/router.py` — Versioned `/api/v1` router (currently implements `GET /api/v1/health`)
+- `app/main.py` — `create_app()` factory and `app` ASGI entry point with CORS and structured `ApiError` handling
+- `app/api/v1/router.py` — Versioned `/api/v1` router (`GET /health`, `POST /media`, `GET /media`, `GET /media/{media_id}`, `GET /jobs/{job_id}`)
 - `app/core/config.py` — Environment-based `Settings` (`.env`)
-- `app/core/database.py` — Lazy PostgreSQL SQLAlchemy engine/session setup (no migrations yet)
-- `app/core/storage.py` — `StorageProvider` boundary + `LocalFilesystemStorage`
+- `app/core/database.py` — Lazy PostgreSQL SQLAlchemy 2.x engine/session setup (`postgresql+psycopg://`)
+- `app/core/auth.py` — Temporary development-only identity guard (`ALLOW_DEV_IDENTITY`, `DEV_WORKSPACE_ID`, `DEV_USER_ID`)
+- `app/core/storage.py` — `StorageProvider` boundary + `LocalFilesystemStorage` (streaming upload, UUID keys, path traversal & size/format checks)
 - `app/core/jobs.py` — `JobDispatcher` boundary + `PythonBackgroundJobDispatcher`
+- `app/modules/media/` — `Media` & `ProcessingJob` SQLAlchemy models, FFprobe inspection service, schemas, service, and router
+- `alembic/` — Database migrations targeting `DATABASE_URL`
+
+## Database Migrations (Manual)
+
+```powershell
+cd services/api
+.\.venv\Scripts\Activate.ps1
+alembic current
+alembic upgrade head
+```
+
+## Temporary Development Identity
+
+Authentication is not yet implemented. Media and job endpoints are restricted to `APP_ENV=development` with `ALLOW_DEV_IDENTITY=true` and explicit `DEV_WORKSPACE_ID` / `DEV_USER_ID` UUIDs in `.env`. `X-Workspace-Id` is never trusted as proof of authentication.
 
 ## Domain Modules (`app/modules/`)
 

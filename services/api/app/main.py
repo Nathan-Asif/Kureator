@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import api_v1_router
 from app.core.config import get_settings
+from app.core.errors import ApiError, api_error_handler
 
 
 def create_app() -> FastAPI:
@@ -23,6 +24,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    application.add_exception_handler(ApiError, api_error_handler)
     application.include_router(api_v1_router)
     return application
 
