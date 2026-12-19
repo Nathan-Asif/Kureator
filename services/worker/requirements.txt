@@ -1,0 +1,7 @@
+# Kureator Worker Python dependencies (install inside worker or shared venv)
+# Also requires host FFmpeg/FFprobe on PATH for media decoding.
+faster-whisper>=1.1.0,<2.0.0
+sqlalchemy>=2.0.36,<3.0.0
+psycopg[binary]>=3.2.0,<4.0.0
+pydantic-settings>=2.6.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0

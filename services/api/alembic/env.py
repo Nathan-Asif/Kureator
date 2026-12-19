@@ -5,6 +5,7 @@ from sqlalchemy import engine_from_config, pool
 
 from app.core.config import get_settings
 from app.core.database import Base, normalize_database_url
+from app.modules.highlights import models as _highlights_models  # noqa: F401
 from app.modules.media import models as _media_models  # noqa: F401
 
 config = context.config

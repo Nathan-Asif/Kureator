@@ -51,7 +51,8 @@
   - `M0-01` & `M0-02A`: Modular monorepo structure, Docker-free native architecture, official logo assets, `docs/`, `.gitignore`, `README.md`, and `context.md`.
   - `M0-02B`: OpenAPI 3.1 contract (`packages/contracts/openapi/kureator-api-v1.yaml`), FastAPI skeleton (`services/api/app/main.py`, `GET /api/v1/health`, PostgreSQL config, `StorageProvider` / `JobDispatcher` boundaries, `requirements.txt`, `.env.example`), and Next.js App Router shell (`apps/web/src/app/page.tsx`, coral-to-rose theme tokens, `src/lib/api-client.ts`, `package.json`, `.env.example`).
   - `M1-01`: Media ingestion, PostgreSQL persistence, and synchronous FFprobe inspection (`services/api/app/modules/media/`, `services/api/app/core/storage.py`, `services/api/app/core/auth.py`, `services/api/app/core/errors.py`, Alembic setup + `0001_initial_media_and_jobs.py`, aligned `packages/contracts/openapi/kureator-api-v1.yaml`, and unit tests in `services/api/tests/`). Protected endpoints require `APP_ENV=development` + `ALLOW_DEV_IDENTITY=true` + `DEV_WORKSPACE_ID` + `DEV_USER_ID` until auth is implemented.
-- **Pending:** Manual migration execution & runtime verification for M1-01, auth/workspaces, Faster-Whisper transcription & highlight baseline (M2), and clip rendering + ML training (M3).
+  - `M2-01` (code complete, pending manual runtime verification): Faster-Whisper transcription & deterministic baseline highlight ranking (`services/worker/worker/`, `services/api/app/modules/highlights/`, Alembic `0002_transcripts_and_highlights.py`, extended `packages/contracts/openapi/kureator-api-v1.yaml`, and unit tests in `services/api/tests/test_highlights_api.py` and `services/worker/tests/test_transcription_and_highlights.py`).
+- **Pending:** Manual migration execution (`alembic upgrade head`) & runtime verification for M1-01 + M2-01 (API + native worker + Faster-Whisper), auth/workspaces, and clip rendering + ML training (M3).
 
 ## 8. Antigravity Operating Restrictions
 - Do not install dependencies, download model weights, start/stop servers, or run live browser tests unless explicitly instructed by the task.
@@ -59,4 +60,4 @@
 - Do not modify or replace the official Kureator logos.
 
 ## 9. Next Recommended Task
-- **Manual Verification & M2-01:** Install `alembic` and `python-multipart` in `services/api/.venv`, apply `alembic upgrade head` against Supabase Session Pooler, manually test `POST /api/v1/media` → `GET /api/v1/media` → `GET /api/v1/jobs/{job_id}`, then proceed to **M2-01** (Faster-Whisper transcription & background worker pipeline).
+- **Manual Verification for M2-01:** Install `services/worker/requirements.txt`, run `alembic upgrade head`, start FastAPI + native worker (`python -m worker.runner`), and manually verify `POST /api/v1/media/{media_id}/transcribe` → `GET /api/v1/jobs/{job_id}` → `GET /api/v1/media/{media_id}/transcript` → `GET /api/v1/media/{media_id}/highlights`, then proceed to **M3** (FFmpeg clip export & XGBoost `HighlightRanker v1`).

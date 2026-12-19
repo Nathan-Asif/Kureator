@@ -4,16 +4,19 @@ info:
   version: 1.0.0
   description: |
     Kureator control-plane REST API (v1).
-    Implemented in M0-02B + M1-01:
+    Implemented in M0-02B + M1-01 + M2-01:
       - `GET /api/v1/health`
       - `POST /api/v1/media` (multipart upload + synchronous FFprobe inspection)
       - `GET /api/v1/media` (workspace-scoped paginated list)
       - `GET /api/v1/media/{media_id}`
       - `GET /api/v1/jobs/{job_id}`
-    Note: Authentication is not yet implemented. Protected M1-01 endpoints are restricted
+      - `POST /api/v1/media/{media_id}/transcribe` (queue Faster-Whisper + baseline highlight job)
+      - `GET /api/v1/media/{media_id}/transcript` (transcript status & timestamped segments)
+      - `GET /api/v1/media/{media_id}/highlights` (ranked baseline highlight candidates)
+    Note: Authentication is not yet implemented. Protected M1-01/M2-01 endpoints are restricted
     to configured local development mode (`ALLOW_DEV_IDENTITY=true` with `DEV_WORKSPACE_ID`
     and `DEV_USER_ID`) and reject requests outside `development` mode.
-    Highlight and clip endpoints remain contract-only definitions for M2+ implementation.
+    Clip endpoints remain contract-only definitions for M3+ implementation.
 servers:
   - url: http://localhost:8000
     description: Local native FastAPI development server
@@ -168,11 +171,72 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
 
+  /api/v1/media/{media_id}/transcribe:
+    post:
+      tags: [Highlights]
+      summary: Queue transcription and baseline highlight analysis
+      description: |
+        Implemented in M2-01 (development-only until authentication is added).
+        Queues an asynchronous `media.transcribe_and_highlight` job in PostgreSQL for
+        Faster-Whisper transcription and deterministic baseline highlight ranking.
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceIdHeader"
+        - $ref: "#/components/parameters/MediaIdPath"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TranscribeRequest"
+      responses:
+        "202":
+          description: Transcription and highlight job queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TranscribeJobAccepted"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+
+  /api/v1/media/{media_id}/transcript:
+    get:
+      tags: [Highlights]
+      summary: Get media transcript and timestamped segments
+      description: |
+        Implemented in M2-01 (development-only until authentication is added).
+        Returns transcription status, detected language, full text, and ordered segments.
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceIdHeader"
+        - $ref: "#/components/parameters/MediaIdPath"
+      responses:
+        "200":
+          description: Transcript and segments
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TranscriptResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
   /api/v1/media/{media_id}/highlights:
     get:
       tags: [Highlights]
-      summary: List ranked highlights for a media asset (contract-only)
-      description: Contract-only. Returns paginated highlight candidates scored by HighlightRanker v1 / Kureator Vision v1.
+      summary: List ranked highlights for a media asset
+      description: |
+        Implemented in M2-01 (development-only until authentication is added).
+        Returns paginated highlight candidates scored by the deterministic baseline ranker.
       parameters:
         - $ref: "#/components/parameters/WorkspaceIdHeader"
         - $ref: "#/components/parameters/MediaIdPath"
@@ -288,6 +352,12 @@ components:
             $ref: "#/components/schemas/ErrorResponse"
     NotFound:
       description: Requested resource was not found in this workspace
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Conflict:
+      description: Conflicting active job or existing transcript
       content:
         application/json:
           schema:
@@ -533,16 +603,108 @@ components:
           type: [string, "null"]
           format: date-time
 
+    TranscribeRequest:
+      type: object
+      properties:
+        force:
+          type: boolean
+          default: false
+
+    TranscribeJobAccepted:
+      type: object
+      required: [media_id, job]
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        job:
+          $ref: "#/components/schemas/JobStatus"
+
+    TranscriptStatus:
+      type: string
+      enum: [pending, processing, ready, failed]
+
+    TranscriptSegmentItem:
+      type: object
+      required: [id, transcript_id, sequence_number, start_seconds, end_seconds, text]
+      properties:
+        id:
+          type: string
+          format: uuid
+        transcript_id:
+          type: string
+          format: uuid
+        sequence_number:
+          type: integer
+          minimum: 0
+        start_seconds:
+          type: number
+          format: float
+          minimum: 0
+        end_seconds:
+          type: number
+          format: float
+          minimum: 0
+        text:
+          type: string
+
+    TranscriptResponse:
+      type: object
+      required:
+        - id
+        - media_id
+        - workspace_id
+        - full_text
+        - status
+        - created_at
+        - updated_at
+        - segments
+      properties:
+        id:
+          type: string
+          format: uuid
+        media_id:
+          type: string
+          format: uuid
+        workspace_id:
+          type: string
+          format: uuid
+        language:
+          type: [string, "null"]
+        full_text:
+          type: string
+        model_size:
+          type: [string, "null"]
+        status:
+          $ref: "#/components/schemas/TranscriptStatus"
+        error_message:
+          type: [string, "null"]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        segments:
+          type: array
+          items:
+            $ref: "#/components/schemas/TranscriptSegmentItem"
+
     HighlightCandidate:
       type: object
       required:
         - id
         - workspace_id
         - media_id
-        - start_ms
-        - end_ms
-        - rank_score
+        - start_seconds
+        - end_seconds
+        - score
+        - rank
+        - explanation
+        - scoring_method
+        - features_json
         - created_at
+        - updated_at
       properties:
         id:
           type: string
@@ -553,21 +715,34 @@ components:
         media_id:
           type: string
           format: uuid
-        start_ms:
-          type: integer
-          minimum: 0
-        end_ms:
-          type: integer
-          minimum: 1
-        rank_score:
+        start_seconds:
           type: number
           format: float
-        model_version:
-          type: [string, "null"]
-          example: highlight_ranker_v1
-        rationale:
-          type: [string, "null"]
+          minimum: 0
+        end_seconds:
+          type: number
+          format: float
+          exclusiveMinimum: 0
+        score:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+        rank:
+          type: integer
+          minimum: 1
+        explanation:
+          type: string
+        scoring_method:
+          type: string
+          example: baseline_heuristic_v1
+        features_json:
+          type: object
+          additionalProperties: true
         created_at:
+          type: string
+          format: date-time
+        updated_at:
           type: string
           format: date-time
 

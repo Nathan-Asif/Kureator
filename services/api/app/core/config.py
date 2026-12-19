@@ -30,6 +30,28 @@ class Settings(BaseSettings):
     ffprobe_path: str = "ffprobe"
     ffprobe_timeout_seconds: int = 30
 
+    # Faster-Whisper transcription settings (M2-01)
+    whisper_model_size: str = "base"
+    whisper_device: str = "cpu"
+    whisper_compute_type: str = "int8"
+    whisper_language: str | None = None
+    whisper_beam_size: int = 5
+    whisper_vad_filter: bool = True
+
+    # Native background worker settings (M2-01)
+    worker_poll_interval_seconds: float = 2.0
+
+    # Baseline highlight ranking settings (M2-01)
+    highlight_window_seconds: float = 30.0
+    highlight_stride_seconds: float = 10.0
+    highlight_min_duration_seconds: float = 8.0
+    highlight_max_overlap_ratio: float = 0.4
+    highlight_max_candidates: int = 10
+    highlight_weight_speech_density: float = 0.30
+    highlight_weight_keyword_signals: float = 0.25
+    highlight_weight_question_hook: float = 0.25
+    highlight_weight_sentence_completeness: float = 0.20
+
     # Temporary development-only identity (disabled by default; never valid outside development)
     allow_dev_identity: bool = False
     dev_workspace_id: UUID | None = None
@@ -42,7 +64,7 @@ class Settings(BaseSettings):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
         return value
 
-    @field_validator("dev_workspace_id", "dev_user_id", mode="before")
+    @field_validator("dev_workspace_id", "dev_user_id", "whisper_language", mode="before")
     @classmethod
     def empty_str_to_none(cls, value: str | UUID | None) -> str | UUID | None:
         if isinstance(value, str) and not value.strip():
