@@ -1,14 +1,18 @@
 <div align="center">
 
-<img src="apps/web/public/assets/imgs/primary-logo-white.png" alt="Kureator Logo" width="250" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="apps/web/public/assets/imgs/primary-logo-white.png" />
+  <source media="(prefers-color-scheme: light)" srcset="apps/web/public/assets/imgs/primary-logo-black.png" />
+  <img src="apps/web/public/assets/imgs/primary-logo-black.png" alt="Kureator Logo" width="220" />
+</picture>
 
 # Kureator
 
 **Agentic AI-Powered Creator Automation and Livestream Intelligence SaaS**
 
-![Status](https://img.shields.io/badge/Status-M0--01%20Foundation-blue)
+![Status](https://img.shields.io/badge/Status-M0--02A%20Docker--Free%20Architecture-blue)
 ![Scope](https://img.shields.io/badge/Scope-7--Day%20Academic%20MVP-informational)
-![Architecture](https://img.shields.io/badge/Architecture-Modular%20Monorepo-slate)
+![Dev](https://img.shields.io/badge/Dev-Native%20Local%20Stack-slate)
 
 </div>
 
@@ -33,7 +37,7 @@ research → create → upload → transcribe → analyze → clip → publish
 1. **Research** — Identify topic angles, audience signals, and stream hooks.
 2. **Create** — Draft outlines, talking points, and stream production plans.
 3. **Upload** — Ingest recorded videos or livestream VODs into a creator workspace.
-4. **Transcribe** — Generate timestamped speech-to-text transcripts via worker pipelines.
+4. **Transcribe** — Generate timestamped speech-to-text transcripts via background worker pipelines.
 5. **Analyze** — Score multimodal segments using Kureator Vision v1 and HighlightRanker v1.
 6. **Clip** — Cut, reframe, and review high-scoring highlight candidates.
 7. **Publish** — Export clips and push metadata to connected creator platforms.
@@ -48,7 +52,7 @@ Both `apps/web` and `services/api` share aligned domain boundaries:
 | --- | --- |
 | **Auth** | User authentication, session management, and access control |
 | **Workspaces** | Multi-tenant creator workspaces and team boundaries |
-| **Media** | Video/VOD upload, storage tracking, and transcript management |
+| **Media** | Video/VOD upload, local storage tracking, and transcript management |
 | **Highlights** | Multimodal highlight candidate detection and ranking review |
 | **Clips** | Clip trimming, rendering queue, and export management |
 | **Kuro** | Centralized AI assistant interface and agentic task orchestration |
@@ -59,16 +63,16 @@ Both `apps/web` and `services/api` share aligned domain boundaries:
 
 ## Kuro: Centralized AI Assistant & LangGraph Roles
 
-**Kuro** acts as the single conversational and orchestration layer across the workspace. Instead of exposing isolated AI buttons per page, Kuro routes user intent through a **LangGraph** state graph composed of **six logical agent roles**:
+**Kuro** acts as the single conversational and orchestration layer across the workspace. Instead of exposing isolated AI buttons per page, Kuro routes user intent through a **LangGraph** state graph composed of **six logical agent roles** (one supervisor and five specialists):
 
 | Agent Role | Responsibility |
 | --- | --- |
-| **1. Research & Trend Agent** | Gathers topic context, audience angles, and content briefs |
-| **2. Script & Creation Agent** | Drafts stream outlines, hooks, and creator scripts |
-| **3. Ingestion & Transcription Agent** | Coordinates media intake and timestamped transcription jobs |
-| **4. Highlight & Vision Analysis Agent** | Combines visual detections and transcript/audio cues to score segments |
-| **5. Clipping & Packaging Agent** | Proposes clip boundaries, titles, captions, and export presets |
-| **6. Publishing & Analytics Agent** | Prepares platform metadata and summarizes post-publish performance |
+| **1. Supervisor / Orchestrator** | Intent parsing, task planning, delegation, permission and budget checks |
+| **2. Content Planner** | Trend research, creator-fit, keyword clusters, briefs, and production plans |
+| **3. Clip Analyst** | Transcript interpretation, candidate features, HighlightRanker & Vision scoring |
+| **4. Publishing Assistant** | Platform metadata, captions, packaging, and publishing workflow preparation |
+| **5. Livestream Assistant** | Live stream cues, session intelligence, and real-time creator support |
+| **6. Analytics Assistant** | Creator performance summaries and post-publish engagement insights |
 
 ---
 
@@ -77,24 +81,28 @@ Both `apps/web` and `services/api` share aligned domain boundaries:
 Kureator pairs LLM-based agent orchestration with two dedicated ML models under `ml/`:
 
 1. **XGBoost HighlightRanker v1** (`ml/highlight_ranker/`)
-   - Tabular ranking model that scores candidate stream segments using multimodal features (audio energy, transcript cues, and visual event signals).
+   - Tabular ranking model trained locally to score candidate stream segments using multimodal features (audio energy, transcript cues, and visual event signals).
 2. **Fine-Tuned Specialist Kureator Vision v1** (`ml/kureator_vision/`)
-   - Specialist visual detector fine-tuned to recognize high-signal visual events in creator videos and livestreams.
+   - Specialist visual detector fine-tuned locally or on Google Colab to recognize high-signal visual events in creator videos and livestreams.
 
 Dataset provenance and train/validation/test splits are tracked in `ml/datasets/manifests/`.
 
 ---
 
-## Technology Stack
+## Technology Stack (Native Local Development)
+
+Kureator runs **natively without Docker** for rapid 7-day academic MVP iteration, while keeping clean interfaces so local storage and background workers can be swapped for cloud object storage and Redis/Celery later.
 
 | Layer | Planned Stack |
 | --- | --- |
-| **Frontend** | Next.js, TypeScript |
-| **Backend API** | Python, FastAPI |
-| **Async Workers** | Celery, FFmpeg media pipelines |
+| **Frontend** | Next.js + TypeScript via Node.js |
+| **Backend API** | Python FastAPI via virtual environment (`venv`) and Uvicorn |
+| **Database** | PostgreSQL (local installation or hosted) |
+| **Media & Storage** | Host FFmpeg + local filesystem storage (behind a storage interface) |
+| **Background Worker** | Python background worker initially (Redis/Celery deferred behind a queue interface) |
 | **Agent Orchestration** | LangGraph (Kuro) |
-| **Custom ML** | XGBoost (`HighlightRanker v1`), Vision fine-tuning (`Kureator Vision v1`) |
-| **Contracts & Infra** | OpenAPI (`packages/contracts`), Docker (`infra/docker`) |
+| **Custom ML** | XGBoost locally (`HighlightRanker v1`), Vision fine-tuning locally or on Google Colab (`Kureator Vision v1`) |
+| **Contracts** | OpenAPI (`packages/contracts`) |
 
 ---
 
@@ -105,8 +113,10 @@ flowchart LR
     User["Creator / Team"] --> Web["Next.js Frontend (apps/web)"]
     Web --> API["FastAPI Control Plane (services/api)"]
     API --> Kuro["Kuro LangGraph Orchestrator"]
-    API --> Worker["Celery Workers (services/worker)"]
-    Worker --> Pipelines["FFmpeg & Media Pipelines"]
+    API --> DB["PostgreSQL (Local or Hosted)"]
+    API --> Storage["Local Filesystem Storage (Swappable Interface)"]
+    API --> Worker["Python Background Worker (services/worker)"]
+    Worker --> FFmpeg["Host FFmpeg & Media Pipelines"]
     Worker --> Vision["Kureator Vision v1"]
     Worker --> Ranker["XGBoost HighlightRanker v1"]
     Kuro --> API
@@ -121,13 +131,11 @@ Kureator/
 ├── .github/workflows/       # Future CI/CD workflows
 ├── apps/
 │   └── web/                 # Next.js / TypeScript frontend
-│       ├── public/assets/   # Official Kureator brand assets
+│       ├── public/assets/   # Official Kureator brand assets (imgs/)
 │       └── src/
 │           ├── app/         # Next.js App Router
 │           └── modules/     # Feature modules (auth, workspaces, media, highlights, clips, kuro, analytics, integrations)
-├── docs/                    # Architecture, API, and ML documentation
-├── infra/
-│   └── docker/              # Local development infrastructure
+├── docs/                    # PRD, work plan, architecture, API, and ML documentation
 ├── ml/
 │   ├── datasets/manifests/  # Dataset provenance and split manifests
 │   ├── highlight_ranker/    # XGBoost HighlightRanker v1 (features, training, eval)
@@ -136,7 +144,7 @@ Kureator/
 │   └── contracts/           # Shared OpenAPI / API contracts
 ├── services/
 │   ├── api/                 # FastAPI backend (app/core, app/modules/*)
-│   └── worker/              # Celery tasks and media pipelines
+│   └── worker/              # Python background worker and FFmpeg media pipelines
 ├── tests/                   # Shared test fixtures and integration scaffolding
 ├── context.md               # Concise project context for AI-assisted development
 └── README.md                # Project overview and architecture guide
@@ -151,19 +159,19 @@ Kureator/
 | **Core Flow** | End-to-end upload → transcribe → analyze → clip demo | Full 7-stage automation with live stream ingestion |
 | **Kuro** | Core LangGraph routing across the 6 logical roles | Persistent multi-session memory and autonomous scheduling |
 | **ML Models** | Baseline `HighlightRanker v1` & `Kureator Vision v1` evaluation | Continuous active learning and per-creator personalization |
-| **Platform** | Single-node Docker dev setup & core workspace auth | Multi-region scaling, billing, and full OAuth publishing |
+| **Platform** | Native local dev (Node.js, Python venv, local/hosted PostgreSQL, local storage, Python worker) | S3-compatible object storage, Redis/Celery, multi-region scaling, and OAuth publishing |
 
 ---
 
 ## Development Status & Roadmap
 
-> **Current Phase:** `M0-01` — Modular Repository Architecture, README & Brand Foundation.
+> **Current Phase:** `M0-02A` — Docker-Free Development Architecture & Brand Alignment.
 > No application code, database migrations, model weights, or runtime services are implemented yet.
 
-- **M0-01 (Current):** Monorepo structure, documentation, `context.md`, and module boundaries.
-- **M1:** Core infrastructure (`infra/docker`), OpenAPI contracts, FastAPI skeleton, and Next.js shell.
-- **M2:** Media upload, Celery transcription/media pipelines, and dataset manifests.
-- **M3:** `Kureator Vision v1` and `HighlightRanker v1` training & offline evaluation.
+- **M0-01 / M0-02A (Current):** Monorepo structure, native Docker-free architecture, official logo assets, `docs/`, and `context.md`.
+- **M1:** OpenAPI contracts (`packages/contracts`), FastAPI + Uvicorn skeleton, PostgreSQL connection, and Next.js shell.
+- **M2:** Media upload to local storage, host FFmpeg + Python background worker transcription pipelines, and dataset manifests.
+- **M3:** `Kureator Vision v1` (local/Colab) and `HighlightRanker v1` (local XGBoost) training & offline evaluation.
 - **M4:** Kuro LangGraph orchestration, clip generation, and end-to-end MVP evaluation.
 
 ---
@@ -183,14 +191,14 @@ To support parallel development across team members without merge conflicts:
 
 ## Setup
 
-> **Status: Pending** — Dependency manifests, Docker Compose configurations, and startup scripts have not been added yet.
+> **Status: Pending** — Dependency manifests (`package.json`, `requirements.txt` / `pyproject.toml`), environment templates, and startup scripts have not been added yet.
 
-Planned local setup steps (to be populated in upcoming milestones):
+Planned native local setup prerequisites and steps (to be populated in upcoming milestones):
 
-- `infra/docker/` — Start local backing services *(pending)*
-- `services/api/` — Install Python dependencies and run FastAPI *(pending)*
-- `services/worker/` — Start Celery worker process *(pending)*
-- `apps/web/` — Install Node dependencies and run Next.js dev server *(pending)*
+- **Prerequisites:** Node.js, Python (3.11+ with `venv`), PostgreSQL (local or hosted), and FFmpeg installed on the host `PATH`.
+- `services/api/` — Create Python `venv`, install dependencies, configure `.env`, and run Uvicorn *(pending)*
+- `services/worker/` — Start native Python background worker process *(pending)*
+- `apps/web/` — Install Node dependencies (`npm install`) and run Next.js dev server *(pending)*
 
 ---
 

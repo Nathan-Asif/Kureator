@@ -1,6 +1,6 @@
 # Kureator Web (`apps/web`)
 
-Next.js / TypeScript frontend for Kureator.
+Next.js / TypeScript frontend for Kureator, run natively via Node.js.
 
 ## Feature Modules (`src/modules/`)
 
@@ -13,6 +13,8 @@ Next.js / TypeScript frontend for Kureator.
 - `analytics/` — Creator performance and engagement metrics
 - `integrations/` — External platform connections (e.g., YouTube, Twitch)
 
-## Assets
+## Brand Assets
 
-The official Kureator logo belongs in `apps/web/public/assets/imgs/`.
+Official Kureator logo assets are located in `apps/web/public/assets/imgs/`:
+- `primary-logo-black.png` / `primary-logo-white.png`
+- `secondary-logo-black.png` / `secondary-logo-white.png`

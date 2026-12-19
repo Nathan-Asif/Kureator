@@ -1,9 +1,51 @@
-docs/
-docs/Kreator_Complete_PRD_v1_0.pdf
-docs/Kreator_Complete_PRD_v1_0.md
-docs/Kureator_Modular_Development_Work_Plan_AI_Only.pdf
-docs/Kureator_Modular_Development_Work_Plan_AI_Only.md
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 
-apps/web/public/assets/imgs/logos.zip
-apps/web/public/assets/imgs/old/
-apps/web/public/assets/imgs/old/*
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+npm-debug.log*
+
+# Model Weights & Checkpoints
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.bin
+*.ckpt
+*.xgb
+*.ubj
+
+# Datasets & Training Artifacts (keep ml/datasets/manifests/ tracked)
+ml/datasets/raw/
+ml/datasets/processed/
+ml/artifacts/
+
+# Local Media Storage & Generated Media
+storage/
+uploads/
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.wav
+*.mp3
+*.aac
+
+# OS & Editor
+.DS_Store
+Thumbs.db

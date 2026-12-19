@@ -5,45 +5,55 @@
 - **Scope:** 7-day academic AI semester-project MVP (not a production SaaS deployment).
 - **Workflow:** `research → create → upload → transcribe → analyze → clip → publish`
 
-## 2. Core Stack & Repository Boundaries
-- `apps/web/` — Next.js / TypeScript frontend, organized by product module under `src/modules/`
-- `services/api/` — Python FastAPI backend, organized by domain module under `app/modules/`
-- `services/worker/` — Celery workers and FFmpeg media-processing pipelines
-- `ml/highlight_ranker/` — XGBoost `HighlightRanker v1` (features, training, evaluation)
-- `ml/kureator_vision/` — Fine-tuned specialist `Kureator Vision v1` (training, evaluation)
+## 2. Core Stack & Repository Boundaries (Docker-Free Native Dev)
+- `apps/web/` — Next.js + TypeScript frontend via Node.js (`src/modules/*`)
+- `services/api/` — Python FastAPI backend via Python `venv` + Uvicorn (`app/modules/*`)
+- `services/worker/` — Native Python background worker + host FFmpeg pipelines (Redis/Celery deferred behind a clean queue interface)
+- `ml/highlight_ranker/` — XGBoost `HighlightRanker v1` trained locally (features, training, evaluation)
+- `ml/kureator_vision/` — Fine-tuned specialist `Kureator Vision v1` trained locally or on Google Colab
 - `ml/datasets/manifests/` — Dataset provenance and split manifests
 - `packages/contracts/` — Shared OpenAPI / API contracts
-- `infra/docker/` — Local development infrastructure
-- `docs/` — Architecture, API, and ML documentation (note: `docs/` is currently listed in `.gitignore`)
+- `docs/` — PRD, work plan, architecture, API, and ML documentation (tracked in Git)
 - `tests/` — Shared test fixtures
 - `.github/workflows/` — Future CI configuration
 
 ## 3. Critical Architecture Decisions
-- **Centralized AI Assistant (Kuro):** Single LangGraph orchestrator coordinating 6 logical agent roles (Research & Trend, Script & Creation, Ingestion & Transcription, Highlight & Vision Analysis, Clipping & Packaging, Publishing & Analytics).
-- **Hybrid Intelligence:** LLM agent orchestration paired with two custom ML models (`HighlightRanker v1` and `Kureator Vision v1`).
+- **Docker-Free Native Development:** No Docker is required for development or MVP deployment. Use Node.js, Python `venv` + Uvicorn, local or hosted PostgreSQL, host FFmpeg, local filesystem storage, and a native Python background worker.
+- **Swappable Interfaces:** Keep local filesystem storage and the Python background worker behind clean provider/queue interfaces so S3-compatible storage and Redis/Celery can be plugged in later.
+- **Centralized AI Assistant (Kuro):** Single LangGraph orchestrator coordinating **6 logical agent roles** (1 supervisor + 5 specialists):
+  1. `Supervisor / Orchestrator`
+  2. `Content Planner`
+  3. `Clip Analyst`
+  4. `Publishing Assistant`
+  5. `Livestream Assistant`
+  6. `Analytics Assistant`
+- **Hybrid Intelligence:** LLM agent orchestration paired with `HighlightRanker v1` (XGBoost) and `Kureator Vision v1`.
 - **Contract-First Integration:** Cross-module API changes must be defined in `packages/contracts/` before implementation.
 - **No Android/Java:** Explicitly out of scope for this repository.
 
-## 4. Module Ownership Boundaries
+## 4. Brand, Theme & Logo Assets
+- **Official Logos:** Preserved in `apps/web/public/assets/imgs/` (`primary-logo-black.png`, `primary-logo-white.png`, `secondary-logo-black.png`, `secondary-logo-white.png`). Do not redraw, modify, or replace them.
+- **Color & Theme System (PRD Appendix):** Dark-first creator workspace (`#101014` canvas, `#1B1B21` raised surfaces) with coherent light mode (`#FAFAFB` / `#FFFFFF`), accented by a warm **coral-to-rose** gradient (`brand.coral` `#FF704F` → `brand.rose` `#F94B6C` → `brand.pink` `#E91E73`; `linear-gradient(120deg, #FF704F 0%, #F94B6C 52%, #E91E73 100%)`). Avoid generic neon violet/purple AI-slop styling.
+
+## 5. Module Ownership Boundaries
 - Frontend work → `apps/web/`
 - API endpoints & domain logic → `services/api/app/modules/<domain>/`
 - Async media & inference jobs → `services/worker/`
 - ML experiments & evaluation → `ml/highlight_ranker/` or `ml/kureator_vision/`
 - Do not modify another team's module without explicit coordination.
 
-## 5. AI/ML Training Requirements
-- All dataset sources and train/val/test splits must be recorded in `ml/datasets/manifests/`.
+## 6. AI/ML Training Requirements
+- Record all dataset sources and train/val/test splits in `ml/datasets/manifests/`.
 - Never fabricate metrics, datasets, or model weights; run reproducible offline evaluation under each model's `eval/` directory.
 
-## 6. Current Implementation Status
-- **Completed:** `M0-01` — Modular monorepo directory structure, `README.md`, `docs/`, and `context.md`.
-- **Pending:** Official Kureator logo asset (missing from repo; expected at `apps/web/public/assets/kureator-logo.png`), Docker infrastructure, dependencies, OpenAPI contracts, FastAPI/Next.js code, Celery workers, and ML pipelines.
+## 7. Current Implementation Status
+- **Completed:** `M0-01` & `M0-02A` — Modular monorepo structure, Docker-free native architecture, official logo assets, `docs/`, `.gitignore`, `README.md`, and `context.md`.
+- **Pending:** Dependency manifests, OpenAPI contracts, FastAPI/Next.js code, PostgreSQL setup, Python worker pipelines, and ML training.
 
-## 7. Antigravity Operating Restrictions
+## 8. Antigravity Operating Restrictions
 - Do not install dependencies, download model weights, start/stop servers, or run live browser tests unless explicitly instructed by the task.
 - Do not run `git add`, `git commit`, or `git push`.
-- Do not invent or replace the official Kureator logo.
-- Preserve existing working code and `.gitignore` conventions unless explicitly tasked to change them.
+- Do not modify or replace the official Kureator logos.
 
-## 8. Next Recommended Task
-- **M0-02 / M1-01:** Add the official Kureator logo to `apps/web/public/assets/`, decide whether `docs/` should be untracked or removed from `.gitignore`, and scaffold `infra/docker/` + `packages/contracts/` OpenAPI baseline.
+## 9. Next Recommended Task
+- **M1-01:** Define baseline OpenAPI contracts in `packages/contracts/` and scaffold the FastAPI (`services/api/`) + Next.js (`apps/web/`) application shells with PostgreSQL configuration and the coral-to-rose theme tokens.
