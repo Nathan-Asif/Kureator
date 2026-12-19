@@ -1,0 +1,1 @@
+"""Kureator FastAPI backend package."""

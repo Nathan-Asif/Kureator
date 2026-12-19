@@ -1,20 +1,20 @@
 # Kureator Web (`apps/web`)
 
-Next.js / TypeScript frontend for Kureator, run natively via Node.js.
+Next.js (App Router) + TypeScript frontend for Kureator, run natively via Node.js.
 
-## Feature Modules (`src/modules/`)
+## Entry Points & Structure
 
-- `auth/` — Authentication flows and session guards
-- `workspaces/` — Creator workspace management and settings
-- `media/` — Video/livestream upload, ingestion status, and media library
-- `highlights/` — AI-detected highlight timeline and ranking review
-- `clips/` — Clip editor, reframing, and export queue
-- `kuro/` — Centralized Kuro AI assistant interface
-- `analytics/` — Creator performance and engagement metrics
-- `integrations/` — External platform connections (e.g., YouTube, Twitch)
+- `src/app/layout.tsx` & `src/app/page.tsx` — Branded dark-first Kureator application shell
+- `src/app/globals.css` — Official coral-to-rose (`#FF704F` → `#F94B6C` → `#E91E73`) theme tokens
+- `src/lib/api-client.ts` — Centralized API client reading `NEXT_PUBLIC_API_BASE_URL`
+- `src/modules/` — Feature module boundaries (`auth`, `workspaces`, `media`, `highlights`, `clips`, `kuro`, `analytics`, `integrations`)
+- `public/assets/imgs/` — Official Kureator logo assets
 
-## Brand Assets
+## Native Setup (Manual)
 
-Official Kureator logo assets are located in `apps/web/public/assets/imgs/`:
-- `primary-logo-black.png` / `primary-logo-white.png`
-- `secondary-logo-black.png` / `secondary-logo-white.png`
+```powershell
+cd apps/web
+npm install
+copy .env.example .env.local
+npm run dev
+```

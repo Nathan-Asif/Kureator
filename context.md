@@ -47,8 +47,10 @@
 - Never fabricate metrics, datasets, or model weights; run reproducible offline evaluation under each model's `eval/` directory.
 
 ## 7. Current Implementation Status
-- **Completed:** `M0-01` & `M0-02A` — Modular monorepo structure, Docker-free native architecture, official logo assets, `docs/`, `.gitignore`, `README.md`, and `context.md`.
-- **Pending:** Dependency manifests, OpenAPI contracts, FastAPI/Next.js code, PostgreSQL setup, Python worker pipelines, and ML training.
+- **Completed:**
+  - `M0-01` & `M0-02A`: Modular monorepo structure, Docker-free native architecture, official logo assets, `docs/`, `.gitignore`, `README.md`, and `context.md`.
+  - `M0-02B`: OpenAPI 3.1 contract (`packages/contracts/openapi/kureator-api-v1.yaml`), FastAPI skeleton (`services/api/app/main.py`, `GET /api/v1/health`, PostgreSQL config, `StorageProvider` / `JobDispatcher` boundaries, `requirements.txt`, `.env.example`), and Next.js App Router shell (`apps/web/src/app/page.tsx`, coral-to-rose theme tokens, `src/lib/api-client.ts`, `package.json`, `.env.example`).
+- **Pending:** Database migrations, auth/workspaces, media upload & local storage handlers, Python background worker pipelines, LangGraph Kuro orchestration, and ML training.
 
 ## 8. Antigravity Operating Restrictions
 - Do not install dependencies, download model weights, start/stop servers, or run live browser tests unless explicitly instructed by the task.
@@ -56,4 +58,4 @@
 - Do not modify or replace the official Kureator logos.
 
 ## 9. Next Recommended Task
-- **M1-01:** Define baseline OpenAPI contracts in `packages/contracts/` and scaffold the FastAPI (`services/api/`) + Next.js (`apps/web/`) application shells with PostgreSQL configuration and the coral-to-rose theme tokens.
+- **M1-01:** Implement PostgreSQL models & Alembic migrations for `workspaces`, `users`, and `media`, and wire `POST /api/v1/media` + `GET /api/v1/media` against `LocalFilesystemStorage`.

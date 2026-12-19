@@ -10,7 +10,7 @@
 
 **Agentic AI-Powered Creator Automation and Livestream Intelligence SaaS**
 
-![Status](https://img.shields.io/badge/Status-M0--02A%20Docker--Free%20Architecture-blue)
+![Status](https://img.shields.io/badge/Status-M0--02B%20App%20Foundation-blue)
 ![Scope](https://img.shields.io/badge/Scope-7--Day%20Academic%20MVP-informational)
 ![Dev](https://img.shields.io/badge/Dev-Native%20Local%20Stack-slate)
 
@@ -165,11 +165,12 @@ Kureator/
 
 ## Development Status & Roadmap
 
-> **Current Phase:** `M0-02A` — Docker-Free Development Architecture & Brand Alignment.
-> No application code, database migrations, model weights, or runtime services are implemented yet.
+> **Current Phase:** `M0-02B` — Application Foundation & API Contracts.
+> `GET /api/v1/health`, the OpenAPI 3.1 contract (`packages/contracts/openapi/kureator-api-v1.yaml`), and the FastAPI / Next.js application shells are scaffolded. Auth, database migrations, uploads, transcription, and ML pipelines remain unimplemented.
 
-- **M0-01 / M0-02A (Current):** Monorepo structure, native Docker-free architecture, official logo assets, `docs/`, and `context.md`.
-- **M1:** OpenAPI contracts (`packages/contracts`), FastAPI + Uvicorn skeleton, PostgreSQL connection, and Next.js shell.
+- **M0-01 / M0-02A:** Monorepo structure, native Docker-free architecture, official logo assets, `docs/`, and `context.md`.
+- **M0-02B (Current):** OpenAPI 3.1 contracts (`packages/contracts`), FastAPI + Uvicorn skeleton (`GET /api/v1/health`), and Next.js branded shell.
+- **M1:** Database schema & migrations, workspace/auth foundation, and media upload endpoints.
 - **M2:** Media upload to local storage, host FFmpeg + Python background worker transcription pipelines, and dataset manifests.
 - **M3:** `Kureator Vision v1` (local/Colab) and `HighlightRanker v1` (local XGBoost) training & offline evaluation.
 - **M4:** Kuro LangGraph orchestration, clip generation, and end-to-end MVP evaluation.
@@ -189,16 +190,47 @@ To support parallel development across team members without merge conflicts:
 
 ---
 
-## Setup
+## Setup (Native Local Development)
 
-> **Status: Pending** — Dependency manifests (`package.json`, `requirements.txt` / `pyproject.toml`), environment templates, and startup scripts have not been added yet.
+> **Status:** Foundation manifests (`requirements.txt`, `package.json`, `.env.example`) are in place. Run the commands below manually to install dependencies and start local dev servers.
 
-Planned native local setup prerequisites and steps (to be populated in upcoming milestones):
+**Prerequisites:** Node.js (20+), Python (3.11+ with `venv`), PostgreSQL (local or hosted), and FFmpeg installed on the host `PATH`.
 
-- **Prerequisites:** Node.js, Python (3.11+ with `venv`), PostgreSQL (local or hosted), and FFmpeg installed on the host `PATH`.
-- `services/api/` — Create Python `venv`, install dependencies, configure `.env`, and run Uvicorn *(pending)*
-- `services/worker/` — Start native Python background worker process *(pending)*
-- `apps/web/` — Install Node dependencies (`npm install`) and run Next.js dev server *(pending)*
+### 1. FastAPI Backend (`services/api`)
+
+**Windows PowerShell:**
+```powershell
+cd services/api
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+**Git Bash:**
+```bash
+cd services/api
+python -m venv .venv
+source .venv/Scripts/activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+### 2. Next.js Frontend (`apps/web`)
+
+**Windows PowerShell / Git Bash:**
+```bash
+cd apps/web
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+### 3. Background Worker (`services/worker`)
+
+- Native Python background worker pipelines *(pending M2 implementation)*.
 
 ---
 

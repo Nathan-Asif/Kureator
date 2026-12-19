@@ -1,18 +1,27 @@
 # Kureator API (`services/api`)
 
-Python FastAPI backend organized around modular domain boundaries.
+Python FastAPI backend organized around modular domain boundaries, run natively via a Python virtual environment and Uvicorn.
 
-## Modules (`app/modules/`)
+## Entry Point & Structure
 
-- `auth/` — User authentication and token verification
-- `workspaces/` — Multi-tenant workspace boundaries and membership
-- `media/` — Media asset metadata, upload orchestration, and transcripts
-- `highlights/` — Highlight candidate storage and ranking orchestration
-- `clips/` — Clip generation requests and export state
-- `kuro/` — Kuro AI assistant endpoints and LangGraph workflow dispatch
-- `analytics/` — Aggregated creator and clip metrics
-- `integrations/` — OAuth and webhook handlers for external platforms
+- `app/main.py` — `create_app()` factory and `app` ASGI entry point with CORS for local Next.js (`http://localhost:3000`)
+- `app/api/v1/router.py` — Versioned `/api/v1` router (currently implements `GET /api/v1/health`)
+- `app/core/config.py` — Environment-based `Settings` (`.env`)
+- `app/core/database.py` — Lazy PostgreSQL SQLAlchemy engine/session setup (no migrations yet)
+- `app/core/storage.py` — `StorageProvider` boundary + `LocalFilesystemStorage`
+- `app/core/jobs.py` — `JobDispatcher` boundary + `PythonBackgroundJobDispatcher`
 
-## Shared Core (`app/core/`)
+## Domain Modules (`app/modules/`)
 
-Configuration, logging, database session dependencies, and shared middleware.
+`auth/`, `workspaces/`, `media/`, `highlights/`, `clips/`, `kuro/`, `analytics/`, `integrations/`
+
+## Native Setup (Manual)
+
+```powershell
+cd services/api
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
