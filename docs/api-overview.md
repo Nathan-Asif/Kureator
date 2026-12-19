@@ -6,7 +6,7 @@ The FastAPI backend (`services/api`) is partitioned into eight domain modules un
 | --- | --- |
 | `auth` | Authentication, session/JWT verification |
 | `workspaces` | Workspace creation, membership, and tenant isolation |
-| `media` | Media upload, metadata, and transcript access |
+| `media` | Media upload, local storage, FFprobe metadata inspection, and job status (M1-01) |
 | `highlights` | Highlight candidate retrieval and ranking triggers |
 | `clips` | Clip creation, trim bounds, and render status |
 | `kuro` | Conversational assistant and LangGraph agent dispatch |

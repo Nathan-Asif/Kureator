@@ -4,8 +4,16 @@ info:
   version: 1.0.0
   description: |
     Kureator control-plane REST API (v1).
-    Currently, only `GET /api/v1/health` is implemented in `services/api`.
-    All other endpoints in this specification are contract-only definitions for M1+ implementation.
+    Implemented in M0-02B + M1-01:
+      - `GET /api/v1/health`
+      - `POST /api/v1/media` (multipart upload + synchronous FFprobe inspection)
+      - `GET /api/v1/media` (workspace-scoped paginated list)
+      - `GET /api/v1/media/{media_id}`
+      - `GET /api/v1/jobs/{job_id}`
+    Note: Authentication is not yet implemented. Protected M1-01 endpoints are restricted
+    to configured local development mode (`ALLOW_DEV_IDENTITY=true` with `DEV_WORKSPACE_ID`
+    and `DEV_USER_ID`) and reject requests outside `development` mode.
+    Highlight and clip endpoints remain contract-only definitions for M2+ implementation.
 servers:
   - url: http://localhost:8000
     description: Local native FastAPI development server
@@ -42,35 +50,55 @@ paths:
   /api/v1/media:
     post:
       tags: [Media]
-      summary: Register or upload media asset (contract-only)
-      description: Contract-only. Creates a workspace-owned media record and enqueues ingestion/transcription.
+      summary: Upload and inspect a video asset
+      description: |
+        Implemented in M1-01 (development-only until authentication is added).
+        Accepts a multipart video upload (`.mp4`, `.mov`, `.mkv`, `.webm`), streams it to
+        server-side UUID storage, persists `media` and `processing_jobs` records in PostgreSQL,
+        and runs synchronous FFprobe metadata extraction.
       parameters:
         - $ref: "#/components/parameters/WorkspaceIdHeader"
       requestBody:
         required: true
         content:
-          application/json:
+          multipart/form-data:
             schema:
-              $ref: "#/components/schemas/MediaCreateRequest"
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Video file to upload (`.mp4`, `.mov`, `.mkv`, `.webm`).
+                title:
+                  type: string
+                  maxLength: 200
+                  description: Optional display title; defaults to sanitized original filename.
       responses:
         "201":
-          description: Media asset created
+          description: Media asset uploaded and inspected synchronously
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/MediaItem"
+                $ref: "#/components/schemas/MediaUploadResponse"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
     get:
       tags: [Media]
-      summary: List workspace media assets (contract-only)
-      description: Contract-only. Returns paginated media assets scoped to the caller's workspace.
+      summary: List workspace media assets
+      description: |
+        Implemented in M1-01 (development-only until authentication is added).
+        Returns paginated media assets scoped to the configured development workspace.
       parameters:
         - $ref: "#/components/parameters/WorkspaceIdHeader"
         - $ref: "#/components/parameters/PageParam"
@@ -90,8 +118,10 @@ paths:
   /api/v1/media/{media_id}:
     get:
       tags: [Media]
-      summary: Get media asset details (contract-only)
-      description: Contract-only. Requires workspace ownership verification.
+      summary: Get media asset details
+      description: |
+        Implemented in M1-01 (development-only until authentication is added).
+        Returns media metadata scoped to the configured development workspace.
       parameters:
         - $ref: "#/components/parameters/WorkspaceIdHeader"
         - $ref: "#/components/parameters/MediaIdPath"
@@ -112,8 +142,10 @@ paths:
   /api/v1/jobs/{job_id}:
     get:
       tags: [Jobs]
-      summary: Get background job status (contract-only)
-      description: Contract-only. Returns current processing stage, progress, and error metadata.
+      summary: Get processing job status
+      description: |
+        Implemented in M1-01 (development-only until authentication is added).
+        Returns persistent processing job state, progress, and error metadata.
       parameters:
         - $ref: "#/components/parameters/WorkspaceIdHeader"
         - name: job_id
@@ -203,8 +235,10 @@ components:
     WorkspaceIdHeader:
       name: X-Workspace-Id
       in: header
-      required: true
-      description: Tenant workspace UUID used to enforce resource ownership.
+      required: false
+      description: |
+        Optional tenant workspace UUID header. In M1-01 development mode, this header
+        is never treated as proof of authentication; if supplied, it must match `DEV_WORKSPACE_ID`.
       schema:
         type: string
         format: uuid
@@ -259,7 +293,19 @@ components:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
     ValidationError:
-      description: Request payload failed schema validation
+      description: Request payload failed schema or media validation
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    PayloadTooLarge:
+      description: Uploaded file exceeds the configured MAX_UPLOAD_SIZE_BYTES limit
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    ServiceUnavailable:
+      description: Required host media inspection tool (FFprobe) is unavailable
       content:
         application/json:
           schema:
@@ -365,6 +411,10 @@ components:
         - owner_user_id
         - title
         - source_type
+        - original_filename
+        - storage_key
+        - mime_type
+        - file_size_bytes
         - status
         - created_at
         - updated_at
@@ -382,19 +432,50 @@ components:
           type: string
         source_type:
           $ref: "#/components/schemas/MediaSourceType"
+        original_filename:
+          type: string
+        storage_key:
+          type: string
+        mime_type:
+          type: string
+        file_size_bytes:
+          type: integer
+          minimum: 0
+        duration_seconds:
+          type: [number, "null"]
+          format: float
+          minimum: 0
+        width:
+          type: [integer, "null"]
+          minimum: 1
+        height:
+          type: [integer, "null"]
+          minimum: 1
+        fps:
+          type: [number, "null"]
+          format: float
+          minimum: 0
+        video_codec:
+          type: [string, "null"]
+        audio_codec:
+          type: [string, "null"]
         status:
           $ref: "#/components/schemas/MediaStatus"
-        duration_ms:
-          type: [integer, "null"]
-          minimum: 0
-        storage_key:
-          type: [string, "null"]
         created_at:
           type: string
           format: date-time
         updated_at:
           type: string
           format: date-time
+
+    MediaUploadResponse:
+      type: object
+      required: [media, job]
+      properties:
+        media:
+          $ref: "#/components/schemas/MediaItem"
+        job:
+          $ref: "#/components/schemas/JobStatus"
 
     PaginatedMediaResponse:
       type: object
@@ -415,47 +496,41 @@ components:
       type: object
       required:
         - id
+        - media_id
         - workspace_id
-        - type
-        - status
-        - progress_pct
-        - attempt
+        - job_type
+        - state
+        - progress
         - created_at
-        - updated_at
       properties:
         id:
+          type: string
+          format: uuid
+        media_id:
           type: string
           format: uuid
         workspace_id:
           type: string
           format: uuid
-        media_id:
-          type: [string, "null"]
-          format: uuid
-        type:
+        job_type:
           type: string
-          example: media.transcribe
-        status:
+          example: media.probe
+        state:
           $ref: "#/components/schemas/JobState"
-        stage:
-          type: [string, "null"]
-          example: extracting_audio
-        progress_pct:
+        progress:
           type: integer
           minimum: 0
           maximum: 100
-        attempt:
-          type: integer
-          minimum: 1
-        error_code:
-          type: [string, "null"]
-        result_ref:
+        error_message:
           type: [string, "null"]
         created_at:
           type: string
           format: date-time
-        updated_at:
-          type: string
+        started_at:
+          type: [string, "null"]
+          format: date-time
+        completed_at:
+          type: [string, "null"]
           format: date-time
 
     HighlightCandidate:
