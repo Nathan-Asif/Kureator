@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: |
     Kureator control-plane REST API (v1).
-    Implemented in M0-02B + M1-01 + M2-01:
+    Implemented in M0-02B + M1-01 + M2-01 + M3-01:
       - `GET /api/v1/health`
       - `POST /api/v1/media` (multipart upload + synchronous FFprobe inspection)
       - `GET /api/v1/media` (workspace-scoped paginated list)
@@ -13,10 +13,14 @@ info:
       - `POST /api/v1/media/{media_id}/transcribe` (queue Faster-Whisper + baseline highlight job)
       - `GET /api/v1/media/{media_id}/transcript` (transcript status & timestamped segments)
       - `GET /api/v1/media/{media_id}/highlights` (ranked baseline highlight candidates)
-    Note: Authentication is not yet implemented. Protected M1-01/M2-01 endpoints are restricted
+      - `POST /api/v1/clips` (queue FFmpeg 9:16 vertical clip render job)
+      - `GET /api/v1/clips` (workspace-scoped paginated clips)
+      - `GET /api/v1/clips/{clip_id}` (clip metadata, status, and render config)
+      - `GET /api/v1/clips/{clip_id}/download` (download rendered MP4)
+      - `GET /api/v1/clips/{clip_id}/preview` (HTTP byte-range MP4 preview)
+    Note: Authentication is not yet implemented. Protected M1-01/M2-01/M3-01 endpoints are restricted
     to configured local development mode (`ALLOW_DEV_IDENTITY=true` with `DEV_WORKSPACE_ID`
     and `DEV_USER_ID`) and reject requests outside `development` mode.
-    Clip endpoints remain contract-only definitions for M3+ implementation.
 servers:
   - url: http://localhost:8000
     description: Local native FastAPI development server
@@ -256,14 +260,17 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
 
-  /api/v1/media/{media_id}/clips:
+  /api/v1/clips:
     post:
       tags: [Clips]
-      summary: Request clip generation from a media asset (contract-only)
-      description: Contract-only. Creates a clip record and enqueues FFmpeg rendering.
+      summary: Queue vertical clip rendering
+      description: |
+        Implemented in M3-01 (development-only until authentication is added).
+        Creates a clip record from a highlight candidate or explicit timestamps and queues
+        an asynchronous FFmpeg 9:16 vertical render job (`clip.render`) with optional
+        burned-in ASS captions.
       parameters:
         - $ref: "#/components/parameters/WorkspaceIdHeader"
-        - $ref: "#/components/parameters/MediaIdPath"
       requestBody:
         required: true
         content:
@@ -272,21 +279,133 @@ paths:
               $ref: "#/components/schemas/ClipCreateRequest"
       responses:
         "202":
-          description: Clip generation accepted
+          description: Clip render job accepted
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ClipJobAccepted"
-        "400":
-          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/ValidationError"
+    get:
+      tags: [Clips]
+      summary: List workspace clips
+      description: Returns paginated clips scoped to the configured workspace.
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceIdHeader"
+        - name: media_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - $ref: "#/components/parameters/PageParam"
+        - $ref: "#/components/parameters/PageSizeParam"
+      responses:
+        "200":
+          description: Paginated list of clips
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedClipsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /api/v1/clips/{clip_id}:
+    get:
+      tags: [Clips]
+      summary: Get clip details
+      description: Returns clip metadata, render status, and rendering configuration.
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceIdHeader"
+        - $ref: "#/components/parameters/ClipIdPath"
+      responses:
+        "200":
+          description: Clip details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClipItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /api/v1/clips/{clip_id}/download:
+    get:
+      tags: [Clips]
+      summary: Download rendered vertical MP4 clip
+      description: Streams the completed MP4 clip as an attachment.
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceIdHeader"
+        - $ref: "#/components/parameters/ClipIdPath"
+      responses:
+        "200":
+          description: Rendered MP4 file stream
+          content:
+            video/mp4:
+              schema:
+                type: string
+                format: binary
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /api/v1/clips/{clip_id}/preview:
+    get:
+      tags: [Clips]
+      summary: Stream rendered clip for browser preview
+      description: Supports HTTP byte-range requests (206 Partial Content) for seeking.
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceIdHeader"
+        - $ref: "#/components/parameters/ClipIdPath"
+        - name: Range
+          in: header
+          required: false
+          schema:
+            type: string
+          description: Optional byte-range header (e.g., `bytes=0-1023`).
+      responses:
+        "200":
+          description: Full MP4 video stream
+          content:
+            video/mp4:
+              schema:
+                type: string
+                format: binary
+        "206":
+          description: Partial MP4 video stream
+          content:
+            video/mp4:
+              schema:
+                type: string
+                format: binary
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "416":
+          description: Requested byte range not satisfiable
 
 components:
   securitySchemes:
@@ -308,6 +427,13 @@ components:
         format: uuid
     MediaIdPath:
       name: media_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    ClipIdPath:
+      name: clip_id
       in: path
       required: true
       schema:
@@ -757,39 +883,141 @@ components:
         pagination:
           $ref: "#/components/schemas/PaginationMeta"
 
+    ClipStatus:
+      type: string
+      enum: ["queued", "rendering", "ready", "failed"]
+
+    ClipCaptionConfig:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+          default: true
+        font_name:
+          type: [string, "null"]
+          maxLength: 64
+        font_size:
+          type: [integer, "null"]
+          minimum: 16
+          maximum: 120
+        margin_v:
+          type: [integer, "null"]
+          minimum: 20
+          maximum: 600
+        max_chars_per_line:
+          type: [integer, "null"]
+          minimum: 10
+          maximum: 60
+        max_lines:
+          type: [integer, "null"]
+          minimum: 1
+          maximum: 4
+
     ClipCreateRequest:
       type: object
-      required: [start_ms, end_ms]
+      required: [media_id]
       properties:
-        highlight_id:
+        media_id:
+          type: string
+          format: uuid
+        highlight_candidate_id:
+          type: [string, "null"]
+          format: uuid
+        start_seconds:
+          type: [number, "null"]
+          format: float
+          minimum: 0
+        end_seconds:
+          type: [number, "null"]
+          format: float
+          exclusiveMinimum: 0
+        title:
+          type: [string, "null"]
+          maxLength: 200
+        captions:
+          oneOf:
+            - $ref: "#/components/schemas/ClipCaptionConfig"
+            - type: "null"
+
+    ClipItem:
+      type: object
+      required:
+        - id
+        - workspace_id
+        - media_id
+        - title
+        - start_seconds
+        - end_seconds
+        - width
+        - height
+        - duration_seconds
+        - status
+        - render_config_json
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        workspace_id:
+          type: string
+          format: uuid
+        media_id:
+          type: string
+          format: uuid
+        highlight_candidate_id:
+          type: [string, "null"]
+          format: uuid
+        render_job_id:
           type: [string, "null"]
           format: uuid
         title:
+          type: string
+        start_seconds:
+          type: number
+          format: float
+        end_seconds:
+          type: number
+          format: float
+        storage_key:
           type: [string, "null"]
-          maxLength: 160
-        start_ms:
+        width:
           type: integer
-          minimum: 0
-        end_ms:
+        height:
           type: integer
-          minimum: 1
-        aspect_ratio:
-          type: string
-          enum: ["9:16", "16:9", "1:1"]
-          default: "9:16"
-
-    ClipJobAccepted:
-      type: object
-      required: [clip_id, job_id, status, created_at]
-      properties:
-        clip_id:
-          type: string
-          format: uuid
-        job_id:
-          type: string
-          format: uuid
+        duration_seconds:
+          type: number
+          format: float
         status:
-          $ref: "#/components/schemas/JobState"
+          $ref: "#/components/schemas/ClipStatus"
+        error_message:
+          type: [string, "null"]
+        render_config_json:
+          type: object
+          additionalProperties: true
         created_at:
           type: string
           format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    ClipJobAccepted:
+      type: object
+      required: [clip, job]
+      properties:
+        clip:
+          $ref: "#/components/schemas/ClipItem"
+        job:
+          $ref: "#/components/schemas/JobStatus"
+
+    PaginatedClipsResponse:
+      type: object
+      required: [items, pagination]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClipItem"
+        pagination:
+          $ref: "#/components/schemas/PaginationMeta"

@@ -11,12 +11,18 @@ from app.core.config import get_settings  # noqa: E402
 from app.core.database import get_session_factory  # noqa: E402
 from app.core.storage import LocalFilesystemStorage  # noqa: E402
 from worker.pipelines.transcribe import WhisperModelManager  # noqa: E402
+from worker.tasks.render_clip import (  # noqa: E402
+    CLIP_RENDER_JOB_TYPE,
+    process_clip_render_job,
+)
 from worker.tasks.transcribe_and_highlight import (  # noqa: E402
+    TRANSCRIBE_HIGHLIGHT_JOB_TYPE,
     claim_next_job,
     process_transcribe_and_highlight_job,
 )
 
 logger = logging.getLogger("kureator.worker")
+SUPPORTED_WORKER_JOB_TYPES = (TRANSCRIBE_HIGHLIGHT_JOB_TYPE, CLIP_RENDER_JOB_TYPE)
 
 
 def run_once(model_manager: WhisperModelManager | None = None) -> bool:
@@ -27,18 +33,26 @@ def run_once(model_manager: WhisperModelManager | None = None) -> bool:
     manager = model_manager or WhisperModelManager()
 
     with session_factory() as db:
-        job = claim_next_job(db)
+        job = claim_next_job(db, job_types=SUPPORTED_WORKER_JOB_TYPES)
         if job is None:
             return False
 
         logger.info("Claimed job %s (%s) for media %s", job.id, job.job_type, job.media_id)
-        process_transcribe_and_highlight_job(
-            db=db,
-            job=job,
-            storage=storage,
-            settings=settings,
-            model_manager=manager,
-        )
+        if job.job_type == CLIP_RENDER_JOB_TYPE:
+            process_clip_render_job(
+                db=db,
+                job=job,
+                storage=storage,
+                settings=settings,
+            )
+        else:
+            process_transcribe_and_highlight_job(
+                db=db,
+                job=job,
+                storage=storage,
+                settings=settings,
+                model_manager=manager,
+            )
         return True
 
 

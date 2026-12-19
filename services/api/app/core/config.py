@@ -30,6 +30,20 @@ class Settings(BaseSettings):
     ffprobe_path: str = "ffprobe"
     ffprobe_timeout_seconds: int = 30
 
+    # Host FFmpeg vertical clip rendering settings (M3-01)
+    ffmpeg_path: str = "ffmpeg"
+    ffmpeg_timeout_seconds: int = 300
+    clip_render_crf: int = 23
+    clip_render_preset: str = "medium"
+    clip_output_width: int = 1080
+    clip_output_height: int = 1920
+    clip_audio_bitrate: str = "128k"
+    clip_caption_font_name: str = "Arial"
+    clip_caption_font_size: int = 56
+    clip_caption_margin_v: int = 160
+    clip_caption_max_chars_per_line: int = 28
+    clip_caption_max_lines: int = 2
+
     # Faster-Whisper transcription settings (M2-01)
     whisper_model_size: str = "base"
     whisper_device: str = "cpu"
