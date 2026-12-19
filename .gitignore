@@ -49,3 +49,11 @@ uploads/
 # OS & Editor
 .DS_Store
 Thumbs.db
+
+
+apps/web/public/assets/imgs/logos.zip
+apps/web/public/assets/imgs/old/
+docs/Kreator_Complete_PRD_v1_0.pdf
+docs/Kreator_Complete_PRD_v1_0.md
+docs/Kureator_Modular_Development_Work_Plan_AI_Only.pdf
+docs/Kureator_Modular_Development_Work_Plan_AI_Only.md
