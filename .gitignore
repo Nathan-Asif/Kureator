@@ -61,4 +61,10 @@ docs/Kureator_Modular_Development_Work_Plan_AI_Only.md
 tests/vids/
 tests/vids/*
 
- services/api/migration-review.sql
+services/api/migration-review.sql
+
+# WHISPER
+WHISPER_MODEL_SIZE=base
+WHISPER_DEVICE=cpu
+WHISPER_COMPUTE_TYPE=int8
+WHISPER_LANGUAGE=
