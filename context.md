@@ -33,7 +33,7 @@
 
 ## 4. Brand, Theme & Logo Assets
 - **Official Logos:** Preserved in `apps/web/public/assets/imgs/` (`primary-logo-black.png`, `primary-logo-white.png`, `secondary-logo-black.png`, `secondary-logo-white.png`). Do not redraw, modify, or replace them.
-- **Color & Theme System (PRD Appendix):** Dark-first creator workspace (`#101014` canvas, `#1B1B21` raised surfaces) with coherent light mode (`#FAFAFB` / `#FFFFFF`), accented by a warm **coral-to-rose** gradient (`brand.coral` `#FF704F` → `brand.rose` `#F94B6C` → `brand.pink` `#E91E73`; `linear-gradient(120deg, #FF704F 0%, #F94B6C 52%, #E91E73 100%)`). Avoid generic neon violet/purple AI-slop styling.
+- **Studio Vermilion 2.0:** Primary #C24D35, light accent #C02672, dark accent #DE5B91, light background #F8F7F3, and dark background #151715. Default to dark and persist the user's theme preference. Use the official white logo on dark surfaces and the black logo on light surfaces. The AI companion is named Kuro.
 
 ## 5. Module Ownership Boundaries
 - Frontend work → `apps/web/`
@@ -49,16 +49,18 @@
 ## 7. Current Implementation Status
 - **Completed:**
   - `M0-01` & `M0-02A`: Modular monorepo structure, Docker-free native architecture, official logo assets, `docs/`, `.gitignore`, `README.md`, and `context.md`.
-  - `M0-02B`: OpenAPI 3.1 contract (`packages/contracts/openapi/kureator-api-v1.yaml`), FastAPI skeleton (`services/api/app/main.py`, `GET /api/v1/health`, PostgreSQL config, `StorageProvider` / `JobDispatcher` boundaries, `requirements.txt`, `.env.example`), and Next.js App Router shell (`apps/web/src/app/page.tsx`, coral-to-rose theme tokens, `src/lib/api-client.ts`, `package.json`, `.env.example`).
+  - `M0-02B`: OpenAPI 3.1 contract (`packages/contracts/openapi/kureator-api-v1.yaml`), FastAPI skeleton (`services/api/app/main.py`, `GET /api/v1/health`, PostgreSQL config, `StorageProvider` / `JobDispatcher` boundaries, `requirements.txt`, `.env.example`), and Next.js App Router shell (`apps/web/src/app/page.tsx`, `src/lib/api-client.ts`, `package.json`, `.env.example`).
+  - `F1` (web foundation): Restyled landing at `/` and responsive workspace at `/dashboard` with desktop and mobile navigation, persistent theme switching, official logos, reusable UI states, and a Home dashboard with workflow and media empty states. The upload entry point, Kuro, and planned destinations explain availability. API integration and authentication remain pending.
   - `M1-01`: Media ingestion, PostgreSQL persistence, and synchronous FFprobe inspection (`services/api/app/modules/media/`, `services/api/app/core/storage.py`, `services/api/app/core/auth.py`, `services/api/app/core/errors.py`, Alembic setup + `0001_initial_media_and_jobs.py`, aligned `packages/contracts/openapi/kureator-api-v1.yaml`, and unit tests in `services/api/tests/`). Protected endpoints require `APP_ENV=development` + `ALLOW_DEV_IDENTITY=true` + `DEV_WORKSPACE_ID` + `DEV_USER_ID` until auth is implemented.
   - `M2-01` (code complete, pending manual runtime verification): Faster-Whisper transcription & deterministic baseline highlight ranking (`services/worker/worker/`, `services/api/app/modules/highlights/`, Alembic `0002_transcripts_and_highlights.py`, extended `packages/contracts/openapi/kureator-api-v1.yaml`, and unit tests in `services/api/tests/test_highlights_api.py` and `services/worker/tests/test_transcription_and_highlights.py`).
   - `M3-01` (code complete, pending manual runtime verification): FFmpeg 9:16 vertical clip rendering with burned-in ASS captions (`services/api/app/modules/clips/`, Alembic `0003_clips.py`, `services/worker/worker/pipelines/captions.py`, `services/worker/worker/pipelines/clip_renderer.py`, `services/worker/worker/tasks/render_clip.py`, extended `packages/contracts/openapi/kureator-api-v1.yaml`, and unit tests in `services/api/tests/test_clips_api.py` and `services/worker/tests/test_clip_rendering.py`).
 - **Pending:** Manual migration execution (`alembic upgrade head`) & runtime verification for M1-01 + M2-01 + M3-01 (API + native worker + Faster-Whisper + FFmpeg clip rendering), auth/workspaces, and ML training (XGBoost `HighlightRanker v1` / `Kureator Vision v1`).
 
-## 8. Antigravity Operating Restrictions
+## 8. AI Agent Operating Restrictions
 - Do not install dependencies, download model weights, start/stop servers, or run live browser tests unless explicitly instructed by the task.
 - Do not run `git add`, `git commit`, or `git push`.
 - Do not modify or replace the official Kureator logos.
 
 ## 9. Next Recommended Task
-- **Manual Verification for M2-01 & M3-01:** Ensure host FFmpeg (`ffmpeg` + `ffprobe`) is installed, run `alembic upgrade head`, start FastAPI + native worker (`python -m worker.runner`), and manually verify upload → transcribe/highlights → `POST /api/v1/clips` → `GET /api/v1/jobs/{job_id}` → `GET /api/v1/clips/{clip_id}` → `preview` (HTTP 206) / `download` (MP4).
+- Backend: **Manual Verification for M1-01, M2-01 & M3-01:** Ensure host FFmpeg (`ffmpeg` + `ffprobe`) is installed, run `alembic upgrade head`, start FastAPI + native worker (`python -m worker.runner`), and manually verify upload → transcribe/highlights → `POST /api/v1/clips` → `GET /api/v1/jobs/{job_id}` → `GET /api/v1/clips/{clip_id}` → `preview` (HTTP 206) / `download` (MP4).
+- Frontend: F2 — Media Upload and Library integration using existing API contracts.
