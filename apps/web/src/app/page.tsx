@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const WORKFLOW_STAGES = [
   "Research",
@@ -36,9 +37,20 @@ export default function HomePage() {
               className="h-8 w-auto"
             />
           </div>
-          <span className="rounded-full border border-[#34343B] bg-[#101014] px-3 py-1 text-xs font-medium text-[#A1A1AA]">
-            M0-02B Foundation
-          </span>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/login"
+              className="rounded-lg border border-[#34343B] bg-[#101014] px-3.5 py-1.5 text-xs font-medium text-[#F8F8FA] hover:border-[#F94B6C]"
+            >
+              Sign in
+            </Link>
+            <Link
+              href="/register"
+              className="kureator-gradient-bg rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white"
+            >
+              Get started
+            </Link>
+          </div>
         </div>
       </header>
 

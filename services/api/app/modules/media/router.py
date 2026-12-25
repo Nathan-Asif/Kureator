@@ -3,7 +3,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile, status
 from sqlalchemy.orm import Session
 
-from app.core.auth import DevIdentity, require_dev_identity
+from app.core.auth import AuthContext, require_auth_context
 from app.core.config import Settings, get_settings
 from app.core.database import get_db
 from app.core.storage import LocalFilesystemStorage, StorageProvider
@@ -44,7 +44,7 @@ def get_storage_provider(settings: Settings = Depends(get_settings)) -> StorageP
 def upload_media(
     file: UploadFile = File(...),
     title: str | None = Form(default=None, max_length=200),
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
     storage: StorageProvider = Depends(get_storage_provider),
     settings: Settings = Depends(get_settings),
@@ -80,7 +80,7 @@ def upload_media(
 def list_media(
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
 ) -> PaginatedMediaResponse:
     items, total_items, total_pages = list_workspace_media(
@@ -109,7 +109,7 @@ def list_media(
 )
 def get_media(
     media_id: UUID,
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
 ) -> MediaItem:
     media = get_workspace_media(db=db, workspace_id=identity.workspace_id, media_id=media_id)
@@ -125,7 +125,7 @@ def get_media(
 )
 def get_job(
     job_id: UUID,
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
 ) -> JobStatus:
     job = get_workspace_job(db=db, workspace_id=identity.workspace_id, job_id=job_id)

@@ -12,7 +12,7 @@ API_ROOT = Path(__file__).resolve().parents[1]
 if str(API_ROOT) not in sys.path:
     sys.path.insert(0, str(API_ROOT))
 
-from app.core.auth import DevIdentity, require_dev_identity  # noqa: E402
+from app.core.auth import AuthContext, DevIdentity, require_auth_context, require_dev_identity  # noqa: E402
 from app.core.config import Settings  # noqa: E402
 from app.core.database import get_db  # noqa: E402
 from app.core.errors import ApiError  # noqa: E402
@@ -261,6 +261,13 @@ class ClipsApiTests(unittest.TestCase):
             app.dependency_overrides[require_dev_identity] = lambda: DevIdentity(
                 workspace_id=self.workspace_id,
                 user_id=self.user_id,
+            )
+            app.dependency_overrides[require_auth_context] = lambda: AuthContext(
+                user_id=self.user_id,
+                workspace_id=self.workspace_id,
+                platform_role="creator",
+                workspace_role="owner",
+                auth_method="development",
             )
             app.dependency_overrides[get_db] = lambda: db
             app.dependency_overrides[get_storage_provider] = lambda: storage

@@ -1,0 +1,36 @@
+{
+  "n_rows": 78,
+  "n_videos": 12,
+  "n_splits": 5,
+  "feature_cols": [
+    "start_sec",
+    "end_sec",
+    "duration_sec",
+    "word_count",
+    "words_per_sec",
+    "hook_keyword_count",
+    "question_count",
+    "exclamation_count"
+  ],
+  "dummy_mean": {
+    "mae": 0.7738877397317153,
+    "rmse": 0.91245483549805,
+    "mean_spearman": NaN,
+    "mean_ndcg_at_5": 0.7752602394228045,
+    "mean_p_at_5_ge_2": 0.6333333333333332
+  },
+  "baseline_heuristic_eval_only": {
+    "mae": 0.8513230769230768,
+    "rmse": 1.096102594276415,
+    "mean_spearman": 0.41172855925456875,
+    "mean_ndcg_at_5": 0.8601482953188814,
+    "mean_p_at_5_ge_2": 0.6333333333333332
+  },
+  "xgboost_prod_v1_oof": {
+    "mae": 0.6566278731020597,
+    "rmse": 0.8488146222448248,
+    "mean_spearman": 0.42570686285669,
+    "mean_ndcg_at_5": 0.8778917506263042,
+    "mean_p_at_5_ge_2": 0.6666666666666666
+  }
+}

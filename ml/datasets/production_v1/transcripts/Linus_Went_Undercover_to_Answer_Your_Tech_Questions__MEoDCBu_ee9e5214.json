@@ -1,0 +1,2903 @@
+{
+  "id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+  "media_id": "ee9e5214-8075-4707-b508-b041d238ccea",
+  "workspace_id": "11111111-1111-4111-8111-111111111111",
+  "language": "en",
+  "full_text": "I've loved talking tech on the internet since before YouTube even existed for me to make it my job. And over the years, I've spent countless hours amassing tens of thousands of posts across Reddit, YouTube comments, and good old-fashioned forums. But with my busy schedule making videos these days, I almost never find time for it. We'll just make it a video! It's brilliant! Then I can hang out on forums, answering your questions, and turn it into content. But I'll have to go undercover. You know, creating burner accounts is going to be a lot of work. Who needs anonymity anyway? Let's do this thing. Wow. This is factory? Buddy wants a recommendation on insulation behind inceiling speakers. What terrible games were you good at, and maybe even loved? What's the most overrated PC accessory ever, please? Please buy a table. What's next? Where am I going with this segue? Oh my god. To our sponsor. Oh, so you want something fast? Thanks plain stripper ships going to war, and if you didn't, then they're gonna go over device. First question. Any ideas that's to why I need to unplug and re-plug my GPU every day when I start my computer? Wow. You guys really didn't want to throw me an easy one, say? I guess that's why nobody has a response yet. My first thought is this poster is running quite an old platform. A 7th Gen Core i7 is enough to run plenty of modern games, but that tells me that their power supply and all the other accompanying components are also quite dated, and we can confirm that down at the bottom. He's running PCI Express Gen 3. Now that's not inherently the end of the world. PCI Express is forward and backward compatible across the generations, so his Gen 5 GPU should run just fine, but the real world doesn't always work out the same way that theories do. My first suggestion for no organization 2011 is to update the system BIOS. This is our first line of defense against any kind of random incompatibilities. After that, we want to isolate our variables, and the first thing I would do is take the GPU out of the flaky system and put it in a known good one. If it doesn't work, well hey, we solved the problem. We have a bad GPU, and we get an RMA. If it does work just fine, well now we're back to our system where either, we probably need to pick up a new power supply, because let alone the dated side, or it may just be time to upgrade this system. We're running PCI-E Gen 3, and only by 8, which means that GPU is getting just one quarter of the bandwidth that's expecting, and we're not getting the most out of it. We don't need to go to a fully modern system, but I'd say at least something with PCI-E Gen 4, second hand, would be a great upgrade. Hopefully the second one's easier. What's the most overrated PC accessory ever? This one's challenging too! The obvious one is the top-up voted one here, anything RGB, but I actually disagree with that. RGB can be an accessory, but in most cases it's just a feature of an accessory, and we've gotten to the point where it usually doesn't even cost that much more, so who cares, it's not written waste of money at that point. If I had to answer this, I would say it's got to be gaming headsets. Somehow, even though everyone knows that they suck, compared to picking up a standalone microphone and then just a nice pair of headphones, they still exist. And if I go somewhere like Amazon, your top seller's list is full of either e-waste disposable plastic garbage that you're going to end up buying five times, instead of just treating yourself to something nice once, or expensive gaming headsets that frankly just aren't going to sound as good, either for you, or for your fellow gamers. And yet here we are, 4,000 people bought the Turtle Beach Stealth 600 in the last month. With that said, wireless gaming keyboards are a way bigger waste of money. I just don't think they qualify because everyone's not buying those. Wow, what a quality forum where people get lots of good suggestions. Cooling for the 14900K. This is a challenge. Sorry, my bad, signed Intel. There is a way though, and it's full custom water cooling. The good news is, they don't actually have to buy all of the parts for a full custom loop because they already own a radiator and fans, so all we've got to do is pick up the other pieces. And a pump and reservoir, and I never recommend cheaping out on that. So I like this Alpha Cool Ice Station VPP. It uses a D5 pump, which I had one die after 10 years, and that was unusual. It's an extremely reliable design. Then we just need a CPU block. I wouldn't spend a fortune on this first time around. You can always get yourself a fancy Plexi Nickel block later on down the line. And then we need four fittings, two for the CPU, and two for that pump reservoir combo. These 3-8-sinch barbs should probably match what's on the radiator based on i-by power, saying that the outer diameter of their tubing is about half an inch, which means it's either 3-8s or 5-8s, and you'll just have to measure it. If it's 5-8s, then just by half-inch fittings, and then 5-8-sinch tubing, and stretch it over everything. A zip tie is a great, not to mention affordable way, to make sure that the tubing won't slip off the barb. And post. This is fun. It's not fast, but it's fun. Plexi has a fork in it. Okay, this is tagged meme. I have actually seen stuff come back to life after being shorted. I dropped a screw into a server once, and I saw sparks. Holy s**t! What the f**k? Holy s**t! Holy s**t! And then that server went on to run in our server room for years afterward. There are protections built into modern boards against short circuits. Just don't count on them. Usually they die. Sometimes they might survive. Zip! Why is this coming apart? Oh my god, it's hot! Kirin 4 asks, is my monitor dying? Buh. First instinct? Yes. If it was your GPU, I would expect it to be smaller anomalies that are more distributed over the entire screen, and I would also expect it to be exacerbated by running a heavy load, whereas this seems to happen just at the desktop. And if it was your cable, I would expect it to, again, be distortion all over the screen or blanking out from time to time and then coming back fully. There is good news though. Based on these pictures, it looks like, from time to time, all of the pixels on the panel do light up, so the issue is probably the control board or the power supply, which can be obtained on eBay if you put in the exact model number, and LTT has some convenient guides on how to replace. Sometimes it can be so hard to find the right video, but I managed to find both the one where we replaced a control board and the one where we replaced a power supply. And both were successful. But it can be a bit of a gamble because if you aren't successful, well great. Now you're out all the money for a replacement monitor and all the money that you blew trying to fix your broken one. I used to this thermal paste. Oh, I mean this has already been responded to Hellenback. Hold on. Yeah, just because something's replied to already doesn't necessarily mean that they did a good job. This is right that the best way to start an argument with PC builders is the correct thermal paste application. It's just that then they went on to give a method that's way more work for no reason. Then this one, I'm spreading it out, no need to complicate it, but you've complicated it. Why are you putting your finger in a plastic bag and spreading it over the heat spreader? You do not need to do that. All right, here we go. The best way to ensure that you have full coverage of thermal paste over your integrated heat spreader is to just put it on blob, line, happy face. I don't care. Just put some thermal paste on, apply your cooler, fully tighten it down, and it'll spread out all the thermal compound, then take it off. Look at it. Either on the bottom of the heat sink or on the CPU itself. If you've got full coverage, great. Put it back on. And if there's any spots that are dry, probably it doesn't even matter. But hey, throw a little more thermal compound on there and put it on. You're good to go. Don't listen to anyone who tells you that you might get an air pocket stuck in there or anything like that. That is old Wig's tail stuff. The mounting pressure for your heat sink is far too high for that to be a concern. Wow. Prepping my 1590 for a water block. This is factory? That is awful. Well, there's two different answers. Number one is to use isopropyl alcohol or contact cleaner and a brush to scrub all that gun cutter there. Personally, I'm partial to using an old toothbrush because they're free. Everyone has an old toothbrush. Answer two is the cursed one. Clearly your GPU is working already. And in the past, we have actually run a CPU in a socket full of thermal compound. It doesn't matter. So just don't do anything. Put your new block on and go back to the blissful ignorance you had before you ever removed your stock cooler. Here's an interesting one. And seems to have been quite controversial already, but they want dual 140mm intakes then they want a top intake and rear and top exhausts. And of course, the top response doesn't address the question at all. It's just talking about the RPMs which are sort of the sides of the point. I agree with the top up voted actually responding to the question post from Dan, I'm a Dean account. Don't even bother with the top fans. You're not running super power hungry hardware anyway. So just have the front says an intake and have the back as an exhaust. Why have I been having bad 1% lows? I'll be averaging 140, but my 1% lows stay around 90. If you can recommend anything I can do to help, let me know. Oh, this first response though, you have a 1,700KF and you're like, buy a better CPU, buddy. They've got a 5070 Ti. It's a good GPU, it's a fast GPU. But like a 1,400KF is fine for that. I'm going to download this by a better CPU. Now what they need to do is turn off their FPS counter. 90FPS 1% lows, damn, do you know what I mean? People would be happy to have that, relax, buddy. Looking to upgrade my desk mat and your recommendations. Wait, this is from six months ago, you guys. It's because we're trying to recommend a desk pad. There's a desk pad on the desk, and I'll see if you store.com. I think they probably have a mouse pad already. Why is the top-up voted response? What is that Logitech keyboard that has nothing to do with their questions? Anyway, if you're looking for a nice desk pad, obviously we carry them at LTTstore.com. There, is that what you guys wanted? Sorry for replying to you literally six months later, my staff made me do it. A GTX 1070 runs well, then stutters, anyone seen a similar issue. No problems with heat, no problems with running out of VRAM, GPU stops boosting. Oh, well hold on a second. How do you know this isn't a problem with heat? You need to download yourself hardware info. There are a couple of posts already that suggest probable causes like thermal throttling or VRM's overheating, but they don't give the OP the tools to determine which one it is. If they download hardware info and then run games while that's running in the background, they can just check the maximum column to see if thermal throttling or power throttling are present on the GPU. The other thing that they don't mention is that the 1070 Ti is a little on the older side. If it still runs the OP's games well enough, then that's great. Keep using it. Keep it out of the landfill and save your money, but it's probably overdue for a thermal pace replacement. Fortunately, I know a guy who made a guide on how to do that 10 years ago. Wow, time flies. But he wants a recommendation on insulation behind inceiling speakers. Well, let me tell you what I learned. Don't put the insulation right up against the back of the speaker. This K9592 nailed this. I have nothing to add, but a nice little upvote here. I wish I could leave too. You need a box behind your inceiling speakers. It both gives the speaker enough air behind it to properly vibrate and create that sweet, sweet audio use so crave, and it helps to isolate the speaker from the floor above it so you don't get as much sound leakage. As for the insulation in the rest of the ceiling, well, that doesn't matter. You just use whatever noise blocking insulation you were already planning to use, whether it's that's or whether it's blown in. What a helpful redditor. Only every redditor was like SK9592. Advice on next upgrade. Looking at this picture, I'm going to say acoustic treatment for your room, but how about a dining room table? Sorry. Sorry, I'm not judging. Calcutec. I'm sure the wide lens is distorting the image, but it looks like the couches should be a lot closer to the screen. Oh my god. I get that this is our slash home theater, but you guys are so focused on what's the recommended couch distance from the screen, please buy a table. No, that's the real answer. Do you see their priorities here? Their house is so empty. Other than this, like theater area. In all seriousness though, the next thing that I would do is absolutely add some acoustic treatment to that room because you're going to be getting reflections all over the place. What terrible games were you good at and maybe even loved? Me? I could almost speed run super pitfall. I mean, this looks good. Let me see the terrible game. Oh, I've got one. I was really good at the Game Gear Power Rangers fighting game. I was freaking awesome at World Series Baseball too. I only owned like three games from my Game Gear and I never really got into Sonic, so I played the crap out of Mighty Morph and Power Rangers, World Series Baseball, and Lion King. But Lion King was actually a really good game, so it doesn't count. It's so hard. Yeah, it's hard. That's good. Living in Southern Arizona, I want to use outdoor radiators to get the heat out of my room. Tempts outside heat. 50 degrees. Flocked hot and head is so hardcore, like building evaporative bomb cooler. That's yet another thing we technically have a guide for. As you can see, you can achieve temperatures that are well below what you can do with a cooler that relies simply on ambient cooling, but you'll have to have this next to your computer. Honestly, I think this is another example of how particular communities can kind of get tunnel vision in their responses. These are great answers to the OP's question, helping them understand how to manage thermals through deleting the CPU or using evaporative cooling. But sometimes the OP doesn't know the right question to ask. I would actually suggest that the OP relocate their system and then use long, fiber optic cables which will probably cost them less than an elaborate water cooling setup to reposition their gaming PC outside of that room where the sun is not beating down on them. They did say that their air conditioning is adequate for the house is just that that one room gets hot. The only question is how to do it, and there's two main ways. Either you can go thunderbolt with a dock and an optical thunderbolt cable that has the advantage of being a single cable solution to wherever your PC happens to be, but it has the disadvantage of being quite expensive anywhere from about 500 to 700 dollars. Again, though, I'm only bringing this up because they were going to build a custom water cooling setup and run it outside. That's what I'm up against for cost. So if they don't want to spend that kind of money, the other option is to pick up an optical HDMI cable for their monitor and then run an optical USB cable and run that to a USB dock. The only thing that I'm stuck on right now is what kind of USB docking station to use. This one looks like it should work, but I have no personal experience with the Tobin 1 brand, so I might just have to disclaim that. Whatever path you choose, I'd recommend one of these to go along. It's a cute little PC remote switch from Silverstone that gives you a little fob like for your car that will either power on or reset your computer from pretty much anywhere in your house since it uses 2.4 gigahertz. I have a gaming laptop called the Radar GE68HX. I want to cool it down a bit. My heat is honestly pretty good. It's averaging around 85 and it doesn't bother me much. Alright, see you later. What's next? Ooh, capacitor fell off RAM. I mean, it might still work and I'm with Halo Elite fan. Thumbs up, only one way to find out. Not much can go wrong, other than a dead thing can be dead. Next up, CPU light is on, everything runs fine. What's the cause of this? So this is like a post code, hey? Is this AI? I'm sorry that you are experiencing this issue. You could try these. This has got to be AI. Who starts every response with, I'm sorry that you are experiencing this issue. Posting about cockatiels, no, I think you're real, I think you just respond like a customer support rep for some reason. I mostly agree with JCWTF here, if everything runs fine, just let it be. But it also wouldn't be a terrible idea to update the BIOS and just see if it goes away. So track medium, you might sound like AI, but I think you're on the right path. Alright, water cooling residue, here we go. It looks like they do have a little bit of particulate matter in their loop, you can see it built up on the fins down here through this accelerator plate. If I had to guess, I'd say it's some of that, but no, I wouldn't say that it is dried coolant. It's hard for coolant to dry out in a water loop. The only way to remove this gunk is to take off the cover of the block, clean it out with a toothbrush, no alcohol, okay, that looks like an acrylic top, so you are going to seriously discolor it, maybe even crack it, if you use alcohol to clean it, and then reassemble. I want a water cool ram and a very high end rig, but all top end ram comes with a heat spread permanently installed. You want a water cool ram, but soaking ram and alcohol gives you the willies. You're going to have to stone up. I realize this may not be a popular response on our slash water cooling, but you do not need to water cool your memory. Please, as someone who is water cooled ram, more than once, more than twice, just don't do it. This was fun, and probably the coolest part was how good most of the answers people were getting were. It's amazing to see the community come together and help each other, whether it's troubleshooting or configuring their next build, and like, how quickly people are responding, like we compiled this list, I think a few hours before I sat down here, and already a lot of them were getting really great responses. If you're looking for an awesome tech community, you can always check out the linestechtip.com forum, as well as the r-slashlinestechtip subreddit, or any of the other great communities that we highlighted today. Are we overdue for an AMA, speaking of Reddit actually? How long has it been? Eight years. We're also overdue for this segue, to our sponsor. I need a place where I can let off steam with floating, rolling, flying, death machines, tanks, helicopters, planes, and ships that I can use to solve all of my problems. You've been playing War Thunder for hours, I'm locking up the building now. You can play on mobile too. Or whatever the case may be, we don't really cover that.",
+  "model_size": "base",
+  "status": "ready",
+  "error_message": null,
+  "created_at": "2026-12-23T11:09:54.103503Z",
+  "updated_at": "2026-12-23T11:16:01.475533Z",
+  "segments": [
+    {
+      "id": "f399dfca-a967-424e-af12-4a576888a9a5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 0,
+      "start_seconds": 0.0,
+      "end_seconds": 4.72,
+      "text": "I've loved talking tech on the internet since before YouTube even existed for me to make"
+    },
+    {
+      "id": "3874a13a-01ea-4e18-963b-70b76d541e43",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 1,
+      "start_seconds": 4.72,
+      "end_seconds": 5.72,
+      "text": "it my job."
+    },
+    {
+      "id": "29ef0faa-c838-4bc5-966e-31138d89899a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 2,
+      "start_seconds": 5.72,
+      "end_seconds": 10.44,
+      "text": "And over the years, I've spent countless hours amassing tens of thousands of posts across"
+    },
+    {
+      "id": "b7a1427d-983e-49f5-bb39-09c551f21f54",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 3,
+      "start_seconds": 10.44,
+      "end_seconds": 13.72,
+      "text": "Reddit, YouTube comments, and good old-fashioned forums."
+    },
+    {
+      "id": "70eaa444-2bb3-4df9-b75d-6267a18cee4e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 4,
+      "start_seconds": 13.72,
+      "end_seconds": 18.72,
+      "text": "But with my busy schedule making videos these days, I almost never find time for it."
+    },
+    {
+      "id": "3f4ccaf7-829b-44d7-81f8-5d9b76d839b0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 5,
+      "start_seconds": 18.72,
+      "end_seconds": 20.36,
+      "text": "We'll just make it a video!"
+    },
+    {
+      "id": "f5987dfa-6695-4aff-8e2f-495777500630",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 6,
+      "start_seconds": 20.36,
+      "end_seconds": 21.68,
+      "text": "It's brilliant!"
+    },
+    {
+      "id": "9179334a-3644-4989-bbb5-f1c8f7eba9bf",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 7,
+      "start_seconds": 21.68,
+      "end_seconds": 26.84,
+      "text": "Then I can hang out on forums, answering your questions, and turn it into content."
+    },
+    {
+      "id": "30bd6994-8ab7-4fef-b349-e6a3c020877a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 8,
+      "start_seconds": 26.84,
+      "end_seconds": 28.36,
+      "text": "But I'll have to go undercover."
+    },
+    {
+      "id": "5971c1d5-9e65-4471-b915-77f67560133e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 9,
+      "start_seconds": 35.58,
+      "end_seconds": 38.9,
+      "text": "You know, creating burner accounts is going to be a lot of work."
+    },
+    {
+      "id": "e844a06f-8de1-480c-8077-cec9f66a77d3",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 10,
+      "start_seconds": 38.9,
+      "end_seconds": 40.78,
+      "text": "Who needs anonymity anyway?"
+    },
+    {
+      "id": "2a9410d1-24e6-4080-b466-e5ea30ef99ad",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 11,
+      "start_seconds": 40.78,
+      "end_seconds": 42.02,
+      "text": "Let's do this thing."
+    },
+    {
+      "id": "472e8b96-c66f-4ed3-93e2-c2c51056d5f7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 12,
+      "start_seconds": 42.02,
+      "end_seconds": 42.86,
+      "text": "Wow."
+    },
+    {
+      "id": "3be1bf6c-9387-43f9-8b3c-bc8f48f7d623",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 13,
+      "start_seconds": 42.86,
+      "end_seconds": 44.22,
+      "text": "This is factory?"
+    },
+    {
+      "id": "8a424f15-994c-4558-80ce-2913a5df5430",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 14,
+      "start_seconds": 44.22,
+      "end_seconds": 48.78,
+      "text": "Buddy wants a recommendation on insulation behind inceiling speakers."
+    },
+    {
+      "id": "68bc3d1e-e810-441d-a5b6-fcfe6bb31f2b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 15,
+      "start_seconds": 48.78,
+      "end_seconds": 52.14,
+      "text": "What terrible games were you good at, and maybe even loved?"
+    },
+    {
+      "id": "b056019b-e805-4bd5-945d-bf4f24dc55ab",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 16,
+      "start_seconds": 52.14,
+      "end_seconds": 55.74,
+      "text": "What's the most overrated PC accessory ever, please?"
+    },
+    {
+      "id": "d87efb91-d03c-4ce4-82d8-abb5a64420c6",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 17,
+      "start_seconds": 55.74,
+      "end_seconds": 58.66,
+      "text": "Please buy a table."
+    },
+    {
+      "id": "65a08139-c2ee-4ec8-8724-e532c30e43ff",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 18,
+      "start_seconds": 58.66,
+      "end_seconds": 60.22,
+      "text": "What's next?"
+    },
+    {
+      "id": "87f5f017-765a-4993-98a7-fdadf53e16b1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 19,
+      "start_seconds": 60.22,
+      "end_seconds": 62.5,
+      "text": "Where am I going with this segue?"
+    },
+    {
+      "id": "ae235080-0f37-435e-93f0-c2c6ef58430d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 20,
+      "start_seconds": 62.5,
+      "end_seconds": 63.82,
+      "text": "Oh my god."
+    },
+    {
+      "id": "21075817-de2c-41b6-b1ef-54f599f07400",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 21,
+      "start_seconds": 64.82,
+      "end_seconds": 66.06,
+      "text": "To our sponsor."
+    },
+    {
+      "id": "d0f1537b-2c79-4d43-9ec0-cde6aa3518ef",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 22,
+      "start_seconds": 66.06,
+      "end_seconds": 68.74,
+      "text": "Oh, so you want something fast?"
+    },
+    {
+      "id": "a87f2dbc-a5c3-4f44-8a9a-958469b5ff34",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 23,
+      "start_seconds": 68.74,
+      "end_seconds": 75.36,
+      "text": "Thanks plain stripper ships going to war, and if you didn't, then they're gonna go over"
+    },
+    {
+      "id": "ee291753-7f72-49e4-8838-b7cf86088fb1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 24,
+      "start_seconds": 75.36,
+      "end_seconds": 93.1,
+      "text": "device."
+    },
+    {
+      "id": "8d4ff34a-50a3-474e-af1c-b539e820c573",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 25,
+      "start_seconds": 93.1,
+      "end_seconds": 94.1,
+      "text": "First question."
+    },
+    {
+      "id": "e3731ae8-d00c-4d70-8df9-42eb482225ba",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 26,
+      "start_seconds": 94.1,
+      "end_seconds": 99.94,
+      "text": "Any ideas that's to why I need to unplug and re-plug my GPU every day when I start my"
+    },
+    {
+      "id": "2b357a1d-d31b-4c06-83bc-28ed0cef2ac1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 27,
+      "start_seconds": 99.94,
+      "end_seconds": 100.94,
+      "text": "computer?"
+    },
+    {
+      "id": "6215f135-7cba-4f57-b18d-479229f1dc71",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 28,
+      "start_seconds": 100.94,
+      "end_seconds": 101.94,
+      "text": "Wow."
+    },
+    {
+      "id": "ee52f50a-d7b2-4c34-bde8-65a50ab3d091",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 29,
+      "start_seconds": 101.94,
+      "end_seconds": 105.3,
+      "text": "You guys really didn't want to throw me an easy one, say?"
+    },
+    {
+      "id": "0fa83157-fc42-4f88-a288-3354f852640d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 30,
+      "start_seconds": 105.3,
+      "end_seconds": 107.54,
+      "text": "I guess that's why nobody has a response yet."
+    },
+    {
+      "id": "ea34500a-a391-4dc5-8f40-8d8e1529ac1e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 31,
+      "start_seconds": 107.54,
+      "end_seconds": 111.06,
+      "text": "My first thought is this poster is running quite an old platform."
+    },
+    {
+      "id": "cdebddb4-13b4-4546-895c-3ff0b4de1f71",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 32,
+      "start_seconds": 111.06,
+      "end_seconds": 116.58,
+      "text": "A 7th Gen Core i7 is enough to run plenty of modern games, but that tells me that their"
+    },
+    {
+      "id": "5f959c1a-30ff-447d-b01c-ed41a64d5be5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 33,
+      "start_seconds": 116.58,
+      "end_seconds": 121.66,
+      "text": "power supply and all the other accompanying components are also quite dated, and we can"
+    },
+    {
+      "id": "47411711-b320-4755-85c2-51f71ed71ebc",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 34,
+      "start_seconds": 121.66,
+      "end_seconds": 123.58,
+      "text": "confirm that down at the bottom."
+    },
+    {
+      "id": "00a9a1a5-7782-4763-bc80-9763fdf14cb9",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 35,
+      "start_seconds": 123.58,
+      "end_seconds": 126.14,
+      "text": "He's running PCI Express Gen 3."
+    },
+    {
+      "id": "4e8c4229-6063-4a14-b3bb-cca9016df864",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 36,
+      "start_seconds": 126.14,
+      "end_seconds": 128.18,
+      "text": "Now that's not inherently the end of the world."
+    },
+    {
+      "id": "6bb42312-3cb3-43e1-9b8f-e1423088c46f",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 37,
+      "start_seconds": 128.18,
+      "end_seconds": 134.22,
+      "text": "PCI Express is forward and backward compatible across the generations, so his Gen 5 GPU should"
+    },
+    {
+      "id": "576fec80-0159-48cb-9c66-ae2112a99196",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 38,
+      "start_seconds": 134.22,
+      "end_seconds": 140.1,
+      "text": "run just fine, but the real world doesn't always work out the same way that theories do."
+    },
+    {
+      "id": "7b883cff-50fa-44d0-819d-30bbe7d40493",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 39,
+      "start_seconds": 140.1,
+      "end_seconds": 144.1,
+      "text": "My first suggestion for no organization 2011 is to update the system BIOS."
+    },
+    {
+      "id": "8283a378-f210-4bb2-b5c7-c29ac0d55ef3",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 40,
+      "start_seconds": 144.1,
+      "end_seconds": 148.42,
+      "text": "This is our first line of defense against any kind of random incompatibilities."
+    },
+    {
+      "id": "dd1b1350-d455-45ae-a403-383dbc7c4539",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 41,
+      "start_seconds": 148.42,
+      "end_seconds": 152.38,
+      "text": "After that, we want to isolate our variables, and the first thing I would do is take the GPU"
+    },
+    {
+      "id": "3ea78692-2df5-42e4-880f-26eeb0d7f931",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 42,
+      "start_seconds": 152.38,
+      "end_seconds": 155.54,
+      "text": "out of the flaky system and put it in a known good one."
+    },
+    {
+      "id": "774dbaa7-4416-43c4-b76b-93659d8a1f37",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 43,
+      "start_seconds": 155.54,
+      "end_seconds": 157.98,
+      "text": "If it doesn't work, well hey, we solved the problem."
+    },
+    {
+      "id": "5a282c04-ac23-498f-a4dd-50cfedf61683",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 44,
+      "start_seconds": 157.98,
+      "end_seconds": 160.3,
+      "text": "We have a bad GPU, and we get an RMA."
+    },
+    {
+      "id": "8148daa9-f7e5-4f44-9ec1-b402f62207be",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 45,
+      "start_seconds": 160.3,
+      "end_seconds": 164.26,
+      "text": "If it does work just fine, well now we're back to our system where either, we probably need"
+    },
+    {
+      "id": "357ddef1-3e30-442f-8ee0-0759d13139ee",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 46,
+      "start_seconds": 164.26,
+      "end_seconds": 169.14,
+      "text": "to pick up a new power supply, because let alone the dated side, or it may just be time to"
+    },
+    {
+      "id": "bf97426c-8561-4206-84f1-09d26703616a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 47,
+      "start_seconds": 169.14,
+      "end_seconds": 170.14,
+      "text": "upgrade this system."
+    },
+    {
+      "id": "6b174ebf-7f55-4373-bffd-86c5c417831c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 48,
+      "start_seconds": 170.14,
+      "end_seconds": 176.5,
+      "text": "We're running PCI-E Gen 3, and only by 8, which means that GPU is getting just one quarter"
+    },
+    {
+      "id": "8f251ed2-7cc1-4c01-8217-afebca69c85c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 49,
+      "start_seconds": 176.5,
+      "end_seconds": 179.98,
+      "text": "of the bandwidth that's expecting, and we're not getting the most out of it."
+    },
+    {
+      "id": "a0200636-087d-4adb-b95e-9c85f7ce1150",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 50,
+      "start_seconds": 179.98,
+      "end_seconds": 183.7,
+      "text": "We don't need to go to a fully modern system, but I'd say at least something with PCI-E Gen"
+    },
+    {
+      "id": "439d9bae-97e4-4fb7-a0ff-0f9cbae5415f",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 51,
+      "start_seconds": 183.7,
+      "end_seconds": 186.58,
+      "text": "4, second hand, would be a great upgrade."
+    },
+    {
+      "id": "246f98b7-928c-431b-b4f6-93a8616df8e6",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 52,
+      "start_seconds": 186.58,
+      "end_seconds": 189.74,
+      "text": "Hopefully the second one's easier."
+    },
+    {
+      "id": "b78fce9e-4000-4d7b-b2a7-31338091fcbe",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 53,
+      "start_seconds": 189.74,
+      "end_seconds": 193.58,
+      "text": "What's the most overrated PC accessory ever?"
+    },
+    {
+      "id": "61113a06-059e-4a9c-9c27-9485e3d458ed",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 54,
+      "start_seconds": 193.58,
+      "end_seconds": 195.26,
+      "text": "This one's challenging too!"
+    },
+    {
+      "id": "3869dfdd-5435-4ad8-beb5-20ab5d3097ba",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 55,
+      "start_seconds": 195.34,
+      "end_seconds": 199.22,
+      "text": "The obvious one is the top-up voted one here, anything RGB, but I actually disagree with"
+    },
+    {
+      "id": "e85ecd59-3358-435d-bfb6-cc4b33f546d9",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 56,
+      "start_seconds": 199.22,
+      "end_seconds": 200.22,
+      "text": "that."
+    },
+    {
+      "id": "87314855-ba8f-4e31-8b1e-406e0e67ed0a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 57,
+      "start_seconds": 200.22,
+      "end_seconds": 205.54,
+      "text": "RGB can be an accessory, but in most cases it's just a feature of an accessory, and we've"
+    },
+    {
+      "id": "4483a22d-1f7a-4026-b97a-fdc1b61ae84c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 58,
+      "start_seconds": 205.54,
+      "end_seconds": 208.54,
+      "text": "gotten to the point where it usually doesn't even cost that much more, so who cares, it's"
+    },
+    {
+      "id": "de118496-f8fd-49f8-84fe-d1a106a62a4e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 59,
+      "start_seconds": 208.54,
+      "end_seconds": 209.94,
+      "text": "not written waste of money at that point."
+    },
+    {
+      "id": "2d24d6d9-d1c8-4e60-98aa-94e6d7e8146e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 60,
+      "start_seconds": 209.94,
+      "end_seconds": 213.3,
+      "text": "If I had to answer this, I would say it's got to be gaming headsets."
+    },
+    {
+      "id": "8de0f5e8-4762-455c-b345-86997f4d9a11",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 61,
+      "start_seconds": 213.3,
+      "end_seconds": 219.22,
+      "text": "Somehow, even though everyone knows that they suck, compared to picking up a standalone microphone"
+    },
+    {
+      "id": "c5777313-d11c-4d03-85de-a7ee7c09293d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 62,
+      "start_seconds": 219.22,
+      "end_seconds": 222.7,
+      "text": "and then just a nice pair of headphones, they still exist."
+    },
+    {
+      "id": "5b7dbb5a-3070-41bb-8935-5ac4b0231f87",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 63,
+      "start_seconds": 222.7,
+      "end_seconds": 227.18,
+      "text": "And if I go somewhere like Amazon, your top seller's list is full of either e-waste"
+    },
+    {
+      "id": "04fb4efe-07bf-4b39-933c-dfc1d00559fa",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 64,
+      "start_seconds": 227.18,
+      "end_seconds": 231.82,
+      "text": "disposable plastic garbage that you're going to end up buying five times, instead of just"
+    },
+    {
+      "id": "775ac964-52aa-471e-8df8-349f6167a0ba",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 65,
+      "start_seconds": 231.82,
+      "end_seconds": 236.66,
+      "text": "treating yourself to something nice once, or expensive gaming headsets that frankly just"
+    },
+    {
+      "id": "8f574d60-26ab-4a9e-94e6-bc3a4bdac25c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 66,
+      "start_seconds": 236.66,
+      "end_seconds": 241.46,
+      "text": "aren't going to sound as good, either for you, or for your fellow gamers."
+    },
+    {
+      "id": "385c5643-b580-438a-8c26-54d2a061c143",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 67,
+      "start_seconds": 241.46,
+      "end_seconds": 246.9,
+      "text": "And yet here we are, 4,000 people bought the Turtle Beach Stealth 600 in the last month."
+    },
+    {
+      "id": "2295aa72-20b5-4861-89cb-5afb7cbcf643",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 68,
+      "start_seconds": 246.9,
+      "end_seconds": 250.46,
+      "text": "With that said, wireless gaming keyboards are a way bigger waste of money."
+    },
+    {
+      "id": "1a860fa6-694d-4b07-bfee-a086ac52378c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 69,
+      "start_seconds": 250.46,
+      "end_seconds": 253.82,
+      "text": "I just don't think they qualify because everyone's not buying those."
+    },
+    {
+      "id": "b447f33d-ed26-44c7-8bf1-2276c7b7d458",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 70,
+      "start_seconds": 253.82,
+      "end_seconds": 260.41,
+      "text": "Wow, what a quality forum where people get lots of good suggestions."
+    },
+    {
+      "id": "93759d77-33bd-4a44-9909-843f707f1a92",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 71,
+      "start_seconds": 260.41,
+      "end_seconds": 262.17,
+      "text": "Cooling for the 14900K."
+    },
+    {
+      "id": "17cb3b55-7272-4d4d-9492-b3229be64c0a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 72,
+      "start_seconds": 262.17,
+      "end_seconds": 263.97,
+      "text": "This is a challenge."
+    },
+    {
+      "id": "0bd42b95-f2b5-456e-bb45-6f7add9fa7a2",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 73,
+      "start_seconds": 263.97,
+      "end_seconds": 268.49,
+      "text": "Sorry, my bad, signed Intel."
+    },
+    {
+      "id": "c6cd04b6-7e34-4258-8521-51291c90703a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 74,
+      "start_seconds": 268.49,
+      "end_seconds": 272.65,
+      "text": "There is a way though, and it's full custom water cooling."
+    },
+    {
+      "id": "7f6916cd-4e7e-46a3-9dfa-5191d4388a7b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 75,
+      "start_seconds": 272.65,
+      "end_seconds": 276.97,
+      "text": "The good news is, they don't actually have to buy all of the parts for a full custom loop"
+    },
+    {
+      "id": "178051b5-0651-481e-846f-67bce6f9d1d2",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 76,
+      "start_seconds": 276.97,
+      "end_seconds": 281.25,
+      "text": "because they already own a radiator and fans, so all we've got to do is pick up the other"
+    },
+    {
+      "id": "ac44c0ca-d53f-4a4f-8888-1468869b9bc5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 77,
+      "start_seconds": 281.25,
+      "end_seconds": 282.25,
+      "text": "pieces."
+    },
+    {
+      "id": "2659dbed-6de9-4431-8a90-a9675074ae4d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 78,
+      "start_seconds": 282.25,
+      "end_seconds": 285.69,
+      "text": "And a pump and reservoir, and I never recommend cheaping out on that."
+    },
+    {
+      "id": "129a3a55-894f-4df7-8a5d-783b7bd3477e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 79,
+      "start_seconds": 285.69,
+      "end_seconds": 288.41,
+      "text": "So I like this Alpha Cool Ice Station VPP."
+    },
+    {
+      "id": "ea6fc4f2-bc5c-4940-9c43-54bad8b17a1e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 80,
+      "start_seconds": 288.41,
+      "end_seconds": 293.97,
+      "text": "It uses a D5 pump, which I had one die after 10 years, and that was unusual."
+    },
+    {
+      "id": "fc6bef10-e0d7-44b9-80f1-517ab1239dec",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 81,
+      "start_seconds": 293.97,
+      "end_seconds": 296.05,
+      "text": "It's an extremely reliable design."
+    },
+    {
+      "id": "ddf4f71d-28e4-4886-88da-e110934d795b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 82,
+      "start_seconds": 296.05,
+      "end_seconds": 297.73,
+      "text": "Then we just need a CPU block."
+    },
+    {
+      "id": "6c98b9f5-2409-4cf6-88fb-5520e14b094b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 83,
+      "start_seconds": 297.73,
+      "end_seconds": 299.85,
+      "text": "I wouldn't spend a fortune on this first time around."
+    },
+    {
+      "id": "44caf597-ef53-447b-af22-eabcfe204171",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 84,
+      "start_seconds": 299.85,
+      "end_seconds": 303.81,
+      "text": "You can always get yourself a fancy Plexi Nickel block later on down the line."
+    },
+    {
+      "id": "640ff141-8c55-4fe1-bf84-5d93ae236ac7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 85,
+      "start_seconds": 303.81,
+      "end_seconds": 308.89,
+      "text": "And then we need four fittings, two for the CPU, and two for that pump reservoir combo."
+    },
+    {
+      "id": "777ccca2-9c08-477a-98f6-f0f3517ac489",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 86,
+      "start_seconds": 308.89,
+      "end_seconds": 312.93,
+      "text": "These 3-8-sinch barbs should probably match what's on the radiator based on i-by power,"
+    },
+    {
+      "id": "0fea941d-6a17-42a5-b95f-5da9118b0a80",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 87,
+      "start_seconds": 312.93,
+      "end_seconds": 317.53,
+      "text": "saying that the outer diameter of their tubing is about half an inch, which means it's either"
+    },
+    {
+      "id": "facaca7f-295e-4bcd-9018-ab209accf4f9",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 88,
+      "start_seconds": 317.53,
+      "end_seconds": 320.69,
+      "text": "3-8s or 5-8s, and you'll just have to measure it."
+    },
+    {
+      "id": "cc267aa1-47cc-4331-8250-5e6e0e6e3da7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 89,
+      "start_seconds": 320.69,
+      "end_seconds": 325.41,
+      "text": "If it's 5-8s, then just by half-inch fittings, and then 5-8-sinch tubing, and stretch it"
+    },
+    {
+      "id": "e5982cf6-a3fc-4c4f-b0ed-6b781bbbb34f",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 90,
+      "start_seconds": 325.41,
+      "end_seconds": 326.41,
+      "text": "over everything."
+    },
+    {
+      "id": "c11d5a9d-976b-4927-8d72-79ac419de96b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 91,
+      "start_seconds": 326.41,
+      "end_seconds": 330.33,
+      "text": "A zip tie is a great, not to mention affordable way, to make sure that the tubing won't slip"
+    },
+    {
+      "id": "47078e17-b350-48b5-b771-fcd2abf7373a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 92,
+      "start_seconds": 330.33,
+      "end_seconds": 331.77,
+      "text": "off the barb."
+    },
+    {
+      "id": "1e868837-7dc7-4e23-ab2a-27cdcc3e903d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 93,
+      "start_seconds": 331.77,
+      "end_seconds": 333.09,
+      "text": "And post."
+    },
+    {
+      "id": "eafabe66-efdc-41d9-a2ab-ba8695ea2e4f",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 94,
+      "start_seconds": 333.09,
+      "end_seconds": 334.09,
+      "text": "This is fun."
+    },
+    {
+      "id": "cdc1e5d9-1b1b-4893-bee8-5f26afb0a952",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 95,
+      "start_seconds": 334.09,
+      "end_seconds": 339.01,
+      "text": "It's not fast, but it's fun."
+    },
+    {
+      "id": "2cc8df29-69d8-4909-83ca-fa13a9a168a0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 96,
+      "start_seconds": 339.01,
+      "end_seconds": 340.01,
+      "text": "Plexi has a fork in it."
+    },
+    {
+      "id": "74d6e0a1-f2a0-452a-b295-bd29a1659064",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 97,
+      "start_seconds": 340.01,
+      "end_seconds": 342.37,
+      "text": "Okay, this is tagged meme."
+    },
+    {
+      "id": "ba6434f7-2049-4b8a-98a8-a862afa04df8",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 98,
+      "start_seconds": 342.37,
+      "end_seconds": 347.61,
+      "text": "I have actually seen stuff come back to life after being shorted."
+    },
+    {
+      "id": "a39a3993-0111-4f85-872f-bc958b46774c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 99,
+      "start_seconds": 347.61,
+      "end_seconds": 351.21,
+      "text": "I dropped a screw into a server once, and I saw sparks."
+    },
+    {
+      "id": "95d5af47-6d8a-4feb-b770-85e8ab2febe7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 100,
+      "start_seconds": 351.21,
+      "end_seconds": 352.21,
+      "text": "Holy s**t!"
+    },
+    {
+      "id": "2915e911-a00a-47c3-81bc-363fe99d4805",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 101,
+      "start_seconds": 352.21,
+      "end_seconds": 353.21,
+      "text": "What the f**k?"
+    },
+    {
+      "id": "272a706c-b065-43c8-b800-a6f637887521",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 102,
+      "start_seconds": 353.21,
+      "end_seconds": 354.21,
+      "text": "Holy s**t!"
+    },
+    {
+      "id": "e4ed94ae-3c30-4fc0-aac7-3cb58179b91e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 103,
+      "start_seconds": 354.21,
+      "end_seconds": 355.21,
+      "text": "Holy s**t!"
+    },
+    {
+      "id": "4bc6d129-7186-4ac3-9305-dfe5b7a503a2",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 104,
+      "start_seconds": 355.21,
+      "end_seconds": 359.53,
+      "text": "And then that server went on to run in our server room for years afterward."
+    },
+    {
+      "id": "76a8c429-e616-41e3-bd33-b64273662824",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 105,
+      "start_seconds": 359.53,
+      "end_seconds": 363.77,
+      "text": "There are protections built into modern boards against short circuits."
+    },
+    {
+      "id": "2e9f139b-a60e-4bb4-aa11-4049efc4537d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 106,
+      "start_seconds": 363.77,
+      "end_seconds": 365.97,
+      "text": "Just don't count on them."
+    },
+    {
+      "id": "e07ba13c-ecb1-43b9-9a44-377d49663959",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 107,
+      "start_seconds": 365.97,
+      "end_seconds": 368.45,
+      "text": "Usually they die."
+    },
+    {
+      "id": "7e6a8b12-63d3-4210-8e94-6301f3e0b9c2",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 108,
+      "start_seconds": 368.45,
+      "end_seconds": 370.45,
+      "text": "Sometimes they might survive."
+    },
+    {
+      "id": "a5e5b5b3-e219-48f2-9dda-d1df60148f01",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 109,
+      "start_seconds": 370.45,
+      "end_seconds": 371.45,
+      "text": "Zip!"
+    },
+    {
+      "id": "b7a88c74-59d6-431a-995d-95d8012b6276",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 110,
+      "start_seconds": 371.45,
+      "end_seconds": 372.45,
+      "text": "Why is this coming apart?"
+    },
+    {
+      "id": "1c6b6e89-c10f-4eb2-a48c-0bd2a3e11be0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 111,
+      "start_seconds": 372.45,
+      "end_seconds": 376.86,
+      "text": "Oh my god, it's hot!"
+    },
+    {
+      "id": "4e15d65c-ff15-41ab-9b0e-747b935018ab",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 112,
+      "start_seconds": 376.86,
+      "end_seconds": 379.9,
+      "text": "Kirin 4 asks, is my monitor dying?"
+    },
+    {
+      "id": "31502067-ac44-4bd2-83fc-3498198c750a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 113,
+      "start_seconds": 379.9,
+      "end_seconds": 381.22,
+      "text": "Buh."
+    },
+    {
+      "id": "225a20b8-d800-4fdd-8c58-751f981846f1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 114,
+      "start_seconds": 381.22,
+      "end_seconds": 382.22,
+      "text": "First instinct?"
+    },
+    {
+      "id": "e7c970f1-3a71-4f4a-a6ea-d1ed72faa9e7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 115,
+      "start_seconds": 382.22,
+      "end_seconds": 383.22,
+      "text": "Yes."
+    },
+    {
+      "id": "9e004748-bae2-4c16-b761-fc9a8a3bfd0e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 116,
+      "start_seconds": 383.22,
+      "end_seconds": 388.62,
+      "text": "If it was your GPU, I would expect it to be smaller anomalies that are more distributed over"
+    },
+    {
+      "id": "442d7ffa-56ea-47ed-9053-a50f0b64d6f9",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 117,
+      "start_seconds": 388.62,
+      "end_seconds": 393.58,
+      "text": "the entire screen, and I would also expect it to be exacerbated by running a heavy load,"
+    },
+    {
+      "id": "26120dce-b626-4416-be6e-91b0290e0814",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 118,
+      "start_seconds": 393.58,
+      "end_seconds": 396.42,
+      "text": "whereas this seems to happen just at the desktop."
+    },
+    {
+      "id": "b8019df6-ae92-40c6-b7a2-3ecf61f273dd",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 119,
+      "start_seconds": 396.42,
+      "end_seconds": 401.5,
+      "text": "And if it was your cable, I would expect it to, again, be distortion all over the screen"
+    },
+    {
+      "id": "b7ab5a58-da53-4a7e-96fa-36b43369726e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 120,
+      "start_seconds": 401.5,
+      "end_seconds": 405.46,
+      "text": "or blanking out from time to time and then coming back fully."
+    },
+    {
+      "id": "2c70b61e-57f3-444c-88c2-5bd4a5df83fb",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 121,
+      "start_seconds": 405.46,
+      "end_seconds": 406.82,
+      "text": "There is good news though."
+    },
+    {
+      "id": "5eaa0d58-561e-4448-beab-8948cb3dda9b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 122,
+      "start_seconds": 406.82,
+      "end_seconds": 411.82,
+      "text": "Based on these pictures, it looks like, from time to time, all of the pixels on the panel"
+    },
+    {
+      "id": "c0d6c897-d50d-4847-b907-fd69673335b7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 123,
+      "start_seconds": 411.82,
+      "end_seconds": 419.06,
+      "text": "do light up, so the issue is probably the control board or the power supply, which can be obtained"
+    },
+    {
+      "id": "e0e00d11-f2f8-441a-b5e3-b4a0b05ee6e7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 124,
+      "start_seconds": 419.06,
+      "end_seconds": 424.58,
+      "text": "on eBay if you put in the exact model number, and LTT has some convenient guides on how to"
+    },
+    {
+      "id": "3662113c-20df-41f7-a8c7-3928b123893d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 125,
+      "start_seconds": 424.58,
+      "end_seconds": 425.58,
+      "text": "replace."
+    },
+    {
+      "id": "9517c535-0148-4727-b0b9-5a04db4481ba",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 126,
+      "start_seconds": 425.58,
+      "end_seconds": 430.22,
+      "text": "Sometimes it can be so hard to find the right video, but I managed to find both the one"
+    },
+    {
+      "id": "d3989089-c5a3-4a9b-9a40-10d96a610ba9",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 127,
+      "start_seconds": 430.22,
+      "end_seconds": 434.22,
+      "text": "where we replaced a control board and the one where we replaced a power supply."
+    },
+    {
+      "id": "a92ddb86-9a13-461d-9222-8f1042b875fe",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 128,
+      "start_seconds": 434.22,
+      "end_seconds": 436.34,
+      "text": "And both were successful."
+    },
+    {
+      "id": "9d48fddf-b832-4371-8c77-7047968acc1f",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 129,
+      "start_seconds": 436.34,
+      "end_seconds": 442.18,
+      "text": "But it can be a bit of a gamble because if you aren't successful, well great."
+    },
+    {
+      "id": "f5611961-9396-4708-9600-d61b5487f357",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 130,
+      "start_seconds": 442.18,
+      "end_seconds": 446.06,
+      "text": "Now you're out all the money for a replacement monitor and all the money that you blew trying"
+    },
+    {
+      "id": "c61af7d7-4385-4800-8b1e-09f7293ede1f",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 131,
+      "start_seconds": 446.06,
+      "end_seconds": 451.07,
+      "text": "to fix your broken one."
+    },
+    {
+      "id": "a91f4b08-df77-4044-adbc-a90972869b04",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 132,
+      "start_seconds": 451.07,
+      "end_seconds": 452.59,
+      "text": "I used to this thermal paste."
+    },
+    {
+      "id": "04ecfa5e-7481-41e9-94d8-9ac298aa54c1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 133,
+      "start_seconds": 452.59,
+      "end_seconds": 456.27,
+      "text": "Oh, I mean this has already been responded to Hellenback."
+    },
+    {
+      "id": "f7fa9378-18fd-43d2-be45-f1cdbbd0a9f4",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 134,
+      "start_seconds": 456.27,
+      "end_seconds": 457.27,
+      "text": "Hold on."
+    },
+    {
+      "id": "5fd1aa6d-ca5e-4afd-b12e-46533dcc7f4f",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 135,
+      "start_seconds": 457.83,
+      "end_seconds": 461.63,
+      "text": "Yeah, just because something's replied to already doesn't necessarily mean that they"
+    },
+    {
+      "id": "6ac5a68d-4fd2-449f-8f56-08b71b106440",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 136,
+      "start_seconds": 461.63,
+      "end_seconds": 463.03,
+      "text": "did a good job."
+    },
+    {
+      "id": "b54d4141-fd2a-428d-ae7f-dedad770c5f5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 137,
+      "start_seconds": 463.03,
+      "end_seconds": 467.07,
+      "text": "This is right that the best way to start an argument with PC builders is the correct thermal"
+    },
+    {
+      "id": "5d0245b2-3c34-4bc5-8c7d-b118fa430657",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 138,
+      "start_seconds": 467.07,
+      "end_seconds": 468.07,
+      "text": "paste application."
+    },
+    {
+      "id": "642b4874-ef89-4d2d-8108-5bce75ea42b0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 139,
+      "start_seconds": 468.07,
+      "end_seconds": 473.47,
+      "text": "It's just that then they went on to give a method that's way more work for no reason."
+    },
+    {
+      "id": "87765027-f8b6-48e0-befd-0c00af9f27c8",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 140,
+      "start_seconds": 473.47,
+      "end_seconds": 478.55,
+      "text": "Then this one, I'm spreading it out, no need to complicate it, but you've complicated it."
+    },
+    {
+      "id": "f15ce62f-421f-4957-a02d-6bdb7ba8cef0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 141,
+      "start_seconds": 478.55,
+      "end_seconds": 482.55,
+      "text": "Why are you putting your finger in a plastic bag and spreading it over the heat spreader?"
+    },
+    {
+      "id": "f3f4aab5-1b39-48be-ac88-437574e9b01a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 142,
+      "start_seconds": 482.55,
+      "end_seconds": 484.55,
+      "text": "You do not need to do that."
+    },
+    {
+      "id": "bb46ad99-0683-45c4-8919-74a70f509968",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 143,
+      "start_seconds": 484.55,
+      "end_seconds": 486.15,
+      "text": "All right, here we go."
+    },
+    {
+      "id": "0f1bf810-596b-498c-9d2c-847cb7d0c0d1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 144,
+      "start_seconds": 486.15,
+      "end_seconds": 489.75,
+      "text": "The best way to ensure that you have full coverage of thermal paste over your integrated"
+    },
+    {
+      "id": "3b32286b-167e-4fea-98b4-95edc0a8cd50",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 145,
+      "start_seconds": 489.75,
+      "end_seconds": 494.07,
+      "text": "heat spreader is to just put it on blob, line, happy face."
+    },
+    {
+      "id": "c29fa8c9-76f8-4cd4-a320-c26472eace9b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 146,
+      "start_seconds": 494.07,
+      "end_seconds": 495.07,
+      "text": "I don't care."
+    },
+    {
+      "id": "c9523770-b85d-4f78-a863-de06fd024442",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 147,
+      "start_seconds": 495.07,
+      "end_seconds": 499.31,
+      "text": "Just put some thermal paste on, apply your cooler, fully tighten it down, and it'll spread"
+    },
+    {
+      "id": "7212c931-2301-4191-8edb-2494e4f9c265",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 148,
+      "start_seconds": 499.31,
+      "end_seconds": 502.67,
+      "text": "out all the thermal compound, then take it off."
+    },
+    {
+      "id": "40d110d0-ad77-4a04-9da2-a5e994f0f31b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 149,
+      "start_seconds": 502.67,
+      "end_seconds": 503.67,
+      "text": "Look at it."
+    },
+    {
+      "id": "11f695c5-30f6-4c06-842b-85ec11f8fc3a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 150,
+      "start_seconds": 503.67,
+      "end_seconds": 506.39,
+      "text": "Either on the bottom of the heat sink or on the CPU itself."
+    },
+    {
+      "id": "6d6bd57a-a09c-42e6-acb7-2050a491dd6e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 151,
+      "start_seconds": 506.39,
+      "end_seconds": 508.67,
+      "text": "If you've got full coverage, great."
+    },
+    {
+      "id": "211f3184-df74-4730-a015-d3dbc29b9c0f",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 152,
+      "start_seconds": 508.67,
+      "end_seconds": 509.67,
+      "text": "Put it back on."
+    },
+    {
+      "id": "9feabd91-7cbf-4972-9dc2-62ae0ea0697f",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 153,
+      "start_seconds": 509.67,
+      "end_seconds": 514.15,
+      "text": "And if there's any spots that are dry, probably it doesn't even matter."
+    },
+    {
+      "id": "35936e05-dfc4-4256-98ee-3bafb70c31ce",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 154,
+      "start_seconds": 514.15,
+      "end_seconds": 517.71,
+      "text": "But hey, throw a little more thermal compound on there and put it on."
+    },
+    {
+      "id": "4ab4383f-b325-43bd-80a3-917b532322b0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 155,
+      "start_seconds": 517.71,
+      "end_seconds": 518.71,
+      "text": "You're good to go."
+    },
+    {
+      "id": "35b123f8-e70d-452a-91c1-6c65a5bcda42",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 156,
+      "start_seconds": 518.71,
+      "end_seconds": 522.19,
+      "text": "Don't listen to anyone who tells you that you might get an air pocket stuck in there or anything"
+    },
+    {
+      "id": "c2b71deb-49f9-4a94-9324-856908ad5815",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 157,
+      "start_seconds": 522.19,
+      "end_seconds": 523.19,
+      "text": "like that."
+    },
+    {
+      "id": "e15d9bef-b904-40a4-861e-d72041a196a5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 158,
+      "start_seconds": 523.19,
+      "end_seconds": 524.35,
+      "text": "That is old Wig's tail stuff."
+    },
+    {
+      "id": "28372746-5f1a-4c49-a59c-7f6c5e2fa5b6",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 159,
+      "start_seconds": 524.35,
+      "end_seconds": 530.82,
+      "text": "The mounting pressure for your heat sink is far too high for that to be a concern."
+    },
+    {
+      "id": "84e3f614-1b11-429f-a6ee-92ed448050bf",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 160,
+      "start_seconds": 530.82,
+      "end_seconds": 532.82,
+      "text": "Wow."
+    },
+    {
+      "id": "9348a4d7-1ea0-41ad-98a5-798c30dc91c6",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 161,
+      "start_seconds": 532.82,
+      "end_seconds": 535.9,
+      "text": "Prepping my 1590 for a water block."
+    },
+    {
+      "id": "67844ee5-ca40-4f7e-9daf-ec194dac33d3",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 162,
+      "start_seconds": 535.9,
+      "end_seconds": 537.34,
+      "text": "This is factory?"
+    },
+    {
+      "id": "c910e85c-acb5-40cc-8f79-3e9da36bb962",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 163,
+      "start_seconds": 537.34,
+      "end_seconds": 539.22,
+      "text": "That is awful."
+    },
+    {
+      "id": "1b113525-5d1b-4e4d-bce3-5ffb25d8d9a5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 164,
+      "start_seconds": 539.22,
+      "end_seconds": 541.5,
+      "text": "Well, there's two different answers."
+    },
+    {
+      "id": "19c07034-137b-40ac-a901-97b3e905357d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 165,
+      "start_seconds": 541.5,
+      "end_seconds": 546.26,
+      "text": "Number one is to use isopropyl alcohol or contact cleaner and a brush to scrub all"
+    },
+    {
+      "id": "ea7de014-0f13-4ca0-b678-5933d26769f3",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 166,
+      "start_seconds": 546.26,
+      "end_seconds": 547.58,
+      "text": "that gun cutter there."
+    },
+    {
+      "id": "01b7344f-89a6-4409-bc73-8db11070bf9c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 167,
+      "start_seconds": 547.58,
+      "end_seconds": 551.22,
+      "text": "Personally, I'm partial to using an old toothbrush because they're free."
+    },
+    {
+      "id": "9c5f5395-5b26-48a6-97c2-4266ff23482a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 168,
+      "start_seconds": 551.22,
+      "end_seconds": 552.98,
+      "text": "Everyone has an old toothbrush."
+    },
+    {
+      "id": "468e8703-f125-4b78-a541-634225570a65",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 169,
+      "start_seconds": 552.98,
+      "end_seconds": 554.66,
+      "text": "Answer two is the cursed one."
+    },
+    {
+      "id": "255811aa-9b9e-4934-81d4-bfdc7f2b5b1c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 170,
+      "start_seconds": 554.66,
+      "end_seconds": 556.66,
+      "text": "Clearly your GPU is working already."
+    },
+    {
+      "id": "b3d41731-1f1c-41c6-89fe-7a75aab644b1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 171,
+      "start_seconds": 556.66,
+      "end_seconds": 561.94,
+      "text": "And in the past, we have actually run a CPU in a socket full of thermal compound."
+    },
+    {
+      "id": "9aa89875-f610-4ee5-a29f-4b871ca22c9b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 172,
+      "start_seconds": 561.94,
+      "end_seconds": 562.94,
+      "text": "It doesn't matter."
+    },
+    {
+      "id": "1ec0fe78-ac91-4985-b68f-42c4228016d9",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 173,
+      "start_seconds": 562.94,
+      "end_seconds": 563.94,
+      "text": "So just don't do anything."
+    },
+    {
+      "id": "0d9dd748-2fc3-4465-bbcf-bdc2281b9a51",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 174,
+      "start_seconds": 563.94,
+      "end_seconds": 568.06,
+      "text": "Put your new block on and go back to the blissful ignorance you had before you ever removed"
+    },
+    {
+      "id": "8fcfbfb3-3211-4d42-bf99-ef2eb5e831d6",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 175,
+      "start_seconds": 568.06,
+      "end_seconds": 573.02,
+      "text": "your stock cooler."
+    },
+    {
+      "id": "edee8413-2609-45cd-a1d1-bb046a828fa1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 176,
+      "start_seconds": 573.02,
+      "end_seconds": 574.5,
+      "text": "Here's an interesting one."
+    },
+    {
+      "id": "4b884c47-b191-4cdd-be52-93c4b3a1ff11",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 177,
+      "start_seconds": 574.5,
+      "end_seconds": 581.98,
+      "text": "And seems to have been quite controversial already, but they want dual 140mm intakes then"
+    },
+    {
+      "id": "24453844-4214-4ff9-a752-76e9b46995f9",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 178,
+      "start_seconds": 581.98,
+      "end_seconds": 586.42,
+      "text": "they want a top intake and rear and top exhausts."
+    },
+    {
+      "id": "4514d522-54b6-4c5b-9088-053db4464193",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 179,
+      "start_seconds": 586.42,
+      "end_seconds": 589.3,
+      "text": "And of course, the top response doesn't address the question at all."
+    },
+    {
+      "id": "0b80f994-1e35-41f1-ba3e-b6eda39d6604",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 180,
+      "start_seconds": 589.3,
+      "end_seconds": 593.34,
+      "text": "It's just talking about the RPMs which are sort of the sides of the point."
+    },
+    {
+      "id": "9c833a67-2df2-4979-9e76-ca1b9d8a7e27",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 181,
+      "start_seconds": 593.34,
+      "end_seconds": 599.22,
+      "text": "I agree with the top up voted actually responding to the question post from Dan, I'm a Dean"
+    },
+    {
+      "id": "5fbf507e-27dd-4995-a841-8033e7e62266",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 182,
+      "start_seconds": 599.22,
+      "end_seconds": 600.22,
+      "text": "account."
+    },
+    {
+      "id": "e6362464-3d56-4f2c-aae6-a6af42df40cf",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 183,
+      "start_seconds": 600.22,
+      "end_seconds": 601.78,
+      "text": "Don't even bother with the top fans."
+    },
+    {
+      "id": "f96895b9-5906-447f-aec1-b0c09711b51b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 184,
+      "start_seconds": 601.78,
+      "end_seconds": 604.54,
+      "text": "You're not running super power hungry hardware anyway."
+    },
+    {
+      "id": "e3373835-2f13-485f-ad5c-de131f8490e5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 185,
+      "start_seconds": 604.54,
+      "end_seconds": 611.19,
+      "text": "So just have the front says an intake and have the back as an exhaust."
+    },
+    {
+      "id": "6ff84f31-3317-4cb9-95a6-c6f25548556b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 186,
+      "start_seconds": 611.19,
+      "end_seconds": 613.67,
+      "text": "Why have I been having bad 1% lows?"
+    },
+    {
+      "id": "9385a82f-6aab-4ebb-a70a-3492430fb8c1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 187,
+      "start_seconds": 613.67,
+      "end_seconds": 617.75,
+      "text": "I'll be averaging 140, but my 1% lows stay around 90."
+    },
+    {
+      "id": "3c6048f7-7302-4111-abbb-ce730e5ba2c2",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 188,
+      "start_seconds": 617.75,
+      "end_seconds": 620.47,
+      "text": "If you can recommend anything I can do to help, let me know."
+    },
+    {
+      "id": "cd358b7a-8355-44bc-8d4d-9b78feb75353",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 189,
+      "start_seconds": 620.47,
+      "end_seconds": 627.23,
+      "text": "Oh, this first response though, you have a 1,700KF and you're like, buy a better CPU, buddy."
+    },
+    {
+      "id": "0cc1acfd-57f0-468b-aa25-cff5f03e1640",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 190,
+      "start_seconds": 627.23,
+      "end_seconds": 629.03,
+      "text": "They've got a 5070 Ti."
+    },
+    {
+      "id": "911c79b6-fad8-4c7d-b629-d6dc7526ed52",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 191,
+      "start_seconds": 629.03,
+      "end_seconds": 631.39,
+      "text": "It's a good GPU, it's a fast GPU."
+    },
+    {
+      "id": "17f5a12e-170a-4e76-b4ad-0f3d7d7d0cf4",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 192,
+      "start_seconds": 631.39,
+      "end_seconds": 634.91,
+      "text": "But like a 1,400KF is fine for that."
+    },
+    {
+      "id": "982ee9a9-f98e-4a8c-8217-de17a050146c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 193,
+      "start_seconds": 634.91,
+      "end_seconds": 637.47,
+      "text": "I'm going to download this by a better CPU."
+    },
+    {
+      "id": "548478b5-8fc3-4350-bfb3-de3cfff220c3",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 194,
+      "start_seconds": 637.47,
+      "end_seconds": 639.71,
+      "text": "Now what they need to do is turn off their FPS counter."
+    },
+    {
+      "id": "28f50147-1c91-484a-b415-925384a85dd4",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 195,
+      "start_seconds": 639.71,
+      "end_seconds": 642.83,
+      "text": "90FPS 1% lows, damn, do you know what I mean?"
+    },
+    {
+      "id": "22021305-0e5a-4c57-8e6c-5f852437c6b7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 196,
+      "start_seconds": 642.83,
+      "end_seconds": 649.03,
+      "text": "People would be happy to have that, relax, buddy."
+    },
+    {
+      "id": "8b31076a-ddf1-4f8c-a193-2d77955182fb",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 197,
+      "start_seconds": 649.03,
+      "end_seconds": 651.51,
+      "text": "Looking to upgrade my desk mat and your recommendations."
+    },
+    {
+      "id": "d4130821-4dab-4a20-ba24-17d486980222",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 198,
+      "start_seconds": 651.51,
+      "end_seconds": 654.11,
+      "text": "Wait, this is from six months ago, you guys."
+    },
+    {
+      "id": "257383e1-1c69-4aa9-96c1-2a6c2db67dac",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 199,
+      "start_seconds": 654.11,
+      "end_seconds": 656.87,
+      "text": "It's because we're trying to recommend a desk pad."
+    },
+    {
+      "id": "5365c566-670b-4ace-97fd-f08901adfd05",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 200,
+      "start_seconds": 656.87,
+      "end_seconds": 659.47,
+      "text": "There's a desk pad on the desk, and I'll see if you store.com."
+    },
+    {
+      "id": "2137e179-7eb2-4239-8bba-7d662ede1d28",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 201,
+      "start_seconds": 659.47,
+      "end_seconds": 661.79,
+      "text": "I think they probably have a mouse pad already."
+    },
+    {
+      "id": "3f2ddf46-165c-4ca2-a8bb-db3e8fc8add6",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 202,
+      "start_seconds": 661.79,
+      "end_seconds": 664.15,
+      "text": "Why is the top-up voted response?"
+    },
+    {
+      "id": "5fe769f1-2fe1-468b-a27f-38bbae0397f5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 203,
+      "start_seconds": 664.15,
+      "end_seconds": 668.07,
+      "text": "What is that Logitech keyboard that has nothing to do with their questions?"
+    },
+    {
+      "id": "f8325c80-f438-4957-adb3-92c11e54083b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 204,
+      "start_seconds": 668.07,
+      "end_seconds": 672.99,
+      "text": "Anyway, if you're looking for a nice desk pad, obviously we carry them at LTTstore.com."
+    },
+    {
+      "id": "e65783dc-f441-4388-97a0-693a2d11cd49",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 205,
+      "start_seconds": 672.99,
+      "end_seconds": 674.51,
+      "text": "There, is that what you guys wanted?"
+    },
+    {
+      "id": "6bb17c7e-c7fe-40b6-b65c-6ed6bc7a0ef1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 206,
+      "start_seconds": 674.51,
+      "end_seconds": 678.99,
+      "text": "Sorry for replying to you literally six months later, my staff made me do it."
+    },
+    {
+      "id": "95329734-7e1d-40a4-aed4-e355da703f72",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 207,
+      "start_seconds": 678.99,
+      "end_seconds": 687.42,
+      "text": "A GTX 1070 runs well, then stutters, anyone seen a similar issue."
+    },
+    {
+      "id": "28410714-7b62-4d21-bf50-bb740ed9fae5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 208,
+      "start_seconds": 687.42,
+      "end_seconds": 692.42,
+      "text": "No problems with heat, no problems with running out of VRAM, GPU stops boosting."
+    },
+    {
+      "id": "d81cc0a2-090b-42bf-843d-08d96e495e4b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 209,
+      "start_seconds": 692.42,
+      "end_seconds": 694.14,
+      "text": "Oh, well hold on a second."
+    },
+    {
+      "id": "2c069c6e-3d33-4ae3-9f23-5e2fcfd61086",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 210,
+      "start_seconds": 694.14,
+      "end_seconds": 695.94,
+      "text": "How do you know this isn't a problem with heat?"
+    },
+    {
+      "id": "3690cc8e-33c2-43b9-8933-cf032511656d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 211,
+      "start_seconds": 695.94,
+      "end_seconds": 698.38,
+      "text": "You need to download yourself hardware info."
+    },
+    {
+      "id": "6edf5e04-be45-4fad-ab35-c3a2ebe49bf9",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 212,
+      "start_seconds": 698.38,
+      "end_seconds": 703.38,
+      "text": "There are a couple of posts already that suggest probable causes like thermal throttling or"
+    },
+    {
+      "id": "5dee2212-9f30-4995-b6f9-45dbca7e925d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 213,
+      "start_seconds": 703.38,
+      "end_seconds": 709.14,
+      "text": "VRM's overheating, but they don't give the OP the tools to determine which one it is."
+    },
+    {
+      "id": "6b931c26-0e6c-4bf3-8703-cc38a96d2383",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 214,
+      "start_seconds": 709.14,
+      "end_seconds": 713.54,
+      "text": "If they download hardware info and then run games while that's running in the background,"
+    },
+    {
+      "id": "aca53489-139c-4762-9324-264b7f9acfe8",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 215,
+      "start_seconds": 713.54,
+      "end_seconds": 717.7,
+      "text": "they can just check the maximum column to see if thermal throttling or power throttling are"
+    },
+    {
+      "id": "3c3cd1d2-93be-4db5-b875-2b0ea444ea3b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 216,
+      "start_seconds": 717.7,
+      "end_seconds": 719.02,
+      "text": "present on the GPU."
+    },
+    {
+      "id": "469449ed-8af1-41c9-a45f-5d7623fb8051",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 217,
+      "start_seconds": 719.02,
+      "end_seconds": 722.98,
+      "text": "The other thing that they don't mention is that the 1070 Ti is a little on the older side."
+    },
+    {
+      "id": "61d1f8be-21cb-4fdf-a976-f940cf96deca",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 218,
+      "start_seconds": 722.98,
+      "end_seconds": 726.38,
+      "text": "If it still runs the OP's games well enough, then that's great."
+    },
+    {
+      "id": "a53124bb-4fef-4873-a621-038f3af8e027",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 219,
+      "start_seconds": 726.38,
+      "end_seconds": 727.38,
+      "text": "Keep using it."
+    },
+    {
+      "id": "13abdd34-4bb4-49e9-bb26-be522c34514a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 220,
+      "start_seconds": 727.38,
+      "end_seconds": 730.66,
+      "text": "Keep it out of the landfill and save your money, but it's probably overdue for a thermal"
+    },
+    {
+      "id": "0c257bb6-cd3a-42a0-b2fc-555566dd481a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 221,
+      "start_seconds": 730.66,
+      "end_seconds": 731.66,
+      "text": "pace replacement."
+    },
+    {
+      "id": "9a7762ce-d27f-474b-a913-7828004c059e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 222,
+      "start_seconds": 731.66,
+      "end_seconds": 736.22,
+      "text": "Fortunately, I know a guy who made a guide on how to do that 10 years ago."
+    },
+    {
+      "id": "b17c6dac-e08a-42fb-97df-62f2eb1e846b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 223,
+      "start_seconds": 736.22,
+      "end_seconds": 742.55,
+      "text": "Wow, time flies."
+    },
+    {
+      "id": "82991c37-6380-4e69-8dc6-1e24f40afde7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 224,
+      "start_seconds": 742.55,
+      "end_seconds": 746.67,
+      "text": "But he wants a recommendation on insulation behind inceiling speakers."
+    },
+    {
+      "id": "6569d23c-7c32-4d1e-b251-ff47f0df22d1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 225,
+      "start_seconds": 746.67,
+      "end_seconds": 749.71,
+      "text": "Well, let me tell you what I learned."
+    },
+    {
+      "id": "4212cb9d-a4fc-4d49-a980-13345820f478",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 226,
+      "start_seconds": 749.71,
+      "end_seconds": 754.15,
+      "text": "Don't put the insulation right up against the back of the speaker."
+    },
+    {
+      "id": "5df0c1b5-f6f5-4953-8a75-92d496058f7a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 227,
+      "start_seconds": 754.15,
+      "end_seconds": 756.07,
+      "text": "This K9592 nailed this."
+    },
+    {
+      "id": "9346d7da-735e-461c-af9a-22a3092c85a3",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 228,
+      "start_seconds": 756.07,
+      "end_seconds": 758.95,
+      "text": "I have nothing to add, but a nice little upvote here."
+    },
+    {
+      "id": "00b2471b-edd6-451d-9cb0-ff7b06db5443",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 229,
+      "start_seconds": 758.95,
+      "end_seconds": 760.47,
+      "text": "I wish I could leave too."
+    },
+    {
+      "id": "8923487b-47c8-44dd-99eb-8b8343127146",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 230,
+      "start_seconds": 760.47,
+      "end_seconds": 763.11,
+      "text": "You need a box behind your inceiling speakers."
+    },
+    {
+      "id": "b1afd99a-a3bf-46d8-9748-94019d1ce901",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 231,
+      "start_seconds": 763.11,
+      "end_seconds": 768.71,
+      "text": "It both gives the speaker enough air behind it to properly vibrate and create that sweet,"
+    },
+    {
+      "id": "513e7df5-5b1c-45b3-af93-89238ec8579a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 232,
+      "start_seconds": 768.71,
+      "end_seconds": 774.19,
+      "text": "sweet audio use so crave, and it helps to isolate the speaker from the floor above it so you"
+    },
+    {
+      "id": "2d4fc7a5-b946-4980-af67-e268a5ae9a65",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 233,
+      "start_seconds": 774.19,
+      "end_seconds": 776.31,
+      "text": "don't get as much sound leakage."
+    },
+    {
+      "id": "78d4e645-03c5-4152-87dc-e688ed33f3a5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 234,
+      "start_seconds": 776.31,
+      "end_seconds": 779.07,
+      "text": "As for the insulation in the rest of the ceiling, well, that doesn't matter."
+    },
+    {
+      "id": "d242253d-261a-463a-ac7c-378c2ad935a2",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 235,
+      "start_seconds": 779.07,
+      "end_seconds": 783.47,
+      "text": "You just use whatever noise blocking insulation you were already planning to use, whether it's"
+    },
+    {
+      "id": "3ed1e0ce-928e-43a6-ba03-936bc7f76b8b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 236,
+      "start_seconds": 783.47,
+      "end_seconds": 785.51,
+      "text": "that's or whether it's blown in."
+    },
+    {
+      "id": "7fd9c7ef-c154-48ef-8cb2-84d08db1eb9a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 237,
+      "start_seconds": 785.51,
+      "end_seconds": 787.03,
+      "text": "What a helpful redditor."
+    },
+    {
+      "id": "8b56256c-b6a1-43d8-878a-7530c03bb197",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 238,
+      "start_seconds": 787.03,
+      "end_seconds": 792.26,
+      "text": "Only every redditor was like SK9592."
+    },
+    {
+      "id": "b4421237-553c-43ec-bb9b-b414f3a56a5f",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 239,
+      "start_seconds": 792.26,
+      "end_seconds": 793.82,
+      "text": "Advice on next upgrade."
+    },
+    {
+      "id": "f36c6441-7bf7-4c80-9423-24f231d76fa3",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 240,
+      "start_seconds": 793.82,
+      "end_seconds": 797.54,
+      "text": "Looking at this picture, I'm going to say acoustic treatment for your room, but how about a dining"
+    },
+    {
+      "id": "fef45686-f97c-4dde-acad-68a352117567",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 241,
+      "start_seconds": 797.54,
+      "end_seconds": 798.54,
+      "text": "room table?"
+    },
+    {
+      "id": "2dcce2aa-b6ef-4a7d-8b7e-d0abaf931d64",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 242,
+      "start_seconds": 798.54,
+      "end_seconds": 801.37,
+      "text": "Sorry."
+    },
+    {
+      "id": "f39843ce-e2b8-4cb3-9b07-214966ce9ba0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 243,
+      "start_seconds": 801.37,
+      "end_seconds": 802.37,
+      "text": "Sorry, I'm not judging."
+    },
+    {
+      "id": "afa21852-a2c7-4e72-a97e-c1f5269a7b1a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 244,
+      "start_seconds": 802.37,
+      "end_seconds": 803.37,
+      "text": "Calcutec."
+    },
+    {
+      "id": "b69f11ec-7f61-466f-8fd4-92827efbac1d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 245,
+      "start_seconds": 803.37,
+      "end_seconds": 807.85,
+      "text": "I'm sure the wide lens is distorting the image, but it looks like the couches should be a lot"
+    },
+    {
+      "id": "62c12a3e-8265-4bfd-aa12-e56aee20dae0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 246,
+      "start_seconds": 807.85,
+      "end_seconds": 809.85,
+      "text": "closer to the screen."
+    },
+    {
+      "id": "1aa8bf79-ac3c-4bda-a26b-0a44f810f4d6",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 247,
+      "start_seconds": 809.85,
+      "end_seconds": 810.85,
+      "text": "Oh my god."
+    },
+    {
+      "id": "3f522ae3-4c81-49a0-a398-d165080508c4",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 248,
+      "start_seconds": 810.85,
+      "end_seconds": 816.69,
+      "text": "I get that this is our slash home theater, but you guys are so focused on what's the recommended"
+    },
+    {
+      "id": "6f20cb2b-d900-4205-bd08-53aef421ba58",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 249,
+      "start_seconds": 816.69,
+      "end_seconds": 821.17,
+      "text": "couch distance from the screen, please buy a table."
+    },
+    {
+      "id": "e55d2aa8-dc74-4969-a2c6-9e8745a07a0b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 250,
+      "start_seconds": 821.17,
+      "end_seconds": 823.57,
+      "text": "No, that's the real answer."
+    },
+    {
+      "id": "5af87248-23be-48be-a24d-673599bf7259",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 251,
+      "start_seconds": 823.57,
+      "end_seconds": 825.49,
+      "text": "Do you see their priorities here?"
+    },
+    {
+      "id": "9170aa2c-4dbe-4025-a58c-57d92ec45dce",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 252,
+      "start_seconds": 825.49,
+      "end_seconds": 828.09,
+      "text": "Their house is so empty."
+    },
+    {
+      "id": "4530f40a-b6c8-42f1-8c4e-0497b5c90ef0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 253,
+      "start_seconds": 828.09,
+      "end_seconds": 830.89,
+      "text": "Other than this, like theater area."
+    },
+    {
+      "id": "5895d9b9-7299-4c7f-8371-121b8042a138",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 254,
+      "start_seconds": 830.89,
+      "end_seconds": 834.77,
+      "text": "In all seriousness though, the next thing that I would do is absolutely add some acoustic"
+    },
+    {
+      "id": "1880bd59-4161-45d0-9f71-02f01285706a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 255,
+      "start_seconds": 834.77,
+      "end_seconds": 840.57,
+      "text": "treatment to that room because you're going to be getting reflections all over the place."
+    },
+    {
+      "id": "fbae9162-3dc2-4d80-b0b4-bfcf24c7d4c6",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 256,
+      "start_seconds": 840.57,
+      "end_seconds": 843.97,
+      "text": "What terrible games were you good at and maybe even loved?"
+    },
+    {
+      "id": "7590db3d-8b15-471d-9a3a-810a6e1656c9",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 257,
+      "start_seconds": 843.97,
+      "end_seconds": 844.97,
+      "text": "Me?"
+    },
+    {
+      "id": "7b00cd56-98de-4cae-8443-8355c9de2d0a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 258,
+      "start_seconds": 844.97,
+      "end_seconds": 846.45,
+      "text": "I could almost speed run super pitfall."
+    },
+    {
+      "id": "eab43776-6dd2-42a5-8584-9a6cf403aac5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 259,
+      "start_seconds": 846.45,
+      "end_seconds": 848.33,
+      "text": "I mean, this looks good."
+    },
+    {
+      "id": "8b57f3f4-6c51-45bb-b635-df8a5fbc903e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 260,
+      "start_seconds": 848.33,
+      "end_seconds": 849.65,
+      "text": "Let me see the terrible game."
+    },
+    {
+      "id": "2f6263ff-72a0-4572-ac1c-4102a94bfefb",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 261,
+      "start_seconds": 849.65,
+      "end_seconds": 851.69,
+      "text": "Oh, I've got one."
+    },
+    {
+      "id": "ad8d2906-52c4-4121-a041-3abdb3bbdbbf",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 262,
+      "start_seconds": 851.69,
+      "end_seconds": 855.97,
+      "text": "I was really good at the Game Gear Power Rangers fighting game."
+    },
+    {
+      "id": "353fef0d-8d22-4409-9ae2-f0d5b2f3d0b0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 263,
+      "start_seconds": 855.97,
+      "end_seconds": 858.77,
+      "text": "I was freaking awesome at World Series Baseball too."
+    },
+    {
+      "id": "b59368a7-18d0-47af-bc15-32fc9fe9d72d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 264,
+      "start_seconds": 858.77,
+      "end_seconds": 863.37,
+      "text": "I only owned like three games from my Game Gear and I never really got into Sonic, so I played"
+    },
+    {
+      "id": "020a9207-412f-4f09-bcfa-f6441afca898",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 265,
+      "start_seconds": 863.37,
+      "end_seconds": 868.41,
+      "text": "the crap out of Mighty Morph and Power Rangers, World Series Baseball, and Lion King."
+    },
+    {
+      "id": "90c4cfb8-232a-43a4-9146-ced1fe6a3eba",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 266,
+      "start_seconds": 868.41,
+      "end_seconds": 871.61,
+      "text": "But Lion King was actually a really good game, so it doesn't count."
+    },
+    {
+      "id": "23eac899-eca0-4241-a667-296ba95e9d0d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 267,
+      "start_seconds": 871.61,
+      "end_seconds": 872.61,
+      "text": "It's so hard."
+    },
+    {
+      "id": "cdc36c0b-2428-40de-b086-228cb32ea873",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 268,
+      "start_seconds": 872.61,
+      "end_seconds": 873.85,
+      "text": "Yeah, it's hard."
+    },
+    {
+      "id": "ac290a7a-474d-46c7-9adc-d6a9dffcf33e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 269,
+      "start_seconds": 873.85,
+      "end_seconds": 877.06,
+      "text": "That's good."
+    },
+    {
+      "id": "32707bb7-0efc-40ec-bae3-a0c8688cf23a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 270,
+      "start_seconds": 877.06,
+      "end_seconds": 883.1,
+      "text": "Living in Southern Arizona, I want to use outdoor radiators to get the heat out of my room."
+    },
+    {
+      "id": "2ac2e292-4042-46ca-8b9c-27d6dd0d050d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 271,
+      "start_seconds": 883.1,
+      "end_seconds": 884.58,
+      "text": "Tempts outside heat."
+    },
+    {
+      "id": "76234d23-a4e9-4c8d-a732-0479a77ec0d4",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 272,
+      "start_seconds": 884.58,
+      "end_seconds": 885.58,
+      "text": "50 degrees."
+    },
+    {
+      "id": "4e95a530-ce92-46c5-a875-44f582b34e10",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 273,
+      "start_seconds": 885.58,
+      "end_seconds": 893.51,
+      "text": "Flocked hot and head is so hardcore, like building evaporative bomb cooler."
+    },
+    {
+      "id": "83860804-6467-433a-abbf-d459d6968c3e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 274,
+      "start_seconds": 893.51,
+      "end_seconds": 897.07,
+      "text": "That's yet another thing we technically have a guide for."
+    },
+    {
+      "id": "f9131288-e7ed-43a3-ac4d-16ca0e5d03ac",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 275,
+      "start_seconds": 897.07,
+      "end_seconds": 901.19,
+      "text": "As you can see, you can achieve temperatures that are well below what you can do with a cooler"
+    },
+    {
+      "id": "09a311b4-c575-412c-be64-693b0a49d09b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 276,
+      "start_seconds": 901.19,
+      "end_seconds": 907.83,
+      "text": "that relies simply on ambient cooling, but you'll have to have this next to your computer."
+    },
+    {
+      "id": "8f64944e-33a0-434c-a4a0-6bc067ef86cc",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 277,
+      "start_seconds": 907.83,
+      "end_seconds": 911.83,
+      "text": "Honestly, I think this is another example of how particular communities can kind of get"
+    },
+    {
+      "id": "2b3e8c68-aaeb-4e70-bb5d-1213ad0d77ea",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 278,
+      "start_seconds": 911.83,
+      "end_seconds": 913.75,
+      "text": "tunnel vision in their responses."
+    },
+    {
+      "id": "7d57b842-d055-4be6-9531-578c6edfc67a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 279,
+      "start_seconds": 913.75,
+      "end_seconds": 918.63,
+      "text": "These are great answers to the OP's question, helping them understand how to manage thermals"
+    },
+    {
+      "id": "3ac15fa8-28f3-4c82-83d7-650df188d888",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 280,
+      "start_seconds": 918.63,
+      "end_seconds": 922.51,
+      "text": "through deleting the CPU or using evaporative cooling."
+    },
+    {
+      "id": "68fa3f81-c4c8-4591-aa28-72331c6af324",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 281,
+      "start_seconds": 922.51,
+      "end_seconds": 926.03,
+      "text": "But sometimes the OP doesn't know the right question to ask."
+    },
+    {
+      "id": "05eff6a6-a1c5-4f26-8706-5c7641a8bf26",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 282,
+      "start_seconds": 926.03,
+      "end_seconds": 932.47,
+      "text": "I would actually suggest that the OP relocate their system and then use long, fiber optic cables"
+    },
+    {
+      "id": "c4674140-df7a-47be-8ea1-7f0f442e7320",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 283,
+      "start_seconds": 932.47,
+      "end_seconds": 937.59,
+      "text": "which will probably cost them less than an elaborate water cooling setup to reposition their"
+    },
+    {
+      "id": "14180474-94b1-4634-a9c6-1c57f57a29ea",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 284,
+      "start_seconds": 937.59,
+      "end_seconds": 942.35,
+      "text": "gaming PC outside of that room where the sun is not beating down on them."
+    },
+    {
+      "id": "825863be-827a-4958-a803-f7750f62a376",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 285,
+      "start_seconds": 942.35,
+      "end_seconds": 946.83,
+      "text": "They did say that their air conditioning is adequate for the house is just that that one room"
+    },
+    {
+      "id": "7bae038e-af0c-4e7f-8c4e-8d256f28ca68",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 286,
+      "start_seconds": 946.83,
+      "end_seconds": 947.83,
+      "text": "gets hot."
+    },
+    {
+      "id": "d729a4d4-1ad3-4e0d-8810-edbe2deb8960",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 287,
+      "start_seconds": 947.83,
+      "end_seconds": 950.51,
+      "text": "The only question is how to do it, and there's two main ways."
+    },
+    {
+      "id": "fe0ac7cb-fa4f-489b-99a7-f96ccf149413",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 288,
+      "start_seconds": 950.51,
+      "end_seconds": 955.99,
+      "text": "Either you can go thunderbolt with a dock and an optical thunderbolt cable that has the advantage"
+    },
+    {
+      "id": "040a7d19-5aa7-46f5-8aa4-e26ccc5adc8c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 289,
+      "start_seconds": 955.99,
+      "end_seconds": 961.39,
+      "text": "of being a single cable solution to wherever your PC happens to be, but it has the disadvantage"
+    },
+    {
+      "id": "fff6d937-f231-4ebc-b140-481b3b330cce",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 290,
+      "start_seconds": 961.39,
+      "end_seconds": 965.59,
+      "text": "of being quite expensive anywhere from about 500 to 700 dollars."
+    },
+    {
+      "id": "ff20d460-0eac-4ea0-ae84-b932eecff5db",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 291,
+      "start_seconds": 966.11,
+      "end_seconds": 970.03,
+      "text": "Again, though, I'm only bringing this up because they were going to build a custom water"
+    },
+    {
+      "id": "a4bb828d-9124-4616-bc53-6af240fec797",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 292,
+      "start_seconds": 970.03,
+      "end_seconds": 972.39,
+      "text": "cooling setup and run it outside."
+    },
+    {
+      "id": "977e0fb5-da5a-4974-a192-ba3218a60e6e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 293,
+      "start_seconds": 972.39,
+      "end_seconds": 974.31,
+      "text": "That's what I'm up against for cost."
+    },
+    {
+      "id": "d4dc4417-ef22-4ae7-b754-d70e940e37b6",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 294,
+      "start_seconds": 974.31,
+      "end_seconds": 978.03,
+      "text": "So if they don't want to spend that kind of money, the other option is to pick up an"
+    },
+    {
+      "id": "94f596eb-a3b4-48d1-96e9-7ed1d90185d3",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 295,
+      "start_seconds": 978.03,
+      "end_seconds": 983.47,
+      "text": "optical HDMI cable for their monitor and then run an optical USB cable and run that to a USB"
+    },
+    {
+      "id": "6dc7e42f-546b-48fc-a606-9171b5fcdfc5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 296,
+      "start_seconds": 983.47,
+      "end_seconds": 984.47,
+      "text": "dock."
+    },
+    {
+      "id": "af11aeb8-9604-4e6d-8485-2939dd8855c3",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 297,
+      "start_seconds": 984.47,
+      "end_seconds": 989.39,
+      "text": "The only thing that I'm stuck on right now is what kind of USB docking station to use."
+    },
+    {
+      "id": "c83ec61b-5fa3-4570-8cbb-a0fa7faaff17",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 298,
+      "start_seconds": 989.39,
+      "end_seconds": 994.43,
+      "text": "This one looks like it should work, but I have no personal experience with the Tobin 1 brand,"
+    },
+    {
+      "id": "04394de3-a50f-47dd-836d-ceab32d0fe43",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 299,
+      "start_seconds": 994.43,
+      "end_seconds": 997.95,
+      "text": "so I might just have to disclaim that."
+    },
+    {
+      "id": "8a63b821-9273-4016-a22a-7efd2b554dca",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 300,
+      "start_seconds": 997.95,
+      "end_seconds": 1000.55,
+      "text": "Whatever path you choose, I'd recommend one of these to go along."
+    },
+    {
+      "id": "87a17d5f-e820-4683-aeb7-7ac3ce53dcac",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 301,
+      "start_seconds": 1000.55,
+      "end_seconds": 1004.59,
+      "text": "It's a cute little PC remote switch from Silverstone that gives you a little fob like for your"
+    },
+    {
+      "id": "ada01651-8193-473e-97c0-387d5cd83945",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 302,
+      "start_seconds": 1004.59,
+      "end_seconds": 1009.03,
+      "text": "car that will either power on or reset your computer from pretty much anywhere in your house"
+    },
+    {
+      "id": "3333ee3b-4ae8-4ef6-8b85-650a62a67324",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 303,
+      "start_seconds": 1009.03,
+      "end_seconds": 1014.43,
+      "text": "since it uses 2.4 gigahertz."
+    },
+    {
+      "id": "72ff5664-13d4-4612-ae98-d542abd74806",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 304,
+      "start_seconds": 1014.43,
+      "end_seconds": 1018.03,
+      "text": "I have a gaming laptop called the Radar GE68HX."
+    },
+    {
+      "id": "c54c2bff-cd6b-4031-a438-887da65423ac",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 305,
+      "start_seconds": 1018.03,
+      "end_seconds": 1020.67,
+      "text": "I want to cool it down a bit."
+    },
+    {
+      "id": "669df45f-86c9-47a5-b1b4-f96c47839f21",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 306,
+      "start_seconds": 1020.67,
+      "end_seconds": 1022.79,
+      "text": "My heat is honestly pretty good."
+    },
+    {
+      "id": "204c59c8-e074-44d2-960c-6b17633ffc50",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 307,
+      "start_seconds": 1022.79,
+      "end_seconds": 1025.99,
+      "text": "It's averaging around 85 and it doesn't bother me much."
+    },
+    {
+      "id": "8a8babec-281c-4d67-8f34-e2fb111075b5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 308,
+      "start_seconds": 1025.99,
+      "end_seconds": 1028.47,
+      "text": "Alright, see you later."
+    },
+    {
+      "id": "dbc14c41-51cc-4f3d-9217-8a02dcc41259",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 309,
+      "start_seconds": 1028.47,
+      "end_seconds": 1031.74,
+      "text": "What's next?"
+    },
+    {
+      "id": "476c137f-d926-40b1-b054-d4d0304aaad1",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 310,
+      "start_seconds": 1031.74,
+      "end_seconds": 1036.28,
+      "text": "Ooh, capacitor fell off RAM."
+    },
+    {
+      "id": "27f6b5e1-ea14-45aa-afda-fb09eaed67dc",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 311,
+      "start_seconds": 1036.28,
+      "end_seconds": 1041.88,
+      "text": "I mean, it might still work and I'm with Halo Elite fan."
+    },
+    {
+      "id": "49e2cc4b-a842-4ada-8186-34d1a44454d5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 312,
+      "start_seconds": 1041.88,
+      "end_seconds": 1044.32,
+      "text": "Thumbs up, only one way to find out."
+    },
+    {
+      "id": "f97a2cd6-ce25-4a76-868a-a9dd5e655b6f",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 313,
+      "start_seconds": 1044.32,
+      "end_seconds": 1048.92,
+      "text": "Not much can go wrong, other than a dead thing can be dead."
+    },
+    {
+      "id": "1c477a87-46b1-4268-a1ab-3dc349b9b293",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 314,
+      "start_seconds": 1048.92,
+      "end_seconds": 1052.28,
+      "text": "Next up, CPU light is on, everything runs fine."
+    },
+    {
+      "id": "5935f8d1-9fe2-4c0f-a6db-3854ac0ee730",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 315,
+      "start_seconds": 1052.28,
+      "end_seconds": 1053.28,
+      "text": "What's the cause of this?"
+    },
+    {
+      "id": "46f7ba0b-b13b-4e35-9758-4b3ab9f968bc",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 316,
+      "start_seconds": 1053.28,
+      "end_seconds": 1055.72,
+      "text": "So this is like a post code, hey?"
+    },
+    {
+      "id": "075d502c-dfac-4f46-8785-082a9a37025b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 317,
+      "start_seconds": 1055.72,
+      "end_seconds": 1057.24,
+      "text": "Is this AI?"
+    },
+    {
+      "id": "25840886-8520-4061-8ef2-405d80ee7fb0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 318,
+      "start_seconds": 1057.24,
+      "end_seconds": 1060.16,
+      "text": "I'm sorry that you are experiencing this issue."
+    },
+    {
+      "id": "dd8790e3-69e4-4086-99c1-51c34e973c24",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 319,
+      "start_seconds": 1060.16,
+      "end_seconds": 1061.92,
+      "text": "You could try these."
+    },
+    {
+      "id": "50a3f007-8cdb-4526-b403-5571bd2ca79c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 320,
+      "start_seconds": 1061.92,
+      "end_seconds": 1063.52,
+      "text": "This has got to be AI."
+    },
+    {
+      "id": "a2660e4f-0d8e-48c7-919a-6dc213a08da7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 321,
+      "start_seconds": 1063.52,
+      "end_seconds": 1067.64,
+      "text": "Who starts every response with, I'm sorry that you are experiencing this issue."
+    },
+    {
+      "id": "ffccd634-c391-4c87-b65f-fffc245cbe1c",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 322,
+      "start_seconds": 1067.64,
+      "end_seconds": 1072.2,
+      "text": "Posting about cockatiels, no, I think you're real, I think you just respond like a customer"
+    },
+    {
+      "id": "619c5b47-246f-43cd-82dc-419df67821e8",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 323,
+      "start_seconds": 1072.2,
+      "end_seconds": 1073.84,
+      "text": "support rep for some reason."
+    },
+    {
+      "id": "f8f33047-97e1-446f-9772-d30ccbab9894",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 324,
+      "start_seconds": 1073.84,
+      "end_seconds": 1078.8,
+      "text": "I mostly agree with JCWTF here, if everything runs fine, just let it be."
+    },
+    {
+      "id": "97ca913e-a95a-4756-820c-8b8af97084a3",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 325,
+      "start_seconds": 1078.8,
+      "end_seconds": 1083.04,
+      "text": "But it also wouldn't be a terrible idea to update the BIOS and just see if it goes away."
+    },
+    {
+      "id": "7307f2c9-9aa9-4683-a0c8-c7dbbdb09638",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 326,
+      "start_seconds": 1083.04,
+      "end_seconds": 1089.32,
+      "text": "So track medium, you might sound like AI, but I think you're on the right path."
+    },
+    {
+      "id": "124e38fb-0174-46a1-bced-09e8e1e6e1a7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 327,
+      "start_seconds": 1089.32,
+      "end_seconds": 1092.72,
+      "text": "Alright, water cooling residue, here we go."
+    },
+    {
+      "id": "a78b0566-a48e-4d6b-abdb-423a0281e036",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 328,
+      "start_seconds": 1092.72,
+      "end_seconds": 1096.2,
+      "text": "It looks like they do have a little bit of particulate matter in their loop, you can see it built"
+    },
+    {
+      "id": "98e8dffb-1090-4437-a970-7b79f6b08fe6",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 329,
+      "start_seconds": 1096.2,
+      "end_seconds": 1099.52,
+      "text": "up on the fins down here through this accelerator plate."
+    },
+    {
+      "id": "e676509f-dfbc-4645-b803-3f785e505b77",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 330,
+      "start_seconds": 1099.52,
+      "end_seconds": 1104.8,
+      "text": "If I had to guess, I'd say it's some of that, but no, I wouldn't say that it is dried coolant."
+    },
+    {
+      "id": "ae0a1dd1-c42d-4d38-bc6e-141ec1c81d19",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 331,
+      "start_seconds": 1104.8,
+      "end_seconds": 1107.76,
+      "text": "It's hard for coolant to dry out in a water loop."
+    },
+    {
+      "id": "d327fb4c-c603-4764-857b-e74d8177adba",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 332,
+      "start_seconds": 1107.76,
+      "end_seconds": 1112.68,
+      "text": "The only way to remove this gunk is to take off the cover of the block, clean it out with"
+    },
+    {
+      "id": "01adb25f-2053-41c5-8968-59e359c0adf0",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 333,
+      "start_seconds": 1112.68,
+      "end_seconds": 1119.0,
+      "text": "a toothbrush, no alcohol, okay, that looks like an acrylic top, so you are going to seriously"
+    },
+    {
+      "id": "59d6b1d1-d180-4019-8ef9-dc485149e210",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 334,
+      "start_seconds": 1119.0,
+      "end_seconds": 1123.4,
+      "text": "discolor it, maybe even crack it, if you use alcohol to clean it, and then reassemble."
+    },
+    {
+      "id": "e0a932ad-f758-4d4b-a8e7-ac993eb7219b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 335,
+      "start_seconds": 1123.4,
+      "end_seconds": 1130.06,
+      "text": "I want a water cool ram and a very high end rig, but all top end ram comes with a heat spread"
+    },
+    {
+      "id": "c402f10e-a0fb-4c89-a703-12accbb6bb63",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 336,
+      "start_seconds": 1130.06,
+      "end_seconds": 1131.74,
+      "text": "permanently installed."
+    },
+    {
+      "id": "164e8473-d627-4620-8ff2-68d387455994",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 337,
+      "start_seconds": 1131.74,
+      "end_seconds": 1136.7,
+      "text": "You want a water cool ram, but soaking ram and alcohol gives you the willies."
+    },
+    {
+      "id": "094e497c-5159-43a6-8b9f-140c3a8e9d85",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 338,
+      "start_seconds": 1136.7,
+      "end_seconds": 1138.54,
+      "text": "You're going to have to stone up."
+    },
+    {
+      "id": "580b7aac-b6e4-4a5e-b9cb-730d7c77bc75",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 339,
+      "start_seconds": 1138.54,
+      "end_seconds": 1144.26,
+      "text": "I realize this may not be a popular response on our slash water cooling, but you do not need"
+    },
+    {
+      "id": "2c9805df-0295-4604-b068-ba4bdc8a1ac5",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 340,
+      "start_seconds": 1144.26,
+      "end_seconds": 1146.18,
+      "text": "to water cool your memory."
+    },
+    {
+      "id": "9968876b-e71d-42a9-a376-1cf254f01307",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 341,
+      "start_seconds": 1146.18,
+      "end_seconds": 1151.66,
+      "text": "Please, as someone who is water cooled ram, more than once, more than twice, just don't"
+    },
+    {
+      "id": "52f2fb48-9fa3-45f9-ba00-b75bad5bf4b7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 342,
+      "start_seconds": 1151.66,
+      "end_seconds": 1152.66,
+      "text": "do it."
+    },
+    {
+      "id": "7613edf9-e32f-4832-8f67-6ea6bc5f4919",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 343,
+      "start_seconds": 1152.66,
+      "end_seconds": 1157.38,
+      "text": "This was fun, and probably the coolest part was how good most of the answers people were"
+    },
+    {
+      "id": "f3539a96-c538-41f5-bf78-2a7912a58855",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 344,
+      "start_seconds": 1157.38,
+      "end_seconds": 1158.38,
+      "text": "getting were."
+    },
+    {
+      "id": "582b6a0a-539e-4633-942e-6c2d4fb51695",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 345,
+      "start_seconds": 1158.38,
+      "end_seconds": 1162.1,
+      "text": "It's amazing to see the community come together and help each other, whether it's troubleshooting"
+    },
+    {
+      "id": "5db04800-16fb-47e9-9e36-f945eaeed625",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 346,
+      "start_seconds": 1162.1,
+      "end_seconds": 1167.1,
+      "text": "or configuring their next build, and like, how quickly people are responding, like we compiled"
+    },
+    {
+      "id": "f7b18939-7f60-43d8-b046-c0ac76b4a436",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 347,
+      "start_seconds": 1167.1,
+      "end_seconds": 1170.78,
+      "text": "this list, I think a few hours before I sat down here, and already a lot of them were getting"
+    },
+    {
+      "id": "aa275676-77f5-422b-96ad-01662bcd25c8",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 348,
+      "start_seconds": 1170.78,
+      "end_seconds": 1171.78,
+      "text": "really great responses."
+    },
+    {
+      "id": "0f543dcc-b339-49ae-be54-001144093b7a",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 349,
+      "start_seconds": 1171.78,
+      "end_seconds": 1177.1,
+      "text": "If you're looking for an awesome tech community, you can always check out the linestechtip.com forum,"
+    },
+    {
+      "id": "1360dd83-4ecb-445c-8a74-d67fbc272d98",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 350,
+      "start_seconds": 1177.1,
+      "end_seconds": 1181.06,
+      "text": "as well as the r-slashlinestechtip subreddit, or any of the other great communities that we"
+    },
+    {
+      "id": "54fea970-db87-4514-9cd1-80024d9a8194",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 351,
+      "start_seconds": 1181.06,
+      "end_seconds": 1182.06,
+      "text": "highlighted today."
+    },
+    {
+      "id": "7ed0b992-9c2d-4cf5-9780-48aa0967f8ab",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 352,
+      "start_seconds": 1182.06,
+      "end_seconds": 1185.18,
+      "text": "Are we overdue for an AMA, speaking of Reddit actually?"
+    },
+    {
+      "id": "287c0cb7-96a6-4aa2-8081-b756263a042d",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 353,
+      "start_seconds": 1185.18,
+      "end_seconds": 1187.38,
+      "text": "How long has it been?"
+    },
+    {
+      "id": "315ee268-1a68-4de7-9027-2dcd6bcffa9b",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 354,
+      "start_seconds": 1187.38,
+      "end_seconds": 1188.38,
+      "text": "Eight years."
+    },
+    {
+      "id": "7ee32717-c4ba-479f-a206-7296f1a6c5f8",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 355,
+      "start_seconds": 1188.38,
+      "end_seconds": 1191.14,
+      "text": "We're also overdue for this segue, to our sponsor."
+    },
+    {
+      "id": "89f1f47f-0edc-4d7f-97ea-4e8291c82ad6",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 356,
+      "start_seconds": 1191.14,
+      "end_seconds": 1201.14,
+      "text": "I need a place where I can let off steam with floating, rolling, flying, death machines,"
+    },
+    {
+      "id": "d74a8664-63b4-436c-8cef-4ea65fdeb84e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 357,
+      "start_seconds": 1201.14,
+      "end_seconds": 1210.14,
+      "text": "tanks, helicopters, planes, and ships that I can use to solve all of my problems."
+    },
+    {
+      "id": "583a374f-d792-4d58-9065-f5a2d1b6b2b7",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 358,
+      "start_seconds": 1210.14,
+      "end_seconds": 1245.66,
+      "text": "You've been playing War Thunder for hours, I'm locking up the building now."
+    },
+    {
+      "id": "3c1806c1-4572-45fd-a014-7a32da3b1c1e",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 359,
+      "start_seconds": 1245.66,
+      "end_seconds": 1277.62,
+      "text": "You can play on mobile too."
+    },
+    {
+      "id": "87bf2c08-bf16-4ff4-9d60-02405e5a95f4",
+      "transcript_id": "751a0d05-0ccb-4d4c-b7ee-579bb29ecb3f",
+      "sequence_number": 360,
+      "start_seconds": 1277.62,
+      "end_seconds": 1280.42,
+      "text": "Or whatever the case may be, we don't really cover that."
+    }
+  ],
+  "video_id": "Linus_Went_Undercover_to_Answer_Your_Tech_Questions__MEoDCBu_ee9e5214"
+}

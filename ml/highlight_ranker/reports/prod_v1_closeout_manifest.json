@@ -1,0 +1,29 @@
+{
+  "track_a_research_v0": "FROZEN",
+  "track_a_production_v1": "CLOSED_HOLD",
+  "default_worker_backend": "baseline_heuristic_v1",
+  "use_xgb_default": false,
+  "pilot_78_xgb_full": {
+    "mae": 0.6566,
+    "rmse": 0.8488,
+    "spearman": 0.4257,
+    "ndcg_at_5": 0.8779,
+    "p_at_5_ge_2": 0.6667
+  },
+  "merged_80_xgb_full": {
+    "mae": 0.7094,
+    "rmse": 0.8858,
+    "spearman": 0.3657,
+    "ndcg_at_5": 0.8604,
+    "p_at_5_ge_2": 0.6333
+  },
+  "merged_80_heuristic": {
+    "mae": 0.8363,
+    "rmse": 1.0831,
+    "spearman": 0.4163,
+    "ndcg_at_5": 0.8658,
+    "p_at_5_ge_2": 0.65
+  },
+  "smoke_test_passed": true,
+  "next_milestone": "Track B - Kureator Vision"
+}

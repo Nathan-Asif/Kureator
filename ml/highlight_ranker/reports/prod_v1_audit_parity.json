@@ -1,0 +1,11 @@
+{
+  "template_rows": 428,
+  "pilot_rows": 78,
+  "merged_labeled_rows": 78,
+  "merged_unlabeled_rows": 350,
+  "parity_rows_identical_mask": 78,
+  "videos_with_lt_5_labeled": {
+    "test-video_mp4_ad8c6a52": 3
+  },
+  "audit_queue_rows": 20
+}

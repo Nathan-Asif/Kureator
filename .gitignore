@@ -46,6 +46,8 @@ uploads/
 *.mp3
 *.aac
 
+services/api/storage/*
+
 # OS & Editor
 .DS_Store
 Thumbs.db
@@ -63,8 +65,16 @@ tests/vids/*
 
 services/api/migration-review.sql
 
-# WHISPER
-WHISPER_MODEL_SIZE=base
-WHISPER_DEVICE=cpu
-WHISPER_COMPUTE_TYPE=int8
-WHISPER_LANGUAGE=
+ml/datasets/Video Summarization Dataset/
+ml/datasets/Video Summarization Dataset/**
+ml/datasets/Video Summarization Dataset/*.zip
+
+services/*.*
+tests/*
+# Additional large datasets, archives & build caches
+*.zip
+*.h5
+*.npz
+ml/datasets/video-summarization-dataset/
+docs/Kureator_Development_Roadmap.pdf
+apps/web/tsconfig.tsbuildinfo

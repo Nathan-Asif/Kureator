@@ -1,0 +1,247 @@
+{
+  "id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+  "media_id": "c3cb4c7d-af4b-41b2-bf97-3c3889e035b0",
+  "workspace_id": "11111111-1111-4111-8111-111111111111",
+  "language": "en",
+  "full_text": "Python, a high-level, interpreted programming language, famous for its zen-like code. It's arguably the most popular language in the world because it's easy to learn, yet practical for serious projects. In fact, you're watching this YouTube video in a Python web application right now. It was created by Quido Van Rossum and released in 1991, who named it after Monty Python's flying circus, which is why you'll sometimes find spam and eggs instead of food and bar and code samples. It's commonly used to build server-side applications, like web apps with the Django framework, and is the language of choice for big data analysis and machine learning. Many students choose Python to start learning to code because of its emphasis on readability as outlined by the zen of Python. Beautiful is better than ugly, while explicit is better than implicit. Python is very simple, but avoids the temptation to sprinkle in magic that causes ambiguity. Its code is often organized into notebooks where individual cells can be executed, then documented in the same place. We're currently at version 3 of the language, and you can get started by creating a file that ends in .py, or .ipynb to create an interactive notebook. Create a variable by setting a name equal to a value. It's strongly typed, which means values won't change in unexpected ways, but dynamic, so type annotations are not required. The syntax is highly efficient, allowing you to declare multiple variables on a single line, and define two pools, lists, and dictionaries with a literal syntax. Semicolins are not required, and if you use them, and experience Pythonista, will say that your code is not Pythonic. Instead of Semicolins, Python uses indentation to terminate or determine the scope of a line of code. Define a function with a def keyword, then indent the next line, usually by four spaces, to define the function body. We might then add a for loop to it, and indent that by another four spaces. This eliminates the need for curly braces, and Semicolins found in many other languages. Python is a multi-paradigm language. We can apply functional programming patterns, with things like anonymous functions using Lambda. It also uses objects as an abstraction for data, allowing you to implement object-oriented patterns, with things like classes and inheritance. It also has a huge ecosystem of third-party libraries, such as deep learning frameworks like TensorFlow, and wrappers for many high-performance low-level packages like Open Computer Vision, which are most often installed with the PIP package manager. This has been the Python programming language in 100 seconds. Hit the like button if you want to see more short videos like this, thanks for watching, and I will see you in the next one.",
+  "model_size": "base",
+  "status": "ready",
+  "error_message": null,
+  "created_at": "2026-12-23T11:01:53.734747Z",
+  "updated_at": "2026-12-23T11:02:42.945490Z",
+  "segments": [
+    {
+      "id": "3b516377-18d9-491f-8596-632842e05787",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 0,
+      "start_seconds": 0.0,
+      "end_seconds": 5.12,
+      "text": "Python, a high-level, interpreted programming language, famous for its zen-like code."
+    },
+    {
+      "id": "dbd30673-3f5e-4739-9edc-c50d64158034",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 1,
+      "start_seconds": 5.12,
+      "end_seconds": 9.04,
+      "text": "It's arguably the most popular language in the world because it's easy to learn,"
+    },
+    {
+      "id": "1deae162-2216-4fbd-b4bf-3e0e347ccdd1",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 2,
+      "start_seconds": 9.04,
+      "end_seconds": 13.44,
+      "text": "yet practical for serious projects. In fact, you're watching this YouTube video"
+    },
+    {
+      "id": "5d51bfc8-a1b4-4284-bd55-bb0399f36c8a",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 3,
+      "start_seconds": 13.44,
+      "end_seconds": 18.88,
+      "text": "in a Python web application right now. It was created by Quido Van Rossum and released in 1991,"
+    },
+    {
+      "id": "4f6c3fec-f33d-42a8-ba54-45b70270e4a7",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 4,
+      "start_seconds": 18.88,
+      "end_seconds": 23.92,
+      "text": "who named it after Monty Python's flying circus, which is why you'll sometimes find spam and eggs"
+    },
+    {
+      "id": "7fe8fb11-a28a-4c7d-81ec-119889080581",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 5,
+      "start_seconds": 23.92,
+      "end_seconds": 28.64,
+      "text": "instead of food and bar and code samples. It's commonly used to build server-side applications,"
+    },
+    {
+      "id": "e67b909d-c453-474c-a9fd-5b6af5cdfa91",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 6,
+      "start_seconds": 28.64,
+      "end_seconds": 33.6,
+      "text": "like web apps with the Django framework, and is the language of choice for big data analysis and"
+    },
+    {
+      "id": "b32b601c-f5c3-46cf-81ae-819417db7752",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 7,
+      "start_seconds": 33.6,
+      "end_seconds": 38.0,
+      "text": "machine learning. Many students choose Python to start learning to code because of its emphasis"
+    },
+    {
+      "id": "5be967a0-af35-4ef8-bb70-4017afd32d66",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 8,
+      "start_seconds": 38.0,
+      "end_seconds": 43.76,
+      "text": "on readability as outlined by the zen of Python. Beautiful is better than ugly, while explicit is"
+    },
+    {
+      "id": "45490eec-d48d-4df1-a9db-b58cb1f3de6c",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 9,
+      "start_seconds": 43.76,
+      "end_seconds": 48.64,
+      "text": "better than implicit. Python is very simple, but avoids the temptation to sprinkle in magic that"
+    },
+    {
+      "id": "d841bb1a-fe7b-4770-8b7a-920b54f25db7",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 10,
+      "start_seconds": 48.64,
+      "end_seconds": 54.32,
+      "text": "causes ambiguity. Its code is often organized into notebooks where individual cells can be executed,"
+    },
+    {
+      "id": "ea460ccc-8a04-44eb-a56e-aa461875803a",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 11,
+      "start_seconds": 54.32,
+      "end_seconds": 58.16,
+      "text": "then documented in the same place. We're currently at version 3 of the language,"
+    },
+    {
+      "id": "9565f2d6-f03d-4909-a0aa-6caf95d05c62",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 12,
+      "start_seconds": 58.24,
+      "end_seconds": 64.64,
+      "text": "and you can get started by creating a file that ends in .py, or .ipynb to create an interactive notebook."
+    },
+    {
+      "id": "f0174f3f-484f-4d62-a6f0-443786c5a2df",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 13,
+      "start_seconds": 64.64,
+      "end_seconds": 69.44,
+      "text": "Create a variable by setting a name equal to a value. It's strongly typed, which means values"
+    },
+    {
+      "id": "a3f0eb0f-f7af-4902-95dc-11cc94676a4d",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 14,
+      "start_seconds": 69.44,
+      "end_seconds": 74.48,
+      "text": "won't change in unexpected ways, but dynamic, so type annotations are not required. The syntax is"
+    },
+    {
+      "id": "7bc4ec09-5642-4ffd-8e2f-9eaf83af6612",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 15,
+      "start_seconds": 74.48,
+      "end_seconds": 79.28,
+      "text": "highly efficient, allowing you to declare multiple variables on a single line, and define two pools,"
+    },
+    {
+      "id": "4497c538-14a8-42d5-8fad-8657c9c4eee7",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 16,
+      "start_seconds": 79.28,
+      "end_seconds": 84.24,
+      "text": "lists, and dictionaries with a literal syntax. Semicolins are not required, and if you use them,"
+    },
+    {
+      "id": "61ec61af-722d-4db1-afc8-bc831cdafbfd",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 17,
+      "start_seconds": 84.24,
+      "end_seconds": 89.52,
+      "text": "and experience Pythonista, will say that your code is not Pythonic. Instead of Semicolins, Python"
+    },
+    {
+      "id": "8a8482e5-4e25-4b99-bded-fb9d6e54f371",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 18,
+      "start_seconds": 89.52,
+      "end_seconds": 94.56,
+      "text": "uses indentation to terminate or determine the scope of a line of code. Define a function with a"
+    },
+    {
+      "id": "b650abc6-bf9e-450e-add4-c6b8b484bdd0",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 19,
+      "start_seconds": 94.56,
+      "end_seconds": 99.84,
+      "text": "def keyword, then indent the next line, usually by four spaces, to define the function body. We might"
+    },
+    {
+      "id": "ce805eba-f7d8-4cd7-b9c3-2f6c34ff6b00",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 20,
+      "start_seconds": 99.84,
+      "end_seconds": 104.72,
+      "text": "then add a for loop to it, and indent that by another four spaces. This eliminates the need for curly"
+    },
+    {
+      "id": "61a045c7-ae86-4b7b-b7ae-8a1c0bb9861e",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 21,
+      "start_seconds": 104.72,
+      "end_seconds": 109.76,
+      "text": "braces, and Semicolins found in many other languages. Python is a multi-paradigm language. We can"
+    },
+    {
+      "id": "afb809bb-31d3-4a18-a6bd-cae408fac08b",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 22,
+      "start_seconds": 109.84,
+      "end_seconds": 114.64,
+      "text": "apply functional programming patterns, with things like anonymous functions using Lambda. It also uses"
+    },
+    {
+      "id": "bef3e813-22b9-4892-bf24-e9d3082711d0",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 23,
+      "start_seconds": 114.64,
+      "end_seconds": 119.44,
+      "text": "objects as an abstraction for data, allowing you to implement object-oriented patterns, with things"
+    },
+    {
+      "id": "ffda778a-54ae-4f86-bb94-aa24a8fb24eb",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 24,
+      "start_seconds": 119.44,
+      "end_seconds": 125.44,
+      "text": "like classes and inheritance. It also has a huge ecosystem of third-party libraries, such as deep learning"
+    },
+    {
+      "id": "815385d7-b2c2-4d06-8b41-77b7f6cebbe4",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 25,
+      "start_seconds": 125.44,
+      "end_seconds": 130.64,
+      "text": "frameworks like TensorFlow, and wrappers for many high-performance low-level packages like Open Computer"
+    },
+    {
+      "id": "c951360c-98e4-4e4c-8ef0-500b9d2de45e",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 26,
+      "start_seconds": 130.64,
+      "end_seconds": 135.2,
+      "text": "Vision, which are most often installed with the PIP package manager. This has been the Python"
+    },
+    {
+      "id": "7d4c41b2-9714-4c3f-9b49-f3ae54601621",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 27,
+      "start_seconds": 135.2,
+      "end_seconds": 139.28,
+      "text": "programming language in 100 seconds. Hit the like button if you want to see more short videos like"
+    },
+    {
+      "id": "916dfab1-29de-4492-bffb-ae7e491ed012",
+      "transcript_id": "2b5aa392-38f1-4411-b158-bee5a05cda0a",
+      "sequence_number": 28,
+      "start_seconds": 139.28,
+      "end_seconds": 149.28,
+      "text": "this, thanks for watching, and I will see you in the next one."
+    }
+  ],
+  "video_id": "Python_in_100_Seconds__x7X9w_GIm1s__webm_c3cb4c7d"
+}

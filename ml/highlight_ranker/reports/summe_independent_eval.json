@@ -1,0 +1,32 @@
+{
+  "dataset": "summe",
+  "videos": 25,
+  "observations": 7336,
+  "score_range": [
+    0.0,
+    1.0
+  ],
+  "zero_shot_tvsum_v0": {
+    "mae": 0.1760045289993286,
+    "rmse": 0.20150716602802277,
+    "spearman_mean": 0.05776267424577369,
+    "spearman_median": 0.02831467674412406,
+    "valid_videos": 25
+  },
+  "within_summe_groupkfold_5": {
+    "ridge_alpha_1000": {
+      "oof_mae": 0.1612563282251358,
+      "oof_rmse": 0.20593659579753876,
+      "spearman_mean": 0.004225503464662031,
+      "spearman_median": -0.03734718823416073,
+      "valid_videos": 25
+    },
+    "xgb_conservative": {
+      "oof_mae": 0.13398617506027222,
+      "oof_rmse": 0.17242541909217834,
+      "spearman_mean": 0.019259408191335495,
+      "spearman_median": 0.04587880181871614,
+      "valid_videos": 25
+    }
+  }
+}

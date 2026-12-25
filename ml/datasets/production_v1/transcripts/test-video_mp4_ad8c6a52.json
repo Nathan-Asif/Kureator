@@ -1,0 +1,55 @@
+{
+  "id": "d78438d0-8a00-4854-add6-2f7e756016bb",
+  "media_id": "ad8c6a52-0839-4f68-8947-f0046ea82d23",
+  "workspace_id": "11111111-1111-4111-8111-111111111111",
+  "language": "en",
+  "full_text": "Way too close dude. Oh, oh my god. I just seen a roll kill No, but Thank you to chameleon through the chameleon. I'm gonna throw that one. It's not even your core. Throw a chameleon at him Bro, hey, oh hell nah, bro. Yeah, like I did something bad. I made this guy to know my all right. I'm about to know my Wait, I think bro, check",
+  "model_size": "base",
+  "status": "ready",
+  "error_message": null,
+  "created_at": "2026-12-23T11:09:01.202141Z",
+  "updated_at": "2026-12-23T11:09:09.628498Z",
+  "segments": [
+    {
+      "id": "75dee722-5ca9-4af3-87d1-ede1d15e6c7c",
+      "transcript_id": "d78438d0-8a00-4854-add6-2f7e756016bb",
+      "sequence_number": 0,
+      "start_seconds": 0.46,
+      "end_seconds": 5.88,
+      "text": "Way too close dude. Oh, oh my god. I just seen a roll kill"
+    },
+    {
+      "id": "07d76691-9249-425e-b3f8-0e468604fb00",
+      "transcript_id": "d78438d0-8a00-4854-add6-2f7e756016bb",
+      "sequence_number": 1,
+      "start_seconds": 6.96,
+      "end_seconds": 8.96,
+      "text": "No, but"
+    },
+    {
+      "id": "f1b49d06-1666-4442-8543-e401d987b38b",
+      "transcript_id": "d78438d0-8a00-4854-add6-2f7e756016bb",
+      "sequence_number": 2,
+      "start_seconds": 9.36,
+      "end_seconds": 31.72,
+      "text": "Thank you to chameleon through the chameleon. I'm gonna throw that one. It's not even your core. Throw a chameleon at him"
+    },
+    {
+      "id": "fd46d615-e1d8-4357-92c0-4ca4e28959cf",
+      "transcript_id": "d78438d0-8a00-4854-add6-2f7e756016bb",
+      "sequence_number": 3,
+      "start_seconds": 33.34,
+      "end_seconds": 47.19,
+      "text": "Bro, hey, oh hell nah, bro. Yeah, like I did something bad. I made this guy to know my all right. I'm about to know my"
+    },
+    {
+      "id": "11f5071a-1ff3-4bdd-9c53-e86d7e856625",
+      "transcript_id": "d78438d0-8a00-4854-add6-2f7e756016bb",
+      "sequence_number": 4,
+      "start_seconds": 47.81,
+      "end_seconds": 51.12,
+      "text": "Wait, I think bro, check"
+    }
+  ],
+  "video_id": "test-video_mp4_ad8c6a52"
+}

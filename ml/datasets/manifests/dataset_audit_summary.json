@@ -1,0 +1,81 @@
+{
+  "total_video_entries": 164,
+  "total_valid_entries": 164,
+  "total_invalid_entries": 0,
+  "missing_files": [],
+  "feature_hash_duplicates": {},
+  "datasets": {
+    "ovp": {
+      "video_count": 50,
+      "valid_video_count": 50,
+      "invalid_video_count": 0,
+      "total_observations": 9921,
+      "feature_dims": [
+        1024
+      ],
+      "label_encodings": {
+        "binary_0_1": 41,
+        "discrete_small": 9
+      },
+      "score_global_min": 0.0,
+      "score_global_max": 3.0,
+      "score_mean_of_means": 0.347185,
+      "shape_mismatches": 0,
+      "total_nan_or_inf": 0
+    },
+    "summe": {
+      "video_count": 25,
+      "valid_video_count": 25,
+      "invalid_video_count": 0,
+      "total_observations": 7336,
+      "feature_dims": [
+        1024
+      ],
+      "label_encodings": {
+        "continuous": 20,
+        "discrete_small": 5
+      },
+      "score_global_min": 0.0,
+      "score_global_max": 1.0,
+      "score_mean_of_means": 0.130776,
+      "shape_mismatches": 0,
+      "total_nan_or_inf": 0
+    },
+    "tvsum": {
+      "video_count": 50,
+      "valid_video_count": 50,
+      "invalid_video_count": 0,
+      "total_observations": 23510,
+      "feature_dims": [
+        1024
+      ],
+      "label_encodings": {
+        "continuous": 50
+      },
+      "score_global_min": 0.0,
+      "score_global_max": 0.875,
+      "score_mean_of_means": 0.243945,
+      "shape_mismatches": 0,
+      "total_nan_or_inf": 0
+    },
+    "youtube": {
+      "video_count": 39,
+      "valid_video_count": 39,
+      "invalid_video_count": 0,
+      "total_observations": 14755,
+      "feature_dims": [
+        1024
+      ],
+      "label_encodings": {
+        "binary_0_1": 31,
+        "discrete_small": 8
+      },
+      "score_global_min": 0.0,
+      "score_global_max": 2.0,
+      "score_mean_of_means": 0.241968,
+      "shape_mismatches": 0,
+      "total_nan_or_inf": 0
+    }
+  },
+  "readme_excerpt": "################ Instructions ################\nThis folder contains four datasets for video summarization:\n(1): eccv16_dataset_summe_google_pool5.h5\n(2): eccv16_dataset_tvsum_google_pool5.h5\n(3): eccv16_dataset_ovp_google_pool5.h5\n(4): eccv16_dataset_youtube_google_pool5.h5\n\nEach dataset follows the same data structure:\n***********************************************************************************************************************************************\n/key\n    /features                 2D-array with shape (n_steps, feature-dimension)\n    /gtscore                  1D-array with shape (n_steps), stores ground truth improtance score (used for training, e.g. regression loss)\n    /user_summary             2D-array with shape (num_users, n_frames), each row is a binary vector (used for test)\n    /change_points            2D-array with shape (num_segments, 2), each row stores indices of a segment\n    /n_frame_per_seg          1D-array with shape (num_segments), indicates number of frames in each segment\n    /n_frames                 number of frames in original video\n    /picks                    posotions of subsampled frames in original video\n    /n_steps                  number of subsampled frames\n    /gtsummary                1D-array with shape (n_steps), ground truth summary provided by user (used for training, e.g. maximum likelihood)\n    /video_name (optional)    original video name, only available for SumMe dataset\n***********************************************************************************************************************************************\nNote: OVP and YouTube only contain the first three keys, i.e. ['features', 'gtscore', 'gtsummary']\n\n\nIf you want to create your own h5 dataset following this format, you can do:\n```\nimport h5py\nh5_file_name = 'blah blah blah'\nf = h5py.File(h5_file_name, 'w')\n\n# video_names is a list of strings containing the \n# name of a video, e.g. 'video_1', 'video_2'\nfor name in video_names:\n    f.create_dataset(na"
+}

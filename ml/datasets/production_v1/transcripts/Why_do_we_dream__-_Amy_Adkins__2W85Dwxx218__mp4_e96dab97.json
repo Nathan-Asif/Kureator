@@ -1,0 +1,479 @@
+{
+  "id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+  "media_id": "e96dab97-2c84-4dc4-b548-3c3e89b7fd03",
+  "workspace_id": "11111111-1111-4111-8111-111111111111",
+  "language": "en",
+  "full_text": "In the third millennium BCE, Mesopotamian kings recorded and interpreted their dreams on wax tablets. A thousand years later, ancient Egyptians wrote a dream book listing over a hundred common dreams and their meanings. And in the years since, we haven't paused in our quest to understand why we dream. So, after a great deal of scientific research, technological advancement, and persistence, we still don't have any definite answers, but we have some interesting theories. We dream to fulfill our wishes. In the early 1900s, Sigmund Freud proposed that while all of our dreams, including our nightmares, our collection of images from our daily conscious lives, they also have symbolic meanings, which relate to the fulfillment of our subconscious wishes. Freud theorized that everything we remember when we wake up from a dream is a symbolic representation of our unconscious primitive thoughts, urges, and desires. Freud believed that by analyzing those remembered elements, the unconscious content would be revealed to our conscious mind, and psychological issues stemming from its repression could be addressed and resolved. We dream to remember. To increase performance on certain mental tasks, sleep is good, but dreaming while sleeping is better. In 2010, researchers found that subjects were much better at getting through a complex 3D maze, if they had napped and dreamed of the maze prior to their second attempt. In fact, they were up to ten times better at it than those who only thought of the maze while awake between attempts, and those who napped but did not dream about the maze. Researchers theorized that certain memory processes can happen only when we are asleep, and our dreams are a signal that these processes are taking place. We dream to forget. There are about 10,000 trillion neural connections within the architecture of your brain. They are created by everything you think and everything you do. A 1983 neurobiological theory of dreaming called reverse learning holds that while sleeping, and mainly during REM sleep cycles, your neocortex reviews these neural connections and dumps the unnecessary ones. Without this unlearning process, which results in your dreams, your brain could be overrun by useless connections, and parasitic thoughts could disrupt the necessary thinking you need to do while you're awake. We dream to keep our brains working. The continual activation theory proposes that your dreams result from your brain's need to constantly consolidate and create long-term memories in order to function properly, so when external input falls below a certain level, like when you're asleep, your brain automatically triggers the generation of data from its memory storages, which appear to you in the form of the thoughts and feelings you experience in your dreams. In other words, your dreams might be a random screen saver your brain turns on so it doesn't completely shut down. We dream to rehearse. Dreams involving dangerous and threatening situations are very common, and the primitive instinct rehearsal theory holds that the content of a dream is significant to its purpose. Whether it's an anxiety-filled night of being chased through the woods by a bear or fighting off a ninja in a dark alley, these dreams allow you to practice your fight or flight instincts and keep them sharp and dependable, in case you'll need them in real life. But it doesn't always have to be unpleasant. For instance, dreams about your attractive neighbor could actually give your reproductive instinct some practice too. We dream to heal. Stress neurotransmitters in the brain are much less active during the REM stage of sleep, even during dreams of traumatic experiences. Leading some researchers to theorize that one purpose of dreaming is to take the edge-off painful experiences to allow for psychological healing. Reviewing traumatic events in your dreams with less mental stress may grant you a clearer perspective and an enhanced ability to process them in psychologically healthy ways. People with certain mood disorders and PTSD often have difficulty sleeping, leading some scientists to believe that lack of dreaming may be a contributing factor to their illnesses. We dream to solve problems. Unconstrained by reality and the rules of conventional logic, in your dreams, your mind can create limitless scenarios to help you grasp problems and formulate solutions that you may not consider while awake. John Steinbeck called it the Committee of Sleep, and research has demonstrated the effectiveness of dreaming on problem solving. It's also how renowned chemist August Kekula discovered the structure of the benzene molecule, and it's the reason that sometimes the best solution for a problem is to sleep on it. And those are just a few of the more prominent theories. As technology increases our capability for understanding the brain, it's possible that one day we will discover the definitive reason for them. But until that time arrives, we'll just have to keep on dreaming.",
+  "model_size": "base",
+  "status": "ready",
+  "error_message": null,
+  "created_at": "2026-12-23T10:54:45.336198Z",
+  "updated_at": "2026-12-23T10:56:13.744015Z",
+  "segments": [
+    {
+      "id": "d272d1db-936a-4d2b-a0c1-7679b36e898d",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 0,
+      "start_seconds": 6.19,
+      "end_seconds": 13.69,
+      "text": "In the third millennium BCE, Mesopotamian kings recorded and interpreted their dreams on wax tablets."
+    },
+    {
+      "id": "749a63ab-23db-403f-92b3-0dc309806532",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 1,
+      "start_seconds": 13.69,
+      "end_seconds": 20.19,
+      "text": "A thousand years later, ancient Egyptians wrote a dream book listing over a hundred common dreams and their meanings."
+    },
+    {
+      "id": "0e604640-bd8a-4fd5-a160-81c7f49acd5b",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 2,
+      "start_seconds": 20.19,
+      "end_seconds": 25.19,
+      "text": "And in the years since, we haven't paused in our quest to understand why we dream."
+    },
+    {
+      "id": "98660f2e-cac9-4b07-9dcd-b3c4af317013",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 3,
+      "start_seconds": 25.19,
+      "end_seconds": 31.19,
+      "text": "So, after a great deal of scientific research, technological advancement, and persistence,"
+    },
+    {
+      "id": "2093f335-b959-453a-bda1-c44752a09029",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 4,
+      "start_seconds": 31.19,
+      "end_seconds": 36.19,
+      "text": "we still don't have any definite answers, but we have some interesting theories."
+    },
+    {
+      "id": "d71c32f4-22bd-4119-acd5-be4db3964207",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 5,
+      "start_seconds": 36.19,
+      "end_seconds": 40.19,
+      "text": "We dream to fulfill our wishes."
+    },
+    {
+      "id": "f9019bda-8d59-4b91-9dad-8ae62fff1536",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 6,
+      "start_seconds": 40.19,
+      "end_seconds": 46.19,
+      "text": "In the early 1900s, Sigmund Freud proposed that while all of our dreams, including our nightmares,"
+    },
+    {
+      "id": "bfc03c09-f7fb-4f00-866f-8ff3d7e10f09",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 7,
+      "start_seconds": 46.19,
+      "end_seconds": 51.19,
+      "text": "our collection of images from our daily conscious lives, they also have symbolic meanings,"
+    },
+    {
+      "id": "40e78b30-1934-49d3-8ef6-4772123e7297",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 8,
+      "start_seconds": 51.19,
+      "end_seconds": 55.19,
+      "text": "which relate to the fulfillment of our subconscious wishes."
+    },
+    {
+      "id": "446ea520-2503-4ddb-b789-a6889bc8c58e",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 9,
+      "start_seconds": 55.19,
+      "end_seconds": 61.19,
+      "text": "Freud theorized that everything we remember when we wake up from a dream is a symbolic representation"
+    },
+    {
+      "id": "56ee1361-9ad4-4506-bdb3-28f0a2177bef",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 10,
+      "start_seconds": 61.19,
+      "end_seconds": 65.19,
+      "text": "of our unconscious primitive thoughts, urges, and desires."
+    },
+    {
+      "id": "c12efbc5-3412-492e-83b0-d53e8af1c95f",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 11,
+      "start_seconds": 65.19,
+      "end_seconds": 72.19,
+      "text": "Freud believed that by analyzing those remembered elements, the unconscious content would be revealed to our conscious mind,"
+    },
+    {
+      "id": "e666860f-8a7c-4377-a1f9-6493f772d4bf",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 12,
+      "start_seconds": 72.19,
+      "end_seconds": 77.19,
+      "text": "and psychological issues stemming from its repression could be addressed and resolved."
+    },
+    {
+      "id": "15895301-96aa-4c05-9ae9-64358366cf1d",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 13,
+      "start_seconds": 77.19,
+      "end_seconds": 80.19,
+      "text": "We dream to remember."
+    },
+    {
+      "id": "5bff7bfd-afcf-4117-8318-9fc54b366fce",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 14,
+      "start_seconds": 80.19,
+      "end_seconds": 86.19,
+      "text": "To increase performance on certain mental tasks, sleep is good, but dreaming while sleeping is better."
+    },
+    {
+      "id": "29ed254b-3384-48b2-a9af-0a6b35624873",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 15,
+      "start_seconds": 86.19,
+      "end_seconds": 92.19,
+      "text": "In 2010, researchers found that subjects were much better at getting through a complex 3D maze,"
+    },
+    {
+      "id": "cf142635-301f-4922-b341-c9b57fc81d90",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 16,
+      "start_seconds": 92.19,
+      "end_seconds": 97.19,
+      "text": "if they had napped and dreamed of the maze prior to their second attempt."
+    },
+    {
+      "id": "549e2ec5-c6ca-4ea7-b7fe-3bfa30ac31fe",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 17,
+      "start_seconds": 97.19,
+      "end_seconds": 104.19,
+      "text": "In fact, they were up to ten times better at it than those who only thought of the maze while awake between attempts,"
+    },
+    {
+      "id": "5c47419b-3f5b-4da2-bff2-d3216f4e646e",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 18,
+      "start_seconds": 104.19,
+      "end_seconds": 108.19,
+      "text": "and those who napped but did not dream about the maze."
+    },
+    {
+      "id": "ed1daa10-bc4a-4582-9471-36b6e0ed8c62",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 19,
+      "start_seconds": 108.19,
+      "end_seconds": 113.19,
+      "text": "Researchers theorized that certain memory processes can happen only when we are asleep,"
+    },
+    {
+      "id": "14392bb0-9ed7-4769-8a50-f2e481cc4514",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 20,
+      "start_seconds": 113.19,
+      "end_seconds": 118.19,
+      "text": "and our dreams are a signal that these processes are taking place."
+    },
+    {
+      "id": "2867889d-9bb1-4705-a0ac-d0de0ec710ad",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 21,
+      "start_seconds": 118.19,
+      "end_seconds": 127.08,
+      "text": "We dream to forget. There are about 10,000 trillion neural connections within the architecture of your brain."
+    },
+    {
+      "id": "46869c7a-565c-4bc5-bab0-92326c5efdf6",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 22,
+      "start_seconds": 127.08,
+      "end_seconds": 131.08,
+      "text": "They are created by everything you think and everything you do."
+    },
+    {
+      "id": "a10901fc-aef5-4a05-b66c-e7768bd89cce",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 23,
+      "start_seconds": 131.08,
+      "end_seconds": 137.08,
+      "text": "A 1983 neurobiological theory of dreaming called reverse learning holds that while sleeping,"
+    },
+    {
+      "id": "371560d0-ad41-4cff-bcdf-bed4c272dec6",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 24,
+      "start_seconds": 137.08,
+      "end_seconds": 145.08,
+      "text": "and mainly during REM sleep cycles, your neocortex reviews these neural connections and dumps the unnecessary ones."
+    },
+    {
+      "id": "64be952e-4622-40d8-9e94-e639c1ad10fe",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 25,
+      "start_seconds": 145.08,
+      "end_seconds": 151.08,
+      "text": "Without this unlearning process, which results in your dreams, your brain could be overrun by useless connections,"
+    },
+    {
+      "id": "57ee73e1-9b53-4ebd-bcb6-0f9148473136",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 26,
+      "start_seconds": 151.08,
+      "end_seconds": 158.08,
+      "text": "and parasitic thoughts could disrupt the necessary thinking you need to do while you're awake."
+    },
+    {
+      "id": "9e96c197-bc9c-490a-ab71-e9b4da2883e0",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 27,
+      "start_seconds": 158.08,
+      "end_seconds": 160.08,
+      "text": "We dream to keep our brains working."
+    },
+    {
+      "id": "ea7b89db-d187-498e-8820-923f062ecbd2",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 28,
+      "start_seconds": 160.08,
+      "end_seconds": 172.97,
+      "text": "The continual activation theory proposes that your dreams result from your brain's need to constantly consolidate and create long-term memories in order to function properly,"
+    },
+    {
+      "id": "8432526a-c8df-4a01-8350-eb51bc30900f",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 29,
+      "start_seconds": 172.97,
+      "end_seconds": 176.97,
+      "text": "so when external input falls below a certain level, like when you're asleep,"
+    },
+    {
+      "id": "e5936305-b138-4485-a7d6-27769fe7537f",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 30,
+      "start_seconds": 176.97,
+      "end_seconds": 180.97,
+      "text": "your brain automatically triggers the generation of data from its memory storages,"
+    },
+    {
+      "id": "c7827177-efd6-4827-8401-8765141a3f18",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 31,
+      "start_seconds": 180.97,
+      "end_seconds": 185.97,
+      "text": "which appear to you in the form of the thoughts and feelings you experience in your dreams."
+    },
+    {
+      "id": "a57cb74b-9eae-4403-baec-f099a1d1f278",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 32,
+      "start_seconds": 185.97,
+      "end_seconds": 192.97,
+      "text": "In other words, your dreams might be a random screen saver your brain turns on so it doesn't completely shut down."
+    },
+    {
+      "id": "6a71491c-3f2a-48fc-886c-9d76c95cef58",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 33,
+      "start_seconds": 192.97,
+      "end_seconds": 196.31,
+      "text": "We dream to rehearse."
+    },
+    {
+      "id": "bb3f77ce-2de6-4150-84a0-c30900087758",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 34,
+      "start_seconds": 197.31,
+      "end_seconds": 201.31,
+      "text": "Dreams involving dangerous and threatening situations are very common,"
+    },
+    {
+      "id": "c247bcea-b8df-4f01-944f-e33973749186",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 35,
+      "start_seconds": 201.31,
+      "end_seconds": 207.31,
+      "text": "and the primitive instinct rehearsal theory holds that the content of a dream is significant to its purpose."
+    },
+    {
+      "id": "379fb053-2987-4b54-b42d-7f0fe2e5f22e",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 36,
+      "start_seconds": 207.31,
+      "end_seconds": 214.31,
+      "text": "Whether it's an anxiety-filled night of being chased through the woods by a bear or fighting off a ninja in a dark alley,"
+    },
+    {
+      "id": "68237054-72e8-4fe0-a2ea-addc87c39f86",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 37,
+      "start_seconds": 214.31,
+      "end_seconds": 222.31,
+      "text": "these dreams allow you to practice your fight or flight instincts and keep them sharp and dependable, in case you'll need them in real life."
+    },
+    {
+      "id": "bec2df57-b5fb-41c6-9f3a-78b7dfac7ec7",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 38,
+      "start_seconds": 222.31,
+      "end_seconds": 224.31,
+      "text": "But it doesn't always have to be unpleasant."
+    },
+    {
+      "id": "f570db6b-8e0d-4729-8f7e-ab8e494eb38d",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 39,
+      "start_seconds": 224.31,
+      "end_seconds": 231.31,
+      "text": "For instance, dreams about your attractive neighbor could actually give your reproductive instinct some practice too."
+    },
+    {
+      "id": "57c0b303-e725-4c64-8fb7-839e70ccb4a4",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 40,
+      "start_seconds": 231.31,
+      "end_seconds": 234.75,
+      "text": "We dream to heal."
+    },
+    {
+      "id": "cde1acc2-dc2e-4cc7-ad17-545729d7a23e",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 41,
+      "start_seconds": 234.75,
+      "end_seconds": 239.75,
+      "text": "Stress neurotransmitters in the brain are much less active during the REM stage of sleep,"
+    },
+    {
+      "id": "7b2408a4-8a0c-4119-946c-c65e91d7783a",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 42,
+      "start_seconds": 239.75,
+      "end_seconds": 242.75,
+      "text": "even during dreams of traumatic experiences."
+    },
+    {
+      "id": "f18e856a-5cf2-4bfc-940d-b37dca8d0d07",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 43,
+      "start_seconds": 242.75,
+      "end_seconds": 250.75,
+      "text": "Leading some researchers to theorize that one purpose of dreaming is to take the edge-off painful experiences to allow for psychological healing."
+    },
+    {
+      "id": "846aeebd-6807-4199-8ed3-31d89d2516c1",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 44,
+      "start_seconds": 250.75,
+      "end_seconds": 255.75,
+      "text": "Reviewing traumatic events in your dreams with less mental stress may grant you a clearer perspective"
+    },
+    {
+      "id": "ff51b30f-c32a-4a19-9cdb-b9ca16a887f5",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 45,
+      "start_seconds": 255.75,
+      "end_seconds": 259.75,
+      "text": "and an enhanced ability to process them in psychologically healthy ways."
+    },
+    {
+      "id": "879723a6-b24c-4c57-a5ac-c32afcf77db8",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 46,
+      "start_seconds": 259.75,
+      "end_seconds": 264.75,
+      "text": "People with certain mood disorders and PTSD often have difficulty sleeping,"
+    },
+    {
+      "id": "1101d841-9bf4-49b6-a4e0-0705f39f0460",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 47,
+      "start_seconds": 264.75,
+      "end_seconds": 271.75,
+      "text": "leading some scientists to believe that lack of dreaming may be a contributing factor to their illnesses."
+    },
+    {
+      "id": "f9af7f3c-7fd1-44d7-9fc5-719e8c5fc7a1",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 48,
+      "start_seconds": 271.75,
+      "end_seconds": 276.99,
+      "text": "We dream to solve problems."
+    },
+    {
+      "id": "ff4ca784-fbe6-4ad4-8ff2-425ad3677e07",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 49,
+      "start_seconds": 276.99,
+      "end_seconds": 279.99,
+      "text": "Unconstrained by reality and the rules of conventional logic,"
+    },
+    {
+      "id": "59e69a9c-fb95-4bed-b483-847dd97148c9",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 50,
+      "start_seconds": 279.99,
+      "end_seconds": 288.99,
+      "text": "in your dreams, your mind can create limitless scenarios to help you grasp problems and formulate solutions that you may not consider while awake."
+    },
+    {
+      "id": "69296427-0eb3-4c82-8440-a528564b8bf7",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 51,
+      "start_seconds": 288.99,
+      "end_seconds": 295.99,
+      "text": "John Steinbeck called it the Committee of Sleep, and research has demonstrated the effectiveness of dreaming on problem solving."
+    },
+    {
+      "id": "50bf3657-9159-44dc-b0e9-a4374ef2c0e5",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 52,
+      "start_seconds": 295.99,
+      "end_seconds": 301.99,
+      "text": "It's also how renowned chemist August Kekula discovered the structure of the benzene molecule,"
+    },
+    {
+      "id": "3ea5b4e8-1a4e-4f7f-ae63-d12297ef3df5",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 53,
+      "start_seconds": 301.99,
+      "end_seconds": 306.99,
+      "text": "and it's the reason that sometimes the best solution for a problem is to sleep on it."
+    },
+    {
+      "id": "4ba67ccb-8f67-4ed1-bff0-2ddc4b280b3c",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 54,
+      "start_seconds": 306.99,
+      "end_seconds": 309.99,
+      "text": "And those are just a few of the more prominent theories."
+    },
+    {
+      "id": "45398d2b-f819-47df-a827-d467c7057310",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 55,
+      "start_seconds": 309.99,
+      "end_seconds": 313.99,
+      "text": "As technology increases our capability for understanding the brain,"
+    },
+    {
+      "id": "b196788e-d1de-4545-b09f-0f9d6b0f24ca",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 56,
+      "start_seconds": 313.99,
+      "end_seconds": 317.99,
+      "text": "it's possible that one day we will discover the definitive reason for them."
+    },
+    {
+      "id": "17edcf2a-545d-4c8a-81a7-7e9cf7317f78",
+      "transcript_id": "c6f44a42-6117-4f2b-9a88-eb5428a1b6ea",
+      "sequence_number": 57,
+      "start_seconds": 317.99,
+      "end_seconds": 321.99,
+      "text": "But until that time arrives, we'll just have to keep on dreaming."
+    }
+  ],
+  "video_id": "Why_do_we_dream__-_Amy_Adkins__2W85Dwxx218__mp4_e96dab97"
+}

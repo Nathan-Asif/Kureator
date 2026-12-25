@@ -1,4 +1,5 @@
 from functools import lru_cache
+from typing import Literal
 from uuid import UUID
 
 from pydantic import field_validator
@@ -71,6 +72,32 @@ class Settings(BaseSettings):
     dev_workspace_id: UUID | None = None
     dev_user_id: UUID | None = None
 
+    # Authentication, JWT, cookie, CSRF, and rate limiting (M4)
+    jwt_secret_key: str = "dev-only-insecure-secret-change-me-32-bytes"
+    jwt_algorithm: str = "HS256"
+    jwt_issuer: str = "kureator-api"
+    jwt_audience: str = "kureator-web"
+    access_token_expire_minutes: int = 15
+    refresh_token_expire_days: int = 14
+
+    auth_cookie_secure: bool | None = None
+    auth_cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+    auth_cookie_domain: str | None = None
+    auth_access_cookie_name: str = "kureator_access_token"
+    auth_refresh_cookie_name: str = "kureator_refresh_token"
+    auth_csrf_cookie_name: str = "kureator_csrf_token"
+    auth_csrf_header_name: str = "X-CSRF-Token"
+
+    auth_rate_limit_max_attempts: int = 10
+    auth_rate_limit_window_seconds: int = 60
+
+    @property
+    def cookie_secure(self) -> bool:
+        """Return whether auth cookies must set the Secure flag."""
+        if self.auth_cookie_secure is not None:
+            return self.auth_cookie_secure
+        return self.app_env == "production"
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def parse_cors_origins(cls, value: str | list[str]) -> list[str]:
@@ -78,7 +105,7 @@ class Settings(BaseSettings):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
         return value
 
-    @field_validator("dev_workspace_id", "dev_user_id", "whisper_language", mode="before")
+    @field_validator("dev_workspace_id", "dev_user_id", "whisper_language", "auth_cookie_domain", mode="before")
     @classmethod
     def empty_str_to_none(cls, value: str | UUID | None) -> str | UUID | None:
         if isinstance(value, str) and not value.strip():

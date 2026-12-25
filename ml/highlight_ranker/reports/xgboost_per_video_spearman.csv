@@ -1,0 +1,16 @@
+model,config,split,video_id,spearman
+xgboost_v0,xgb_conservative,val,video_1,0.5628608885121945
+xgboost_v0,xgb_conservative,val,video_15,0.4499737013625729
+xgboost_v0,xgb_conservative,val,video_2,0.6170539821169443
+xgboost_v0,xgb_conservative,val,video_20,0.7115355583888503
+xgboost_v0,xgb_conservative,val,video_27,0.4946001208086532
+xgboost_v0,xgb_conservative,val,video_3,0.3820444361685038
+xgboost_v0,xgb_conservative,val,video_41,0.29304413723633693
+xgboost_v0,xgb_conservative,test,video_10,0.40924561503380613
+xgboost_v0,xgb_conservative,test,video_11,0.5656645456047362
+xgboost_v0,xgb_conservative,test,video_17,0.5665269297739861
+xgboost_v0,xgb_conservative,test,video_21,0.43848276171130113
+xgboost_v0,xgb_conservative,test,video_22,0.48896818046847623
+xgboost_v0,xgb_conservative,test,video_4,0.6265411098842649
+xgboost_v0,xgb_conservative,test,video_42,0.6692119634802547
+xgboost_v0,xgb_conservative,test,video_8,0.19875175439347395

@@ -1,0 +1,76 @@
+{
+  "track": "Track A - HighlightRanker Research v0",
+  "split_evaluated": "test (8 videos, 4178 observations)",
+  "methodology_caveats": [
+    "gtscore is sampled frame-level visual importance, not standalone 20-40s clip quality.",
+    "Precision@5 uses a per-video 75th-percentile proxy threshold for research comparison only.",
+    "8 held-out videos have wide variance; treat rankings as directional rather than conclusive."
+  ],
+  "models": {
+    "dummy_mean": {
+      "pooled_mae": 0.1134941503405571,
+      "pooled_rmse": 0.13948090374469757,
+      "spearman_mean": null,
+      "spearman_median": null,
+      "ndcg_at_5_mean": 0.28422495995222063,
+      "precision_at_5_q75_mean": 0.225,
+      "valid_video_counts": {
+        "spearman": 0,
+        "ndcg_at_5": 8,
+        "precision_at_5_q75": 8
+      }
+    },
+    "ridge_alpha_1000": {
+      "pooled_mae": 0.10430847108364105,
+      "pooled_rmse": 0.13213850557804108,
+      "spearman_mean": 0.35412504427531305,
+      "spearman_median": 0.3815456423034659,
+      "ndcg_at_5_mean": 0.5349929546735308,
+      "precision_at_5_q75_mean": 0.5,
+      "valid_video_counts": {
+        "spearman": 8,
+        "ndcg_at_5": 8,
+        "precision_at_5_q75": 8
+      }
+    },
+    "decision_tree_d4": {
+      "pooled_mae": 0.10951870841446996,
+      "pooled_rmse": 0.1376319304852277,
+      "spearman_mean": 0.2286254882459955,
+      "spearman_median": 0.26466180033828773,
+      "ndcg_at_5_mean": 0.4826670558946236,
+      "precision_at_5_q75_mean": 0.5499999999999999,
+      "valid_video_counts": {
+        "spearman": 8,
+        "ndcg_at_5": 8,
+        "precision_at_5_q75": 8
+      }
+    },
+    "random_forest_v0": {
+      "pooled_mae": 0.09942307073826216,
+      "pooled_rmse": 0.12510606178851835,
+      "spearman_mean": 0.501738193890976,
+      "spearman_median": 0.515132059068811,
+      "ndcg_at_5_mean": 0.510282892712584,
+      "precision_at_5_q75_mean": 0.55,
+      "valid_video_counts": {
+        "spearman": 8,
+        "ndcg_at_5": 8,
+        "precision_at_5_q75": 8
+      }
+    },
+    "xgboost_tvsum_v0": {
+      "pooled_mae": 0.0975409597158432,
+      "pooled_rmse": 0.12474163621664047,
+      "spearman_mean": 0.4954241075437874,
+      "spearman_median": 0.5273163630366062,
+      "ndcg_at_5_mean": 0.5181704125997979,
+      "precision_at_5_q75_mean": 0.625,
+      "valid_video_counts": {
+        "spearman": 8,
+        "ndcg_at_5": 8,
+        "precision_at_5_q75": 8
+      }
+    }
+  }
+}

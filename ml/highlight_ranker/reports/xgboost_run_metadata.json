@@ -1,0 +1,96 @@
+{
+  "model_track": "Track A - HighlightRanker Research v0",
+  "model_type": "XGBRegressor",
+  "objective": "reg:squarederror",
+  "random_seed": 42,
+  "feature_schema": {
+    "name": "google_pool5",
+    "dim": 1024,
+    "dtype": "float32"
+  },
+  "dataset_provenance": {
+    "dataset_name": "tvsum",
+    "source_file": "eccv16_dataset_tvsum_google_pool5.h5",
+    "prepared_artifact": "E:\\Nathan\\SSUET University\\Semester 5\\AI\\Lab\\Project\\Kureator\\ml\\highlight_ranker\\artifacts\\tvsum_prepared.npz",
+    "prepared_artifact_sha256": "087236b6732ceb944c2e173c9deb54ffd56444a8c569177320c26bd78d7152bb",
+    "splits_manifest": {
+      "path": "E:\\Nathan\\SSUET University\\Semester 5\\AI\\Lab\\Project\\Kureator\\ml\\datasets\\manifests\\tvsum_splits.json",
+      "sha256": "93cfd560e2bc41833b8b4a4535dc568b47d1073d974553349fecc15b6519e5c1"
+    }
+  },
+  "cv_selection": {
+    "strategy": "GroupKFold(n_splits=5) on train+val (42 videos)",
+    "candidates": [
+      {
+        "config": {
+          "name": "xgb_conservative",
+          "n_estimators": 200,
+          "max_depth": 3,
+          "learning_rate": 0.05,
+          "subsample": 0.8,
+          "colsample_bytree": 0.2,
+          "min_child_weight": 10.0,
+          "reg_lambda": 5.0
+        },
+        "cv_rmse_mean": 0.12702862024307252,
+        "cv_rmse_std": 0.00864622943828004,
+        "cv_spearman_mean": 0.4228809921923604
+      },
+      {
+        "config": {
+          "name": "xgb_balanced",
+          "n_estimators": 300,
+          "max_depth": 4,
+          "learning_rate": 0.05,
+          "subsample": 0.8,
+          "colsample_bytree": 0.2,
+          "min_child_weight": 5.0,
+          "reg_lambda": 10.0
+        },
+        "cv_rmse_mean": 0.12833972722291948,
+        "cv_rmse_std": 0.008432248809669947,
+        "cv_spearman_mean": 0.4101264904764155
+      },
+      {
+        "config": {
+          "name": "xgb_regularized_deep",
+          "n_estimators": 250,
+          "max_depth": 5,
+          "learning_rate": 0.03,
+          "subsample": 0.75,
+          "colsample_bytree": 0.15,
+          "min_child_weight": 15.0,
+          "reg_lambda": 20.0
+        },
+        "cv_rmse_mean": 0.1271296739578247,
+        "cv_rmse_std": 0.008708711085672916,
+        "cv_spearman_mean": 0.42050532020936265
+      }
+    ],
+    "selected_config": {
+      "name": "xgb_conservative",
+      "n_estimators": 200,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.2,
+      "min_child_weight": 10.0,
+      "reg_lambda": 5.0
+    }
+  },
+  "val_metrics": {
+    "mae": 0.10584010928869247,
+    "rmse": 0.13488483428955078,
+    "spearman_mean": 0.5015875463705795,
+    "spearman_median": 0.4946001208086532,
+    "spearman_valid_videos": 7
+  },
+  "test_metrics": {
+    "mae": 0.0975409597158432,
+    "rmse": 0.12474163621664047,
+    "spearman_mean": 0.4954241075437874,
+    "spearman_median": 0.5273163630366062,
+    "spearman_valid_videos": 8
+  },
+  "model_artifact": "E:\\Nathan\\SSUET University\\Semester 5\\AI\\Lab\\Project\\Kureator\\ml\\highlight_ranker\\artifacts\\xgboost_tvsum_v0.json"
+}
