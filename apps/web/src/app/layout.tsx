@@ -1,22 +1,18 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kureator — Agentic AI Creator Automation & Livestream Intelligence",
-  description:
-    "Modular academic MVP workspace for research, media ingestion, transcription, highlight ranking, and clip generation.",
+  title: { default: "Kureator", template: "%s | Kureator" },
+  description: "A creator workspace for turning long recordings into clips.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const theme = (await cookies()).get("kureator-theme")?.value === "light" ? "light" : "dark";
+
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#101014] text-[#F8F8FA] antialiased">
-        {children}
-      </body>
+    <html lang="en" data-theme={theme}>
+      <body>{children}</body>
     </html>
   );
 }

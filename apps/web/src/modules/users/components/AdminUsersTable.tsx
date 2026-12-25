@@ -45,7 +45,7 @@ export function AdminUsersTable() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-[#34343B] bg-[#1B1B21] p-6 text-sm text-[#A1A1AA]">
+      <div className="rounded-2xl border border-[var(--control-border)] bg-[var(--surface)] p-6 text-sm text-[var(--muted)]">
         Loading platform users...
       </div>
     );
@@ -55,7 +55,7 @@ export function AdminUsersTable() {
     return (
       <div
         role="alert"
-        className="rounded-2xl border border-[#F94B6C]/40 bg-[#F94B6C]/10 p-6 text-sm text-[#FF9DB0]"
+        className="rounded-2xl border border-[var(--accent-ink)]/40 bg-[var(--accent-ink)]/10 p-6 text-sm text-[var(--accent-ink)]"
       >
         {error}
       </div>
@@ -63,14 +63,14 @@ export function AdminUsersTable() {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#34343B] bg-[#1B1B21]">
-      <div className="flex items-center justify-between border-b border-[#34343B] px-6 py-4">
-        <h2 className="text-sm font-semibold text-[#F8F8FA]">Registered Users</h2>
-        <span className="text-xs text-[#A1A1AA]">{total} total</span>
+    <div className="overflow-hidden rounded-2xl border border-[var(--control-border)] bg-[var(--surface)]">
+      <div className="flex items-center justify-between border-b border-[var(--control-border)] px-6 py-4">
+        <h2 className="text-sm font-semibold text-[var(--text)]">Registered Users</h2>
+        <span className="text-xs text-[var(--muted)]">{total} total</span>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-[#34343B] bg-[#101014]/60 text-xs uppercase tracking-wider text-[#A1A1AA]">
+          <thead className="border-b border-[var(--control-border)] bg-[var(--background)]/60 text-xs uppercase tracking-wider text-[var(--muted)]">
             <tr>
               <th className="px-6 py-3">User</th>
               <th className="px-6 py-3">Platform Role</th>
@@ -78,30 +78,30 @@ export function AdminUsersTable() {
               <th className="px-6 py-3">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#34343B]">
+          <tbody className="divide-y divide-[var(--control-border)]">
             {users.map((u) => (
-              <tr key={u.id} className="hover:bg-[#101014]/40">
+              <tr key={u.id} className="hover:bg-[var(--background)]/40">
                 <td className="px-6 py-3.5">
-                  <div className="font-medium text-[#F8F8FA]">{u.display_name}</div>
-                  <div className="text-xs text-[#A1A1AA]">{u.email}</div>
+                  <div className="font-medium text-[var(--text)]">{u.display_name}</div>
+                  <div className="text-xs text-[var(--muted)]">{u.email}</div>
                 </td>
                 <td className="px-6 py-3.5">
-                  <span className="rounded-full border border-[#34343B] bg-[#101014] px-2.5 py-0.5 text-xs font-medium text-[#F8F8FA]">
+                  <span className="rounded-full border border-[var(--control-border)] bg-[var(--background)] px-2.5 py-0.5 text-xs font-medium text-[var(--text)]">
                     {u.platform_role}
                   </span>
                 </td>
-                <td className="px-6 py-3.5 text-xs text-[#A1A1AA]">
+                <td className="px-6 py-3.5 text-xs text-[var(--muted)]">
                   {u.workspace_name ?? "—"}
                 </td>
                 <td className="px-6 py-3.5">
                   <span
                     className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-                      u.is_active ? "text-emerald-400" : "text-[#F94B6C]"
+                      u.is_active ? "text-emerald-400" : "text-[var(--accent-ink)]"
                     }`}
                   >
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
-                        u.is_active ? "bg-emerald-400" : "bg-[#F94B6C]"
+                        u.is_active ? "bg-emerald-400" : "bg-[var(--accent-ink)]"
                       }`}
                     />
                     {u.is_active ? "Active" : "Disabled"}
@@ -111,7 +111,7 @@ export function AdminUsersTable() {
             ))}
             {users.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-6 py-8 text-center text-sm text-[#A1A1AA]">
+                <td colSpan={4} className="px-6 py-8 text-center text-sm text-[var(--muted)]">
                   No users found.
                 </td>
               </tr>

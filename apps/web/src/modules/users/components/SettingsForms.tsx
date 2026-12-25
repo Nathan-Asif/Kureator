@@ -86,9 +86,9 @@ export function SettingsForms({
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <section className="rounded-2xl border border-[#34343B] bg-[#1B1B21] p-6">
-        <h2 className="text-lg font-semibold text-[#F8F8FA]">Profile</h2>
-        <p className="mt-1 text-xs text-[#A1A1AA]">
+      <section className="rounded-2xl border border-[var(--control-border)] bg-[var(--surface)] p-6">
+        <h2 className="text-lg font-semibold text-[var(--text)]">Profile</h2>
+        <p className="mt-1 text-xs text-[var(--muted)]">
           Manage your creator identity across Kureator.
         </p>
 
@@ -99,7 +99,7 @@ export function SettingsForms({
               className={`rounded-lg border px-3.5 py-2.5 text-xs ${
                 profileStatus.type === "success"
                   ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                  : "border-[#F94B6C]/40 bg-[#F94B6C]/10 text-[#FF9DB0]"
+                  : "border-[var(--accent-ink)]/40 bg-[var(--accent-ink)]/10 text-[var(--accent-ink)]"
               }`}
             >
               {profileStatus.message}
@@ -109,7 +109,7 @@ export function SettingsForms({
           <div>
             <label
               htmlFor="settings-email"
-              className="block text-xs font-medium uppercase tracking-wider text-[#A1A1AA]"
+              className="block text-xs font-medium uppercase tracking-wider text-[var(--muted)]"
             >
               Email
             </label>
@@ -118,14 +118,14 @@ export function SettingsForms({
               type="email"
               disabled
               value={initialUser.email}
-              className="mt-1.5 w-full rounded-lg border border-[#34343B] bg-[#101014]/60 px-3.5 py-2 text-sm text-[#A1A1AA]"
+              className="mt-1.5 w-full rounded-lg border border-[var(--control-border)] bg-[var(--background)]/60 px-3.5 py-2 text-sm text-[var(--muted)]"
             />
           </div>
 
           <div>
             <label
               htmlFor="settings-display-name"
-              className="block text-xs font-medium uppercase tracking-wider text-[#A1A1AA]"
+              className="block text-xs font-medium uppercase tracking-wider text-[var(--muted)]"
             >
               Display Name
             </label>
@@ -135,23 +135,23 @@ export function SettingsForms({
               required
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#34343B] bg-[#101014] px-3.5 py-2 text-sm text-[#F8F8FA] focus:border-[#F94B6C] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[var(--control-border)] bg-[var(--background)] px-3.5 py-2 text-sm text-[var(--text)] focus:border-[var(--accent-ink)] focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={savingProfile}
-            className="kureator-gradient-bg rounded-lg px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 disabled:opacity-60"
+            className="button-primary rounded-lg px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 disabled:opacity-60"
           >
             {savingProfile ? "Saving..." : "Save profile"}
           </button>
         </form>
       </section>
 
-      <section className="rounded-2xl border border-[#34343B] bg-[#1B1B21] p-6">
-        <h2 className="text-lg font-semibold text-[#F8F8FA]">Workspace</h2>
-        <p className="mt-1 text-xs text-[#A1A1AA]">
+      <section className="rounded-2xl border border-[var(--control-border)] bg-[var(--surface)] p-6">
+        <h2 className="text-lg font-semibold text-[var(--text)]">Workspace</h2>
+        <p className="mt-1 text-xs text-[var(--muted)]">
           Your isolated tenant workspace for media, transcripts, and clips.
         </p>
 
@@ -162,7 +162,7 @@ export function SettingsForms({
               className={`rounded-lg border px-3.5 py-2.5 text-xs ${
                 workspaceStatus.type === "success"
                   ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                  : "border-[#F94B6C]/40 bg-[#F94B6C]/10 text-[#FF9DB0]"
+                  : "border-[var(--accent-ink)]/40 bg-[var(--accent-ink)]/10 text-[var(--accent-ink)]"
               }`}
             >
               {workspaceStatus.message}
@@ -172,7 +172,7 @@ export function SettingsForms({
           <div>
             <label
               htmlFor="settings-workspace-slug"
-              className="block text-xs font-medium uppercase tracking-wider text-[#A1A1AA]"
+              className="block text-xs font-medium uppercase tracking-wider text-[var(--muted)]"
             >
               Workspace Slug
             </label>
@@ -181,14 +181,14 @@ export function SettingsForms({
               type="text"
               disabled
               value={initialWorkspace.slug}
-              className="mt-1.5 w-full rounded-lg border border-[#34343B] bg-[#101014]/60 px-3.5 py-2 text-sm text-[#A1A1AA]"
+              className="mt-1.5 w-full rounded-lg border border-[var(--control-border)] bg-[var(--background)]/60 px-3.5 py-2 text-sm text-[var(--muted)]"
             />
           </div>
 
           <div>
             <label
               htmlFor="settings-workspace-name"
-              className="block text-xs font-medium uppercase tracking-wider text-[#A1A1AA]"
+              className="block text-xs font-medium uppercase tracking-wider text-[var(--muted)]"
             >
               Workspace Name
             </label>
@@ -199,14 +199,14 @@ export function SettingsForms({
               disabled={!isOwner}
               value={workspaceName}
               onChange={(e) => setWorkspaceName(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#34343B] bg-[#101014] px-3.5 py-2 text-sm text-[#F8F8FA] focus:border-[#F94B6C] focus:outline-none disabled:opacity-60"
+              className="mt-1.5 w-full rounded-lg border border-[var(--control-border)] bg-[var(--background)] px-3.5 py-2 text-sm text-[var(--text)] focus:border-[var(--accent-ink)] focus:outline-none disabled:opacity-60"
             />
           </div>
 
           <button
             type="submit"
             disabled={!isOwner || savingWorkspace}
-            className="kureator-gradient-bg rounded-lg px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
+            className="button-primary rounded-lg px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {savingWorkspace ? "Saving..." : "Save workspace"}
           </button>

@@ -67,7 +67,7 @@ export function RegisterForm() {
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-[#F94B6C]/40 bg-[#F94B6C]/10 px-4 py-3 text-sm text-[#FF9DB0]"
+          className="rounded-lg border border-[var(--accent-ink)]/40 bg-[var(--accent-ink)]/10 px-4 py-3 text-sm text-[var(--accent-ink)]"
         >
           {error}
         </div>
@@ -76,7 +76,7 @@ export function RegisterForm() {
       <div>
         <label
           htmlFor="register-display-name"
-          className="block text-xs font-medium uppercase tracking-wider text-[#A1A1AA]"
+          className="block text-xs font-medium uppercase tracking-wider text-[var(--muted)]"
         >
           Display Name
         </label>
@@ -88,16 +88,16 @@ export function RegisterForm() {
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
           placeholder="Alex Rivera"
-          className="mt-1.5 w-full rounded-lg border border-[#34343B] bg-[#101014] px-3.5 py-2.5 text-sm text-[#F8F8FA] placeholder-[#71717A] focus:border-[#F94B6C] focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-[var(--control-border)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder-[var(--muted)] focus:border-[var(--accent-ink)] focus:outline-none"
         />
       </div>
 
       <div>
         <label
           htmlFor="register-workspace-name"
-          className="block text-xs font-medium uppercase tracking-wider text-[#A1A1AA]"
+          className="block text-xs font-medium uppercase tracking-wider text-[var(--muted)]"
         >
-          Workspace Name <span className="normal-case text-[#71717A]">(optional)</span>
+          Workspace Name <span className="normal-case text-[var(--muted)]">(optional)</span>
         </label>
         <input
           id="register-workspace-name"
@@ -105,14 +105,14 @@ export function RegisterForm() {
           value={workspaceName}
           onChange={(e) => setWorkspaceName(e.target.value)}
           placeholder="Alex's Studio"
-          className="mt-1.5 w-full rounded-lg border border-[#34343B] bg-[#101014] px-3.5 py-2.5 text-sm text-[#F8F8FA] placeholder-[#71717A] focus:border-[#F94B6C] focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-[var(--control-border)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder-[var(--muted)] focus:border-[var(--accent-ink)] focus:outline-none"
         />
       </div>
 
       <div>
         <label
           htmlFor="register-email"
-          className="block text-xs font-medium uppercase tracking-wider text-[#A1A1AA]"
+          className="block text-xs font-medium uppercase tracking-wider text-[var(--muted)]"
         >
           Email
         </label>
@@ -124,14 +124,14 @@ export function RegisterForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="creator@example.com"
-          className="mt-1.5 w-full rounded-lg border border-[#34343B] bg-[#101014] px-3.5 py-2.5 text-sm text-[#F8F8FA] placeholder-[#71717A] focus:border-[#F94B6C] focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-[var(--control-border)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder-[var(--muted)] focus:border-[var(--accent-ink)] focus:outline-none"
         />
       </div>
 
       <div>
         <label
           htmlFor="register-password"
-          className="block text-xs font-medium uppercase tracking-wider text-[#A1A1AA]"
+          className="block text-xs font-medium uppercase tracking-wider text-[var(--muted)]"
         >
           Password
         </label>
@@ -143,14 +143,14 @@ export function RegisterForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Minimum 8 characters"
-          className="mt-1.5 w-full rounded-lg border border-[#34343B] bg-[#101014] px-3.5 py-2.5 text-sm text-[#F8F8FA] placeholder-[#71717A] focus:border-[#F94B6C] focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-[var(--control-border)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder-[var(--muted)] focus:border-[var(--accent-ink)] focus:outline-none"
         />
       </div>
 
       <div>
         <label
           htmlFor="register-confirm-password"
-          className="block text-xs font-medium uppercase tracking-wider text-[#A1A1AA]"
+          className="block text-xs font-medium uppercase tracking-wider text-[var(--muted)]"
         >
           Confirm Password
         </label>
@@ -162,14 +162,14 @@ export function RegisterForm() {
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           placeholder="Re-enter password"
-          className="mt-1.5 w-full rounded-lg border border-[#34343B] bg-[#101014] px-3.5 py-2.5 text-sm text-[#F8F8FA] placeholder-[#71717A] focus:border-[#F94B6C] focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-[var(--control-border)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder-[var(--muted)] focus:border-[var(--accent-ink)] focus:outline-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="kureator-gradient-bg w-full rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+        className="button-primary w-full rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? "Creating workspace..." : "Create creator account"}
       </button>

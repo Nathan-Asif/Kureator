@@ -1,65 +1,51 @@
-import Link from "next/link";
-
+import type { Metadata } from "next";
+import { Icon, type IconName } from "@/components/icons";
+import { Badge, ButtonLink, Card, EmptyState } from "@/components/ui";
 import { requireServerSession } from "@/lib/session";
 
-const PIPELINE_STAGES = [
-  { name: "Upload Media", status: "Ready via API" },
-  { name: "Transcribe & Rank", status: "Faster-Whisper + Heuristics" },
-  { name: "Render 9:16 Clips", status: "FFmpeg + ASS Captions" },
-] as const;
+export const metadata: Metadata = { title: "Home" };
+
+const stages: { title: string; icon: IconName; detail: string }[] = [
+  { title: "Transcription", icon: "live", detail: "Timecoded transcript" },
+  { title: "Highlight ranking", icon: "analytics", detail: "Ranked clip candidates" },
+  { title: "Clip rendering", icon: "clips", detail: "Captioned vertical video" },
+];
 
 export default async function DashboardPage() {
   const session = await requireServerSession();
-
   return (
-    <div className="space-y-8">
-      <section className="rounded-2xl border border-[#34343B] bg-[#1B1B21] p-8">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#FF704F]">
-          Creator Workspace
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight">
-          Welcome,{" "}
-          <span className="kureator-gradient-text">
-            {session.user.display_name}
-          </span>
-        </h1>
-        <p className="mt-2 text-sm text-[#A1A1AA]">
-          Active workspace:{" "}
-          <span className="font-medium text-[#F8F8FA]">
-            {session.workspace.name}
-          </span>{" "}
-          ({session.workspace_role})
-        </p>
-
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="/settings"
-            className="rounded-lg border border-[#34343B] bg-[#101014] px-4 py-2 text-xs font-medium text-[#F8F8FA] hover:border-[#F94B6C]"
-          >
-            Profile &amp; Workspace Settings
-          </Link>
-          {session.platform_role === "platform_admin" && (
-            <Link
-              href="/admin"
-              className="kureator-gradient-bg rounded-lg px-4 py-2 text-xs font-semibold text-white"
-            >
-              Open Platform Admin
-            </Link>
-          )}
+    <>
+      <div className="page-heading">
+        <div>
+          <h1>Home</h1>
+          <p>Welcome, {session.user.display_name}. Review your media and track processing activity.</p>
+          <p>{session.workspace.name} · {session.workspace_role}</p>
         </div>
-      </section>
+        <ButtonLink href="/dashboard/library#upload"><Icon name="upload" /> Upload media</ButtonLink>
+      </div>
 
-      <section className="grid gap-4 md:grid-cols-3">
-        {PIPELINE_STAGES.map((stage) => (
-          <div
-            key={stage.name}
-            className="rounded-xl border border-[#34343B] bg-[#1B1B21] p-5"
-          >
-            <h2 className="text-sm font-semibold text-[#F8F8FA]">{stage.name}</h2>
-            <p className="mt-1.5 text-xs text-[#A1A1AA]">{stage.status}</p>
-          </div>
-        ))}
-      </section>
-    </div>
+      <div className="dashboard-grid">
+        <Card title="Workflow activity" action={<Badge>Not connected</Badge>}>
+          <EmptyState icon="workflows" title="No workflow activity to show">
+            Job status will appear here when media processing is connected.
+          </EmptyState>
+          <ul className="stage-list" aria-label="Planned processing stages">
+            {stages.map(({ title, icon, detail }) => (
+              <li key={title}>
+                <span className="icon-tile"><Icon name={icon} /></span>
+                <div><strong>{title}</strong><small>{detail}</small></div>
+              </li>
+            ))}
+          </ul>
+        </Card>
+
+        <Card title="Media overview">
+          <EmptyState icon="library" title="No source media to show"
+            action={<ButtonLink href="/dashboard/library" secondary>Open Library <Icon name="arrow" /></ButtonLink>}>
+            Your recordings and their metadata will appear here once the Library is connected.
+          </EmptyState>
+        </Card>
+      </div>
+    </>
   );
 }
