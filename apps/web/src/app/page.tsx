@@ -7,7 +7,11 @@ export default function LandingPage() {
     <>
       <header className="landing-header">
         <Brand />
-        <div className="header-actions"><ThemeToggle /><ButtonLink href="/dashboard">Open workspace</ButtonLink></div>
+        <div className="header-actions">
+          <ThemeToggle />
+          <ButtonLink href="/login" secondary>Sign in</ButtonLink>
+          <ButtonLink href="/register">Get started</ButtonLink>
+        </div>
       </header>
       <main className="landing-main">
         <section className="hero">

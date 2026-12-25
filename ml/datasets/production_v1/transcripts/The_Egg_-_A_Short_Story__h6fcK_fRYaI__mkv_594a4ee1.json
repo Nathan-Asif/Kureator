@@ -1,0 +1,359 @@
+{
+  "id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+  "media_id": "594a4ee1-4192-4e0b-9e6a-7b9425c048f5",
+  "workspace_id": "11111111-1111-4111-8111-111111111111",
+  "language": "en",
+  "full_text": "You were on your way home when you died, it was a car accident, nothing particularly remarkable, but fatal nonetheless. It was a painless death, the medics tried their best to save you, but to no avail. Your body was so utterly shattered, you were better off, trust me, and that's when you met me. What happened? Where am I? You died, I said, matter of factly, no point in mincing words. There was, there was a truck, and it was skidding. Yes, I, I died. Yes, but don't feel bad about it, everyone dies. You looked around, there was nothing this, just you and me. What is this place? Is this the afterlife, more or less? Are you God? Yes, I'm God. My kids, my wife, what about them? Will they be all right? That's what I like to see, I said. You just died and your main concern is for your family. That's good stuff right there. You looked at me with fascination. To you, I didn't look like God. I just looked like some man or possibly a woman. Some vague authority figure maybe. Don't worry I said. They'll be fine, your kids will remember you as perfect in every way. They didn't have time to grow contemptuous of you. Your wife will cry on the outside but will be secretly relieved. To be fair, your marriage was falling apart. If it's any consolation, she'll feel very guilty for feeling relieved. So what happens now? Do I go to heaven or hell or something? Neither. You'll be reincarnated. So the Hindus were right. All religions are right in their own way. Walk with me. You followed along as we strode through the void. Where are we going? No where in particular. It's just nice to walk while we talk. So what's the point then? When I get reborn, I'll just be a blank slate, right? A baby. So all my experiences and everything I did in this life won't matter. Not so. You have within you all the knowledge and experiences of all your past lives. You just don't remember them right now. I stopped walking and took you by the shoulders. Your soul is more magnificent, beautiful and gigantic than you can possibly imagine. A human mind can only contain a tiny fraction of what you are. It's like sticking your finger in a glass of water to see if it's hot or cold. You brought a tiny part of yourself into the vessel and when you bring it back out, you've gained all the experiences it had. You've been in a human for the last 48 years, so you haven't stretched out yet and felt the rest of your immense consciousness. If we hung out here for long enough, you'd start remembering everything. But there's no point to doing that between each life. How many times have I been reincarnated then? Oh, lots. Lots and lots. And into lots of different lives. This time around, you'll be a Chinese peasant girl in 540 AD. Wait. Was? You're sending me back in time. Well, I guess technically, time as you know it only exists in your universe. Things are different where I come from. Where? Where you come from? Oh, sure. I come from somewhere, somewhere else. And there are others like me. I know you'll want to know what it's like there, but honestly, you wouldn't understand. Oh, you said a little let down. But wait. If I get reincarnated to other places in time, I could have interacted with myself at some point. Sure, happens all the time. And with both lives only aware of their own lifespan, you don't even know it's happening. So, what's the point of it all? I looked you in the eye. The meaning of life, the reason I made this whole universe, is for you to mature. You mean mankind, you want to ask to mature. No, just you. I made this whole universe for you. With each new life, you grow and mature and become a larger and greater intellect. Just me? What about everyone else? There is no one else. In this universe, there's just you and me. You stared blankly at me. But all the people on earth, different incarnations of you. Wait, I'm everyone. Now you're getting it. I'm every human being who ever lived, who will ever live. Yes, I'm Abraham Lincoln. And your John Wilkes Booth too. I'm Hitler. You said, appalled. And you're the millions he killed. I'm Jesus. And you're everyone who followed him. You fell silent. Every time you victimize someone, you are victimizing yourself. Every act of kindness you've done, you've done to yourself. Every happy and sad moment ever experienced by any human, was or will be experienced by you. You thought for a long time. Why? Why do all this? Because someday, you will become like me, because that's what you are. You're one of my kind. You're my child. Wow. You said incredulous. You mean I'm a god? No, not yet. You're a fetus. You're still growing. Once you've lived every human life throughout all time, you will have grown enough to be born. So the whole universe, it's just an egg, I answered. Now it's time for you to move on to your next life. And I sent you on your way.",
+  "model_size": "base",
+  "status": "ready",
+  "error_message": null,
+  "created_at": "2026-12-23T11:02:46.631131Z",
+  "updated_at": "2026-12-23T11:05:17.990086Z",
+  "segments": [
+    {
+      "id": "de5c086f-5406-456f-8928-7ff5b3675401",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 0,
+      "start_seconds": 2.7,
+      "end_seconds": 13.7,
+      "text": "You were on your way home when you died, it was a car accident, nothing particularly remarkable, but fatal nonetheless."
+    },
+    {
+      "id": "a5992abe-11fe-40bf-8d61-86f73bdcdc7b",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 1,
+      "start_seconds": 13.7,
+      "end_seconds": 19.7,
+      "text": "It was a painless death, the medics tried their best to save you, but to no avail."
+    },
+    {
+      "id": "3cda863b-033e-44bc-8799-94d8d31c4bb4",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 2,
+      "start_seconds": 19.7,
+      "end_seconds": 27.7,
+      "text": "Your body was so utterly shattered, you were better off, trust me, and that's when you met me."
+    },
+    {
+      "id": "a695dd8b-a87e-46f8-9e3c-7e7ff6225201",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 3,
+      "start_seconds": 28.7,
+      "end_seconds": 31.7,
+      "text": "What happened? Where am I?"
+    },
+    {
+      "id": "a1e64798-ce91-4815-a1f9-a72d500b1571",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 4,
+      "start_seconds": 31.7,
+      "end_seconds": 37.7,
+      "text": "You died, I said, matter of factly, no point in mincing words."
+    },
+    {
+      "id": "d794ab10-7071-4e39-8392-d057c78aa78f",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 5,
+      "start_seconds": 37.7,
+      "end_seconds": 42.7,
+      "text": "There was, there was a truck, and it was skidding."
+    },
+    {
+      "id": "379d6452-d6cc-4731-91de-d199d796aa92",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 6,
+      "start_seconds": 42.7,
+      "end_seconds": 46.7,
+      "text": "Yes, I, I died."
+    },
+    {
+      "id": "f722768b-369f-44cf-802d-d4b2ffb84d24",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 7,
+      "start_seconds": 46.7,
+      "end_seconds": 52.7,
+      "text": "Yes, but don't feel bad about it, everyone dies."
+    },
+    {
+      "id": "adef175b-d439-4048-a9d2-de59a1fd3ed3",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 8,
+      "start_seconds": 52.7,
+      "end_seconds": 59.7,
+      "text": "You looked around, there was nothing this, just you and me."
+    },
+    {
+      "id": "6a02b967-4052-401d-9bf9-30ac6d692336",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 9,
+      "start_seconds": 59.7,
+      "end_seconds": 66.7,
+      "text": "What is this place? Is this the afterlife, more or less?"
+    },
+    {
+      "id": "bcc26389-417d-4e7a-97bc-5bcd427f0bf6",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 10,
+      "start_seconds": 66.7,
+      "end_seconds": 71.7,
+      "text": "Are you God? Yes, I'm God."
+    },
+    {
+      "id": "e8a1e5ed-7e93-4ba8-bc08-d98264fec8bb",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 11,
+      "start_seconds": 71.7,
+      "end_seconds": 80.7,
+      "text": "My kids, my wife, what about them? Will they be all right?"
+    },
+    {
+      "id": "c5539506-2e61-4c00-a90c-9c1a6c59ac5e",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 12,
+      "start_seconds": 80.7,
+      "end_seconds": 89.7,
+      "text": "That's what I like to see, I said. You just died and your main concern is for your family. That's good stuff right there."
+    },
+    {
+      "id": "3e5ddfd4-ffd3-47dc-8adf-22e66f28ae6f",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 13,
+      "start_seconds": 89.7,
+      "end_seconds": 98.7,
+      "text": "You looked at me with fascination. To you, I didn't look like God. I just looked like some man or possibly a woman."
+    },
+    {
+      "id": "dfe7cb02-781f-4358-bd16-8d4be2c6228d",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 14,
+      "start_seconds": 98.7,
+      "end_seconds": 110.27,
+      "text": "Some vague authority figure maybe. Don't worry I said. They'll be fine, your kids will remember you as perfect in every way."
+    },
+    {
+      "id": "b06070fc-7e16-4eec-b03d-7fa919b0a49f",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 15,
+      "start_seconds": 110.27,
+      "end_seconds": 119.27,
+      "text": "They didn't have time to grow contemptuous of you. Your wife will cry on the outside but will be secretly relieved."
+    },
+    {
+      "id": "40b28ab1-20b3-4314-b5f9-90a6788c8273",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 16,
+      "start_seconds": 119.27,
+      "end_seconds": 128.27,
+      "text": "To be fair, your marriage was falling apart. If it's any consolation, she'll feel very guilty for feeling relieved."
+    },
+    {
+      "id": "d4765109-7ea4-483b-9fee-b884122c3f96",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 17,
+      "start_seconds": 128.27,
+      "end_seconds": 136.1,
+      "text": "So what happens now? Do I go to heaven or hell or something?"
+    },
+    {
+      "id": "9042be60-6784-4ca4-ac1f-97234a5d6824",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 18,
+      "start_seconds": 137.1,
+      "end_seconds": 143.1,
+      "text": "Neither. You'll be reincarnated."
+    },
+    {
+      "id": "8d9d78cd-3c43-4036-833e-29f2ecc7c6c7",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 19,
+      "start_seconds": 143.1,
+      "end_seconds": 155.41,
+      "text": "So the Hindus were right. All religions are right in their own way. Walk with me. You followed along as we strode through the void."
+    },
+    {
+      "id": "e0a34024-b3c0-4e10-9089-8e06656ba925",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 20,
+      "start_seconds": 155.41,
+      "end_seconds": 162.41,
+      "text": "Where are we going? No where in particular. It's just nice to walk while we talk."
+    },
+    {
+      "id": "e76c2957-d6b1-402c-8ef5-a67256b7660c",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 21,
+      "start_seconds": 162.41,
+      "end_seconds": 171.41,
+      "text": "So what's the point then? When I get reborn, I'll just be a blank slate, right? A baby."
+    },
+    {
+      "id": "ddb2670d-7734-4eaa-b70b-67130dcfc150",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 22,
+      "start_seconds": 171.41,
+      "end_seconds": 177.41,
+      "text": "So all my experiences and everything I did in this life won't matter."
+    },
+    {
+      "id": "d4584cb2-25fd-4716-924c-ec47c789117e",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 23,
+      "start_seconds": 177.41,
+      "end_seconds": 187.41,
+      "text": "Not so. You have within you all the knowledge and experiences of all your past lives. You just don't remember them right now."
+    },
+    {
+      "id": "2de5e8ae-3dc6-4815-ad6a-f04f917a3df0",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 24,
+      "start_seconds": 188.41,
+      "end_seconds": 198.41,
+      "text": "I stopped walking and took you by the shoulders. Your soul is more magnificent, beautiful and gigantic than you can possibly imagine."
+    },
+    {
+      "id": "c58bda72-d83d-488e-a05b-c2a7600de1f7",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 25,
+      "start_seconds": 198.41,
+      "end_seconds": 208.41,
+      "text": "A human mind can only contain a tiny fraction of what you are. It's like sticking your finger in a glass of water to see if it's hot or cold."
+    },
+    {
+      "id": "d2c75713-8bac-4187-816c-a515573dc39b",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 26,
+      "start_seconds": 208.41,
+      "end_seconds": 216.41,
+      "text": "You brought a tiny part of yourself into the vessel and when you bring it back out, you've gained all the experiences it had."
+    },
+    {
+      "id": "e7cf1192-b7ab-43cc-993c-1f35d6d00a0c",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 27,
+      "start_seconds": 216.41,
+      "end_seconds": 224.41,
+      "text": "You've been in a human for the last 48 years, so you haven't stretched out yet and felt the rest of your immense consciousness."
+    },
+    {
+      "id": "da0bd42d-b512-444f-98c7-cd1e1a37ddc9",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 28,
+      "start_seconds": 224.41,
+      "end_seconds": 233.41,
+      "text": "If we hung out here for long enough, you'd start remembering everything. But there's no point to doing that between each life."
+    },
+    {
+      "id": "320c89f3-77f3-4011-bc66-77b1126e9cf5",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 29,
+      "start_seconds": 233.41,
+      "end_seconds": 237.41,
+      "text": "How many times have I been reincarnated then?"
+    },
+    {
+      "id": "2a3dd5c2-0d23-44f1-a22e-5b29cef48949",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 30,
+      "start_seconds": 237.41,
+      "end_seconds": 248.41,
+      "text": "Oh, lots. Lots and lots. And into lots of different lives. This time around, you'll be a Chinese peasant girl in 540 AD."
+    },
+    {
+      "id": "0a2d4cb7-7c09-4952-a968-9fe8437901df",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 31,
+      "start_seconds": 248.41,
+      "end_seconds": 262.41,
+      "text": "Wait. Was? You're sending me back in time. Well, I guess technically, time as you know it only exists in your universe. Things are different where I come from."
+    },
+    {
+      "id": "0a3a7163-8e2b-4d3b-994d-e0e5a6895917",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 32,
+      "start_seconds": 263.41,
+      "end_seconds": 277.41,
+      "text": "Where? Where you come from? Oh, sure. I come from somewhere, somewhere else. And there are others like me. I know you'll want to know what it's like there, but honestly, you wouldn't understand."
+    },
+    {
+      "id": "a6bbdc5a-e2fb-45c5-8b3b-af31da744f29",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 33,
+      "start_seconds": 277.41,
+      "end_seconds": 290.41,
+      "text": "Oh, you said a little let down. But wait. If I get reincarnated to other places in time, I could have interacted with myself at some point."
+    },
+    {
+      "id": "dbd0388f-f829-4f09-b000-142263f9d787",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 34,
+      "start_seconds": 290.41,
+      "end_seconds": 299.41,
+      "text": "Sure, happens all the time. And with both lives only aware of their own lifespan, you don't even know it's happening."
+    },
+    {
+      "id": "8f89fb81-13c0-4486-b64d-d63c4ca907ec",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 35,
+      "start_seconds": 299.41,
+      "end_seconds": 311.41,
+      "text": "So, what's the point of it all? I looked you in the eye. The meaning of life, the reason I made this whole universe, is for you to mature."
+    },
+    {
+      "id": "530d6283-5d81-41f7-8b3f-cdb5c7c10319",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 36,
+      "start_seconds": 311.41,
+      "end_seconds": 327.41,
+      "text": "You mean mankind, you want to ask to mature. No, just you. I made this whole universe for you. With each new life, you grow and mature and become a larger and greater intellect."
+    },
+    {
+      "id": "c0b087eb-5fd5-4398-92d5-ceb91fdd57e2",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 37,
+      "start_seconds": 327.41,
+      "end_seconds": 340.41,
+      "text": "Just me? What about everyone else? There is no one else. In this universe, there's just you and me. You stared blankly at me."
+    },
+    {
+      "id": "f5c4684c-604d-4fa6-b77f-0abe0d1c2730",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 38,
+      "start_seconds": 340.41,
+      "end_seconds": 361.51,
+      "text": "But all the people on earth, different incarnations of you. Wait, I'm everyone. Now you're getting it. I'm every human being who ever lived, who will ever live. Yes, I'm Abraham Lincoln."
+    },
+    {
+      "id": "b57b03f5-5c5d-408d-84be-3e7d9e849920",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 39,
+      "start_seconds": 361.51,
+      "end_seconds": 377.51,
+      "text": "And your John Wilkes Booth too. I'm Hitler. You said, appalled. And you're the millions he killed. I'm Jesus. And you're everyone who followed him. You fell silent."
+    },
+    {
+      "id": "4ce9f2ba-58da-4219-b772-f4b5c0c324f2",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 40,
+      "start_seconds": 377.51,
+      "end_seconds": 390.51,
+      "text": "Every time you victimize someone, you are victimizing yourself. Every act of kindness you've done, you've done to yourself. Every happy and sad moment ever experienced by any human,"
+    },
+    {
+      "id": "e7289fda-5aa4-4d96-8c8d-aadda511f9ee",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 41,
+      "start_seconds": 390.51,
+      "end_seconds": 412.51,
+      "text": "was or will be experienced by you. You thought for a long time. Why? Why do all this? Because someday, you will become like me, because that's what you are. You're one of my kind. You're my child."
+    },
+    {
+      "id": "8017b054-85c0-41bf-aa6d-0e259adff772",
+      "transcript_id": "a68fb2b0-6454-4803-b6b3-0ba76928b8f0",
+      "sequence_number": 42,
+      "start_seconds": 412.51,
+      "end_seconds": 443.04,
+      "text": "Wow. You said incredulous. You mean I'm a god? No, not yet. You're a fetus. You're still growing. Once you've lived every human life throughout all time, you will have grown enough to be born. So the whole universe, it's just an egg, I answered. Now it's time for you to move on to your next life. And I sent you on your way."
+    }
+  ],
+  "video_id": "The_Egg_-_A_Short_Story__h6fcK_fRYaI__mkv_594a4ee1"
+}

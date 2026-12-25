@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Icon, type IconName } from "@/components/icons";
 import { Badge, ButtonLink, Card, EmptyState } from "@/components/ui";
+import { requireServerSession } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Home" };
 
@@ -10,11 +11,16 @@ const stages: { title: string; icon: IconName; detail: string }[] = [
   { title: "Clip rendering", icon: "clips", detail: "Captioned vertical video" },
 ];
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const session = await requireServerSession();
   return (
     <>
       <div className="page-heading">
-        <div><h1>Home</h1><p>Review your source media and track the work that turns it into clips.</p></div>
+        <div>
+          <h1>Home</h1>
+          <p>Welcome, {session.user.display_name}. Review your media and track processing activity.</p>
+          <p>{session.workspace.name} · {session.workspace_role}</p>
+        </div>
         <ButtonLink href="/dashboard/library#upload"><Icon name="upload" /> Upload media</ButtonLink>
       </div>
 

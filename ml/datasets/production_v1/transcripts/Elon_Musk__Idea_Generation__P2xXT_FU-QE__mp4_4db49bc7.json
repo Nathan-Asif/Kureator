@@ -1,0 +1,135 @@
+{
+  "id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+  "media_id": "4db49bc7-5bc4-4fdb-b2ea-3e213ba89597",
+  "workspace_id": "11111111-1111-4111-8111-111111111111",
+  "language": "en",
+  "full_text": "We all know that you have all those really crazy ideas in the best way possible but how do you come up with those ideas could you tell me more about your process and also once you have those great ideas. How do you go about capitalizing those really ambitious ideas if you have very few limited financial resources? Well, the great thing about sort of software or anything which just involves intellectual capital of you and your friends. You and a few friends is that you can just do it. So that's why doing some sort of internet thing or software thing is great as an initial company to create. That's why it's zip to and PayPal. They gave me the capital to attempt to do more capital intense activities. I mean, as far as idea generation, I think I tend to think of things from a sort of physics standpoint like from a first principle standpoint what would be the best way to accomplish something and then pursue that. So that's also a good way to determine if there's if if something's far from its optimum. Like on rockets, for example, one could say, you know, that you could reason by analogy and say the rocket is going to cost a certain amount because that's what prior rockets have cost. Or you can say, well, what is a rocket made of? What are the material constituents? What are those? What are they way? What's the cost per unit mass? And that sets the limit asymptotically for what a rocket can be. So if you can figure out some creative way to rearrange those elements into a rocket shape, then you can achieve a much better outcome. That's the first principles approach. And I think also just combining ideas from different industries is really helpful for innovation. So what are people discovered in one industry and can that be applied to other industries? That's I think also a great source of ideas. But you usually just struggle on a solution and try a bunch of things, some of them don't work and some of them and most of them don't work and occasionally one does.",
+  "model_size": "base",
+  "status": "ready",
+  "error_message": null,
+  "created_at": "2026-12-23T11:01:10.958942Z",
+  "updated_at": "2026-12-23T11:01:50.104361Z",
+  "segments": [
+    {
+      "id": "e36ea81e-c403-46f8-8461-b13fe56598bd",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 0,
+      "start_seconds": 0.0,
+      "end_seconds": 13.5,
+      "text": "We all know that you have all those really crazy ideas in the best way possible but how do you come up with those ideas could you tell me more about your process and also once you have those great ideas."
+    },
+    {
+      "id": "a40da8bb-a017-4a99-810a-03136eca6ead",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 1,
+      "start_seconds": 13.5,
+      "end_seconds": 23.0,
+      "text": "How do you go about capitalizing those really ambitious ideas if you have very few limited financial resources?"
+    },
+    {
+      "id": "18def223-3d49-410c-a1b1-0a8f4f72d358",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 2,
+      "start_seconds": 24.0,
+      "end_seconds": 35.41,
+      "text": "Well, the great thing about sort of software or anything which just involves intellectual capital of you and your friends."
+    },
+    {
+      "id": "bb7c7a9e-47b9-404c-9a03-ac3f521b8f53",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 3,
+      "start_seconds": 35.41,
+      "end_seconds": 37.41,
+      "text": "You and a few friends is that you can just do it."
+    },
+    {
+      "id": "cb349aa9-913c-4216-8123-61fdff358057",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 4,
+      "start_seconds": 37.41,
+      "end_seconds": 45.41,
+      "text": "So that's why doing some sort of internet thing or software thing is great as an initial company to create."
+    },
+    {
+      "id": "b7b632ef-e30c-44db-aba0-98104bb7e51c",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 5,
+      "start_seconds": 45.41,
+      "end_seconds": 53.41,
+      "text": "That's why it's zip to and PayPal. They gave me the capital to attempt to do more capital intense activities."
+    },
+    {
+      "id": "be35e343-5932-4ca7-a12b-9b1297e76a26",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 6,
+      "start_seconds": 53.41,
+      "end_seconds": 69.41,
+      "text": "I mean, as far as idea generation, I think I tend to think of things from a sort of physics standpoint like from a first principle standpoint what would be the best way to accomplish something and then pursue that."
+    },
+    {
+      "id": "d06094db-66bf-4874-a2ac-4e134283e724",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 7,
+      "start_seconds": 69.41,
+      "end_seconds": 78.41,
+      "text": "So that's also a good way to determine if there's if if something's far from its optimum."
+    },
+    {
+      "id": "dd784fef-82a0-43bb-927d-9c08a7e80327",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 8,
+      "start_seconds": 79.41,
+      "end_seconds": 91.41,
+      "text": "Like on rockets, for example, one could say, you know, that you could reason by analogy and say the rocket is going to cost a certain amount because that's what prior rockets have cost."
+    },
+    {
+      "id": "a0512ce8-6ea4-4642-9464-ad48a4f99b19",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 9,
+      "start_seconds": 91.41,
+      "end_seconds": 99.41,
+      "text": "Or you can say, well, what is a rocket made of? What are the material constituents? What are those? What are they way? What's the cost per unit mass?"
+    },
+    {
+      "id": "3080c607-f1aa-47c6-8897-ab45fa01cecd",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 10,
+      "start_seconds": 99.41,
+      "end_seconds": 112.41,
+      "text": "And that sets the limit asymptotically for what a rocket can be. So if you can figure out some creative way to rearrange those elements into a rocket shape, then you can achieve a much better outcome."
+    },
+    {
+      "id": "262e0c02-e9db-4532-90e0-84005aee0b1a",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 11,
+      "start_seconds": 112.41,
+      "end_seconds": 114.41,
+      "text": "That's the first principles approach."
+    },
+    {
+      "id": "76a4f55a-485c-42a4-9efc-24bf932e1e99",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 12,
+      "start_seconds": 114.41,
+      "end_seconds": 121.41,
+      "text": "And I think also just combining ideas from different industries is really helpful for innovation."
+    },
+    {
+      "id": "6922386f-4c06-4d41-b378-2cb0263e428d",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 13,
+      "start_seconds": 121.41,
+      "end_seconds": 131.41,
+      "text": "So what are people discovered in one industry and can that be applied to other industries? That's I think also a great source of ideas."
+    },
+    {
+      "id": "1dd826b3-809b-4af5-b6e6-e6549998156f",
+      "transcript_id": "72fb417b-4545-416f-8dd1-7fd586cde36e",
+      "sequence_number": 14,
+      "start_seconds": 131.41,
+      "end_seconds": 142.41,
+      "text": "But you usually just struggle on a solution and try a bunch of things, some of them don't work and some of them and most of them don't work and occasionally one does."
+    }
+  ],
+  "video_id": "Elon_Musk__Idea_Generation__P2xXT_FU-QE__mp4_4db49bc7"
+}

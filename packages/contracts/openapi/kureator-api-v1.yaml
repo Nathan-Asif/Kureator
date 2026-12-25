@@ -4,8 +4,12 @@ info:
   version: 1.0.0
   description: |
     Kureator control-plane REST API (v1).
-    Implemented in M0-02B + M1-01 + M2-01 + M3-01:
+    Implemented in M0-02B + M1-01 + M2-01 + M3-01 + M4:
       - `GET /api/v1/health`
+      - `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/refresh`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me`
+      - `GET /api/v1/users/me`, `PATCH /api/v1/users/me`
+      - `GET /api/v1/workspaces/current`, `PATCH /api/v1/workspaces/current`
+      - `GET /api/v1/admin/users`
       - `POST /api/v1/media` (multipart upload + synchronous FFprobe inspection)
       - `GET /api/v1/media` (workspace-scoped paginated list)
       - `GET /api/v1/media/{media_id}`
@@ -18,17 +22,26 @@ info:
       - `GET /api/v1/clips/{clip_id}` (clip metadata, status, and render config)
       - `GET /api/v1/clips/{clip_id}/download` (download rendered MP4)
       - `GET /api/v1/clips/{clip_id}/preview` (HTTP byte-range MP4 preview)
-    Note: Authentication is not yet implemented. Protected M1-01/M2-01/M3-01 endpoints are restricted
-    to configured local development mode (`ALLOW_DEV_IDENTITY=true` with `DEV_WORKSPACE_ID`
-    and `DEV_USER_ID`) and reject requests outside `development` mode.
+    Protected endpoints authenticate via signed JWT access tokens (HTTP-only cookie or
+    Bearer token), with explicit local development fallback only when `APP_ENV=development`
+    and `ALLOW_DEV_IDENTITY=true`.
 servers:
   - url: http://localhost:8000
     description: Local native FastAPI development server
 security:
   - BearerAuth: []
+  - CookieAuth: []
 tags:
   - name: System
     description: Service health and diagnostics
+  - name: Auth
+    description: Registration, login, session refresh, and logout
+  - name: Users
+    description: Authenticated user profile management
+  - name: Workspaces
+    description: Creator workspace retrieval and updates
+  - name: Admin
+    description: Platform administrator endpoints
   - name: Media
     description: Media ingestion, metadata, and ownership
   - name: Jobs
@@ -53,6 +66,200 @@ paths:
                 $ref: "#/components/schemas/HealthResponse"
         "500":
           $ref: "#/components/responses/InternalError"
+
+  /api/v1/auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new creator account and personal workspace
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: User, personal workspace, and session created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSessionResponse"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
+  /api/v1/auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate with email and password
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Authenticated session established via HTTP-only cookies
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSessionResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
+  /api/v1/auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Rotate refresh token and issue a new access token
+      security: []
+      responses:
+        "200":
+          description: Session refreshed and rotated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSessionResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
+  /api/v1/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Revoke current refresh session and clear auth cookies
+      responses:
+        "200":
+          description: Session revoked and cookies cleared
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LogoutResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /api/v1/auth/me:
+    get:
+      tags: [Auth]
+      summary: Retrieve current authenticated context
+      responses:
+        "200":
+          description: Current authenticated user, workspace, and role context
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthMeResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /api/v1/users/me:
+    get:
+      tags: [Users]
+      summary: Get current user profile
+      responses:
+        "200":
+          description: Current user profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    patch:
+      tags: [Users]
+      summary: Update current user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserUpdateRequest"
+      responses:
+        "200":
+          description: Updated user profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+
+  /api/v1/workspaces/current:
+    get:
+      tags: [Workspaces]
+      summary: Get current authorized workspace
+      responses:
+        "200":
+          description: Current workspace metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkspaceItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    patch:
+      tags: [Workspaces]
+      summary: Update current workspace (owner only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkspaceUpdateRequest"
+      responses:
+        "200":
+          description: Updated workspace metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkspaceItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+
+  /api/v1/admin/users:
+    get:
+      tags: [Admin]
+      summary: List platform users (platform_admin only)
+      parameters:
+        - $ref: "#/components/parameters/PageParam"
+        - $ref: "#/components/parameters/PageSizeParam"
+      responses:
+        "200":
+          description: Paginated list of platform users
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedAdminUsersResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
 
   /api/v1/media:
     post:
@@ -413,6 +620,10 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: kureator_access_token
 
   parameters:
     WorkspaceIdHeader:
@@ -490,6 +701,12 @@ components:
             $ref: "#/components/schemas/ErrorResponse"
     ValidationError:
       description: Request payload failed schema or media validation
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    TooManyRequests:
+      description: Rate limit exceeded for authentication requests
       content:
         application/json:
           schema:
@@ -1019,5 +1236,209 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ClipItem"
+        pagination:
+          $ref: "#/components/schemas/PaginationMeta"
+
+    PlatformRole:
+      type: string
+      enum: ["creator", "platform_admin"]
+
+    WorkspaceRole:
+      type: string
+      enum: ["owner", "member"]
+
+    RegisterRequest:
+      type: object
+      required: [email, password, display_name]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 320
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        workspace_name:
+          type: [string, "null"]
+          maxLength: 120
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 320
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+
+    UserProfile:
+      type: object
+      required:
+        - id
+        - email
+        - display_name
+        - platform_role
+        - is_active
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        display_name:
+          type: string
+        platform_role:
+          $ref: "#/components/schemas/PlatformRole"
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    UserUpdateRequest:
+      type: object
+      required: [display_name]
+      properties:
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+
+    WorkspaceItem:
+      type: object
+      required:
+        - id
+        - name
+        - slug
+        - owner_user_id
+        - workspace_role
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        owner_user_id:
+          type: string
+          format: uuid
+        workspace_role:
+          $ref: "#/components/schemas/WorkspaceRole"
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    WorkspaceUpdateRequest:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+
+    AuthSessionResponse:
+      type: object
+      required: [user, workspace, csrf_token, token_type, expires_in]
+      properties:
+        user:
+          $ref: "#/components/schemas/UserProfile"
+        workspace:
+          $ref: "#/components/schemas/WorkspaceItem"
+        csrf_token:
+          type: string
+        token_type:
+          type: string
+          enum: ["bearer"]
+        expires_in:
+          type: integer
+
+    AuthMeResponse:
+      type: object
+      required: [user, workspace, platform_role, workspace_role, auth_method]
+      properties:
+        user:
+          $ref: "#/components/schemas/UserProfile"
+        workspace:
+          $ref: "#/components/schemas/WorkspaceItem"
+        platform_role:
+          $ref: "#/components/schemas/PlatformRole"
+        workspace_role:
+          $ref: "#/components/schemas/WorkspaceRole"
+        auth_method:
+          type: string
+          enum: ["session", "development"]
+
+    LogoutResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+
+    AdminUserItem:
+      type: object
+      required:
+        - id
+        - email
+        - display_name
+        - platform_role
+        - is_active
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        display_name:
+          type: string
+        platform_role:
+          $ref: "#/components/schemas/PlatformRole"
+        is_active:
+          type: boolean
+        workspace_id:
+          type: [string, "null"]
+          format: uuid
+        workspace_name:
+          type: [string, "null"]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    PaginatedAdminUsersResponse:
+      type: object
+      required: [items, pagination]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminUserItem"
         pagination:
           $ref: "#/components/schemas/PaginationMeta"

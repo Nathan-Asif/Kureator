@@ -76,7 +76,7 @@ small { color: var(--muted); }
 .button-primary:hover { background: var(--primary-hover); }
 .button-secondary { border-color: var(--control-border); color: var(--text); }
 .button-secondary:hover { background: var(--hover); }
-.header-actions { display: flex; align-items: center; gap: 0.5rem; }
+.header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 
 .badge {
   display: inline-block;
@@ -233,7 +233,7 @@ small { color: var(--muted); }
     border-radius: 0.65rem;
     background: var(--sidebar);
   }
-  .workspace-header { position: relative; }
+  .workspace-header { position: relative; flex-wrap: wrap; }
   .hero { grid-template-columns: 1fr; }
 }
 

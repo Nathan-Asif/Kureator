@@ -1,0 +1,29 @@
+{
+  "dataset_name": "tvsum",
+  "feature_dim": 1024,
+  "preprocessing": "none (original float32 Google Pool5 features and gtscore)",
+  "train": {
+    "video_count": 35,
+    "observation_count": 15404,
+    "score_min": 0.0,
+    "score_max": 0.8375,
+    "score_mean": 0.242887,
+    "score_std": 0.137672
+  },
+  "val": {
+    "video_count": 7,
+    "observation_count": 3928,
+    "score_min": 0.0,
+    "score_max": 0.875,
+    "score_mean": 0.2396,
+    "score_std": 0.151264
+  },
+  "test": {
+    "video_count": 8,
+    "observation_count": 4178,
+    "score_min": 0.0125,
+    "score_max": 0.725,
+    "score_mean": 0.236833,
+    "score_std": 0.139349
+  }
+}

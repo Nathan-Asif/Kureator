@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Badge, ButtonLink, Card, EmptyState } from "@/components/ui";
 import { destinations, kuro } from "@/components/workspace-destinations";
 
@@ -13,6 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
 
 export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
+  if (section === "settings") redirect("/settings");
   const destination = findDestination(section);
   if (!destination) notFound();
 

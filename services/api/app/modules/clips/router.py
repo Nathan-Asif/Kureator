@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Header, Query, Response, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
-from app.core.auth import DevIdentity, require_dev_identity
+from app.core.auth import AuthContext, require_auth_context
 from app.core.config import Settings, get_settings
 from app.core.database import get_db
 from app.core.storage import StorageProvider
@@ -43,7 +43,7 @@ router = APIRouter()
 )
 def create_clip(
     payload: ClipCreateRequest,
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> ClipJobAccepted:
@@ -70,7 +70,7 @@ def list_clips(
     media_id: UUID | None = Query(default=None),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
 ) -> PaginatedClipsResponse:
     items, total_items, total_pages = list_workspace_clips(
@@ -100,7 +100,7 @@ def list_clips(
 )
 def get_clip(
     clip_id: UUID,
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
 ) -> ClipItem:
     clip = get_workspace_clip(db=db, workspace_id=identity.workspace_id, clip_id=clip_id)
@@ -115,7 +115,7 @@ def get_clip(
 )
 def download_clip(
     clip_id: UUID,
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
     storage: StorageProvider = Depends(get_storage_provider),
 ) -> StreamingResponse:
@@ -148,7 +148,7 @@ def download_clip(
 def preview_clip(
     clip_id: UUID,
     range_header: str | None = Header(default=None, alias="Range"),
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
     storage: StorageProvider = Depends(get_storage_provider),
 ) -> Response:

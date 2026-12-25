@@ -3,7 +3,7 @@ from uuid import UUID
 from fastapi import APIRouter, Body, Depends, Query, status
 from sqlalchemy.orm import Session
 
-from app.core.auth import DevIdentity, require_dev_identity
+from app.core.auth import AuthContext, require_auth_context
 from app.core.database import get_db
 from app.modules.highlights.schemas import (
     HighlightCandidateItem,
@@ -36,7 +36,7 @@ router = APIRouter()
 def trigger_transcription(
     media_id: UUID,
     payload: TranscribeRequest | None = Body(default=None),
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
 ) -> TranscribeJobAccepted:
     force = payload.force if payload is not None else False
@@ -61,7 +61,7 @@ def trigger_transcription(
 )
 def get_transcript(
     media_id: UUID,
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
 ) -> TranscriptResponse:
     transcript = get_workspace_transcript(
@@ -83,7 +83,7 @@ def list_highlights(
     media_id: UUID,
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    identity: DevIdentity = Depends(require_dev_identity),
+    identity: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
 ) -> PaginatedHighlightsResponse:
     items, total_items, total_pages = list_workspace_highlights(

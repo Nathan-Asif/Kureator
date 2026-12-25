@@ -5,7 +5,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.core.auth import DevIdentity
+from app.core.auth import AuthContext, DevIdentity
 from app.core.config import Settings
 from app.core.errors import ApiError
 from app.core.storage import (
@@ -34,7 +34,7 @@ def ingest_uploaded_video(
     db: Session,
     storage: StorageProvider,
     settings: Settings,
-    identity: DevIdentity,
+    identity: AuthContext | DevIdentity,
     file_stream: BinaryIO,
     original_filename: str | None,
     content_type: str | None,

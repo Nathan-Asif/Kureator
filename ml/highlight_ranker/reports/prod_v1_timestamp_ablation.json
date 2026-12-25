@@ -1,0 +1,99 @@
+{
+  "full_8_feats": {
+    "features": [
+      "start_sec",
+      "end_sec",
+      "duration_sec",
+      "word_count",
+      "words_per_sec",
+      "hook_keyword_count",
+      "question_count",
+      "exclamation_count"
+    ],
+    "dummy": {
+      "mae": 0.7738877397317153,
+      "rmse": 0.91245483549805,
+      "mean_spearman": NaN,
+      "mean_ndcg_at_5": 0.7752602394228045,
+      "mean_p_at_5_ge_2": 0.6333333333333332
+    },
+    "heuristic": {
+      "mae": 0.8513230769230768,
+      "rmse": 1.096102594276415,
+      "mean_spearman": 0.41172855925456875,
+      "mean_ndcg_at_5": 0.8601482953188814,
+      "mean_p_at_5_ge_2": 0.6333333333333332
+    },
+    "xgb_oof": {
+      "mae": 0.6566278731020597,
+      "rmse": 0.8488146222448248,
+      "mean_spearman": 0.42570686285669,
+      "mean_ndcg_at_5": 0.8778917506263042,
+      "mean_p_at_5_ge_2": 0.6666666666666666
+    }
+  },
+  "no_timestamps_6_feats": {
+    "features": [
+      "duration_sec",
+      "word_count",
+      "words_per_sec",
+      "hook_keyword_count",
+      "question_count",
+      "exclamation_count"
+    ],
+    "dummy": {
+      "mae": 0.7738877397317153,
+      "rmse": 0.91245483549805,
+      "mean_spearman": NaN,
+      "mean_ndcg_at_5": 0.7752602394228045,
+      "mean_p_at_5_ge_2": 0.6333333333333332
+    },
+    "heuristic": {
+      "mae": 0.8513230769230768,
+      "rmse": 1.096102594276415,
+      "mean_spearman": 0.41172855925456875,
+      "mean_ndcg_at_5": 0.8601482953188814,
+      "mean_p_at_5_ge_2": 0.6333333333333332
+    },
+    "xgb_oof": {
+      "mae": 0.7527069842968231,
+      "rmse": 0.9654546085970668,
+      "mean_spearman": 0.145825622003317,
+      "mean_ndcg_at_5": 0.7890494593769737,
+      "mean_p_at_5_ge_2": 0.6499999999999999
+    }
+  },
+  "relative_pos_8_feats": {
+    "features": [
+      "duration_sec",
+      "word_count",
+      "words_per_sec",
+      "hook_keyword_count",
+      "question_count",
+      "exclamation_count",
+      "rel_start",
+      "rel_end"
+    ],
+    "dummy": {
+      "mae": 0.7738877397317153,
+      "rmse": 0.91245483549805,
+      "mean_spearman": NaN,
+      "mean_ndcg_at_5": 0.7752602394228045,
+      "mean_p_at_5_ge_2": 0.6333333333333332
+    },
+    "heuristic": {
+      "mae": 0.8513230769230768,
+      "rmse": 1.096102594276415,
+      "mean_spearman": 0.41172855925456875,
+      "mean_ndcg_at_5": 0.8601482953188814,
+      "mean_p_at_5_ge_2": 0.6333333333333332
+    },
+    "xgb_oof": {
+      "mae": 0.7007086322857783,
+      "rmse": 0.9220287327471997,
+      "mean_spearman": 0.30570128074560105,
+      "mean_ndcg_at_5": 0.8362697170773885,
+      "mean_p_at_5_ge_2": 0.6333333333333332
+    }
+  }
+}

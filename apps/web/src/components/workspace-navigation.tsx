@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { Icon } from "./icons";
 import { destinations, kuro } from "./workspace-destinations";
 
-export function WorkspaceNavigation({ mobile = false }: { mobile?: boolean }) {
+export function WorkspaceNavigation({ mobile = false, isAdmin = false }: { mobile?: boolean; isAdmin?: boolean }) {
   const pathname = usePathname();
   const menu = useRef<HTMLDetailsElement>(null);
   const menuButton = useRef<HTMLElement>(null);
@@ -28,6 +28,11 @@ export function WorkspaceNavigation({ mobile = false }: { mobile?: boolean }) {
             </Link>
           </li>
         ))}
+        {isAdmin && (
+          <li>
+            <Link href="/admin" onClick={closeMenu}><Icon name="settings" /> Admin</Link>
+          </li>
+        )}
       </ul>
       <Link className="kuro-link" href={kuro.href} aria-current={pathname === kuro.href ? "page" : undefined}
         onClick={closeMenu}>
