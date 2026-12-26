@@ -8,6 +8,9 @@
   --accent: #de5b91;
   --accent-ink: #f085af;
   --accent-surface: #38252e;
+  --success-ink: #85c5a0;
+  --success-surface: #253b2e;
+  --success-border: color-mix(in srgb, var(--success-ink) 45%, var(--border));
   --background: #151715;
   --surface: #1e211f;
   --sidebar: #181b19;
@@ -23,6 +26,8 @@
   --accent: #c02672;
   --accent-ink: var(--accent);
   --accent-surface: #f8e5ed;
+  --success-ink: #256346;
+  --success-surface: #e2f0e7;
   --background: #f8f7f3;
   --surface: #fffefa;
   --sidebar: #f2f0e9;
@@ -150,7 +155,7 @@ small { color: var(--muted); }
   font-weight: 550;
 }
 .workspace-nav a:hover { background: var(--hover); }
-.workspace-nav a[aria-current="page"] {
+.workspace-nav a[aria-current] {
   background: var(--accent-surface);
   color: var(--accent-ink);
 }

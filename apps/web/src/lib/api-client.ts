@@ -97,6 +97,26 @@ async function tryRefreshSession(): Promise<boolean> {
   return refreshPromise;
 }
 
+function responseError(status: number, statusText: string, body: unknown): ApiClientError {
+  const payload = body as {
+    error?: ApiErrorDetail;
+    detail?: { loc?: (string | number)[]; msg?: string }[];
+  } | null;
+  if (payload?.error?.message) return new ApiClientError(status, payload.error);
+
+  const validation = Array.isArray(payload?.detail)
+    ? payload.detail.map(({ loc, msg }) => {
+        const field = loc?.slice(1).join(".");
+        return msg && (field ? `${field}: ${msg}` : msg);
+      }).filter(Boolean).join(" ")
+    : null;
+
+  return new ApiClientError(status, {
+    code: validation ? "VALIDATION_ERROR" : `HTTP_${status}`,
+    message: validation || statusText || "Request failed",
+  });
+}
+
 export async function apiRequest<T>(
   path: string,
   init?: RequestInit,
@@ -138,24 +158,57 @@ export async function apiRequest<T>(
   }
 
   if (!response.ok) {
-    let errorDetail: ApiErrorDetail = {
-      code: `HTTP_${response.status}`,
-      message: response.statusText || "Request failed",
-    };
-
-    try {
-      const body = (await response.json()) as { error?: ApiErrorDetail };
-      if (body?.error) {
-        errorDetail = body.error;
-      }
-    } catch {
-      // Fall back to HTTP status message if response body is not JSON.
-    }
-
-    throw new ApiClientError(response.status, errorDetail);
+    const body: unknown = await response.json().catch(() => null);
+    throw responseError(response.status, response.statusText, body);
   }
 
   return (await response.json()) as T;
+}
+
+export function uploadMultipart<T>(
+  path: string,
+  body: FormData,
+  callbacks: {
+    onProgress: (loaded: number, total: number | null) => void;
+    onTransferComplete: () => void;
+  },
+): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const request = new XMLHttpRequest();
+    request.upload.addEventListener("progress", (event) => {
+      callbacks.onProgress(event.loaded, event.lengthComputable && event.total > 0 ? event.total : null);
+    });
+    request.upload.addEventListener("load", callbacks.onTransferComplete);
+    function handleInterruptedUpload() {
+      reject(new Error("Connection lost during upload. Check the Library before trying again."));
+    }
+    request.addEventListener("error", handleInterruptedUpload);
+    request.addEventListener("abort", handleInterruptedUpload);
+    request.addEventListener("timeout", handleInterruptedUpload);
+    request.addEventListener("load", async () => {
+      if (request.status === 401) {
+        const refreshed = await tryRefreshSession();
+        reject(new ApiClientError(401, {
+          code: refreshed ? "SESSION_REFRESHED" : "AUTH_REQUIRED",
+          message: refreshed
+            ? "Your session was refreshed. Select Upload media to try again."
+            : "Your session expired. Sign in again before uploading.",
+        }));
+      } else if (request.status >= 200 && request.status < 300) {
+        if (request.response !== null) resolve(request.response as T);
+        else reject(new Error("The upload response was unreadable. Check the Library before trying again."));
+      } else {
+        reject(responseError(request.status, request.statusText, request.response));
+      }
+    });
+
+    request.open("POST", `${getApiBaseUrl()}/${path.replace(/^\/+/, "")}`);
+    request.responseType = "json";
+    request.withCredentials = true;
+    const csrf = getCsrfToken();
+    if (csrf) request.setRequestHeader("X-CSRF-Token", csrf);
+    request.send(body);
+  });
 }
 
 export function checkHealth(): Promise<HealthResponse> {

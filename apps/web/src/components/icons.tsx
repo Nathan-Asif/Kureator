@@ -1,4 +1,9 @@
 const paths = {
+  success: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M8 12l3 3 5-6",
+  error: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M9 9l6 6 M15 9l-6 6",
+  warning: "M12 3 2.5 20h19z M12 9v4 M12 16h.01",
+  info: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 11v5 M12 8h.01",
+  close: "M6 6l12 12 M18 6 6 18",
   home: "M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z",
   library: "M3 6h18v14H3z M7 3h10 M10 10l5 3-5 3z",
   clips: "M3 8h18v12H3z M3 8l3-5h15l-3 5 M10 3l-3 5 M15 3l-3 5 M10 12l5 2-5 2z",

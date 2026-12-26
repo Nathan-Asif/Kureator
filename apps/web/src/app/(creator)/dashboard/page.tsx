@@ -40,9 +40,9 @@ export default async function DashboardPage() {
         </Card>
 
         <Card title="Media overview">
-          <EmptyState icon="library" title="No source media to show"
+          <EmptyState icon="library" title="Review source recordings"
             action={<ButtonLink href="/dashboard/library" secondary>Open Library <Icon name="arrow" /></ButtonLink>}>
-            Your recordings and their metadata will appear here once the Library is connected.
+            Open the Library to upload recordings and review their metadata.
           </EmptyState>
         </Card>
       </div>
