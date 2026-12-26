@@ -17,28 +17,17 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   const destination = findDestination(section);
   if (!destination) notFound();
 
-  const isLibrary = section === "library";
-
   return (
     <>
       <div className="page-heading">
         <div><h1>{destination.label}</h1><p>{destination.description}</p></div>
-        <Badge>{isLibrary ? "Not connected" : "Planned"}</Badge>
+        <Badge>Planned</Badge>
       </div>
       <div className="section-stack">
-        {isLibrary && (
-          <div id="upload" tabIndex={-1}>
-            <Card title="Upload media">
-              <EmptyState icon="upload" title="Upload is unavailable">
-                File selection and upload progress will be enabled when media ingestion is connected.
-              </EmptyState>
-            </Card>
-          </div>
-        )}
-        <Card title={isLibrary ? "Source media" : "Availability"}>
-          <EmptyState icon={destination.icon} title={isLibrary ? "No source media to show" : "Coming in a future release"}
+        <Card title="Availability">
+          <EmptyState icon={destination.icon} title="Coming in a future release"
             action={<ButtonLink href="/dashboard" secondary>Back to Home</ButtonLink>}>
-            {isLibrary ? "Uploaded recordings will be listed here." : "You can continue from the Home dashboard."}
+            You can continue from the Home dashboard.
           </EmptyState>
         </Card>
       </div>

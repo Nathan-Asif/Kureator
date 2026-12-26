@@ -22,7 +22,7 @@ export function WorkspaceNavigation({ mobile = false, isAdmin = false }: { mobil
       <ul>
         {destinations.map(({ href, label, icon }) => (
           <li key={href}>
-            <Link href={href} aria-current={pathname === href ? "page" : undefined}
+            <Link href={href} aria-current={pathname === href ? "page" : href === "/dashboard/library" && pathname.startsWith(`${href}/`) ? "location" : undefined}
               onClick={closeMenu}>
               <Icon name={icon} />{label}
             </Link>
