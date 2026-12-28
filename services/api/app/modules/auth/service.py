@@ -18,6 +18,7 @@ from app.core.security import (
     verify_password,
 )
 from app.modules.auth.models import AuthSession, User, utc_now
+from app.modules.billing.service import provision_default_workspace_subscription
 from app.modules.workspaces.models import Workspace, WorkspaceMembership
 
 
@@ -140,6 +141,8 @@ def register_creator(
     )
     db.add(membership)
     db.flush()
+
+    provision_default_workspace_subscription(db, workspace_id=workspace.id, commit=False)
 
     _, access_token, refresh_token, csrf_token = _issue_session_tokens(
         db=db,

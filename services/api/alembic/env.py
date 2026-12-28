@@ -6,6 +6,7 @@ from sqlalchemy import engine_from_config, pool
 from app.core.config import get_settings
 from app.core.database import Base, normalize_database_url
 from app.modules.auth import models as _auth_models  # noqa: F401
+from app.modules.billing import models as _billing_models  # noqa: F401
 from app.modules.clips import models as _clips_models  # noqa: F401
 from app.modules.highlights import models as _highlights_models  # noqa: F401
 from app.modules.media import models as _media_models  # noqa: F401
