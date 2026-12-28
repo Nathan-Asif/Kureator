@@ -1,0 +1,128 @@
+export type PlanPublicationStatus = "draft" | "published" | "archived";
+export type BillingCurrency = "USD" | "PKR";
+export type BillingInterval = "month" | "year";
+export type EntitlementValueType = "limit" | "boolean" | "string" | "json";
+export type QuotaResetPeriod = "monthly" | "lifetime" | "none";
+
+export interface FeatureDefinitionItem {
+  key: string;
+  name: string;
+  description: string;
+  value_type: EntitlementValueType;
+  unit: string | null;
+  reset_period: QuotaResetPeriod;
+  default_limit: number | null;
+  default_is_unlimited: boolean;
+  default_bool: boolean | null;
+  default_config: Record<string, unknown> | null;
+  is_future_capability: boolean;
+}
+
+export interface PlanPriceItem {
+  id: string;
+  plan_id: string;
+  currency: BillingCurrency;
+  billing_interval: BillingInterval;
+  unit_amount: number;
+  version: number;
+  is_current: boolean;
+  is_active: boolean;
+  stripe_price_id: string | null;
+  effective_from: string;
+  retired_at: string | null;
+  created_at: string;
+}
+
+export interface PlanEntitlementItem {
+  id: string;
+  plan_id: string;
+  feature_key: string;
+  value_type: EntitlementValueType;
+  limit_value: number | null;
+  is_unlimited: boolean;
+  bool_value: boolean | null;
+  config_json: Record<string, unknown> | null;
+  description: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PlanItem {
+  id: string;
+  code: string;
+  name: string;
+  description: string | null;
+  sort_order: number;
+  is_default: boolean;
+  is_active: boolean;
+  publication_status: PlanPublicationStatus;
+  stripe_product_id: string | null;
+  metadata_json: Record<string, unknown>;
+  created_at: string;
+  updated_at: string;
+  prices: PlanPriceItem[];
+  entitlements: PlanEntitlementItem[];
+}
+
+export interface AdminPlanCreateRequest {
+  code: string;
+  name: string;
+  description?: string | null;
+  sort_order?: number;
+  is_default?: boolean;
+  is_active?: boolean;
+  publication_status?: PlanPublicationStatus;
+  stripe_product_id?: string | null;
+  metadata_json?: Record<string, unknown>;
+}
+
+export interface AdminPlanUpdateRequest {
+  name?: string;
+  description?: string | null;
+  sort_order?: number;
+  is_default?: boolean;
+  is_active?: boolean;
+  stripe_product_id?: string | null;
+  metadata_json?: Record<string, unknown>;
+}
+
+export interface AdminPlanPriceCreateRequest {
+  currency: BillingCurrency;
+  billing_interval: BillingInterval;
+  unit_amount: number;
+  is_active?: boolean;
+  stripe_price_id?: string | null;
+}
+
+export interface AdminPlanEntitlementUpsertRequest {
+  value_type: EntitlementValueType;
+  limit_value?: number | null;
+  is_unlimited?: boolean;
+  bool_value?: boolean | null;
+  config_json?: Record<string, unknown> | null;
+  description?: string | null;
+}
+
+export interface AdminAuditLogItem {
+  id: string;
+  actor_user_id: string | null;
+  action: string;
+  target_type: string;
+  target_id: string;
+  before_json: Record<string, unknown> | null;
+  after_json: Record<string, unknown> | null;
+  metadata_json: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface PaginationMeta {
+  page: number;
+  page_size: number;
+  total_items: number;
+  total_pages: number;
+}
+
+export interface PaginatedAdminAuditLogsResponse {
+  items: AdminAuditLogItem[];
+  pagination: PaginationMeta;
+}

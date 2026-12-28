@@ -14,12 +14,15 @@ export default async function AdminPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-6">
             <Brand />
-            <nav className="flex items-center gap-4 text-sm text-[var(--muted)]">
+            <nav className="flex items-center gap-4 text-sm text-[var(--muted)]" aria-label="Admin navigation">
               <Link href="/dashboard" className="hover:text-[var(--text)]">
                 Dashboard
               </Link>
               <Link href="/admin" className="font-medium text-[var(--accent-ink)]">
-                Admin
+                Users
+              </Link>
+              <Link href="/admin/billing" className="hover:text-[var(--text)]">
+                Billing
               </Link>
             </nav>
           </div>

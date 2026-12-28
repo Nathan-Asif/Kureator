@@ -614,6 +614,344 @@ paths:
         "416":
           description: Requested byte range not satisfiable
 
+  /api/v1/billing/plans:
+    get:
+      tags: [Billing]
+      summary: List published subscription plans
+      responses:
+        "200":
+          description: Published active plans with current active prices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PlanItem"
+
+  /api/v1/billing/subscription:
+    get:
+      tags: [Billing]
+      summary: Get current workspace subscription, entitlements, and usage
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      responses:
+        "200":
+          description: Workspace billing summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkspaceBillingSummary"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/admin/billing/features:
+    get:
+      tags: [Admin, Billing]
+      summary: List registered billing features and entitlements (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      parameters:
+        - name: include_future
+          in: query
+          schema:
+            type: boolean
+            default: true
+      responses:
+        "200":
+          description: Feature registry definitions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FeatureDefinitionItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /api/v1/admin/billing/plans:
+    get:
+      tags: [Admin, Billing]
+      summary: List all plans with full price history and entitlements (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      responses:
+        "200":
+          description: Full admin plan list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PlanItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      tags: [Admin, Billing]
+      summary: Create a new billing plan (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminPlanCreateRequest"
+      responses:
+        "201":
+          description: Plan created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /api/v1/admin/billing/plans/{plan_id}:
+    get:
+      tags: [Admin, Billing]
+      summary: Get a billing plan with price history and entitlements (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      parameters:
+        - name: plan_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Plan detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Admin, Billing]
+      summary: Update billing plan metadata (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      parameters:
+        - name: plan_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminPlanUpdateRequest"
+      responses:
+        "200":
+          description: Plan updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /api/v1/admin/billing/plans/{plan_id}/publication:
+    patch:
+      tags: [Admin, Billing]
+      summary: Update billing plan publication status (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      parameters:
+        - name: plan_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [publication_status]
+              properties:
+                publication_status:
+                  type: string
+                  enum: [draft, published, archived]
+      responses:
+        "200":
+          description: Publication status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /api/v1/admin/billing/plans/{plan_id}/prices:
+    post:
+      tags: [Admin, Billing]
+      summary: Create a new versioned plan price while preserving history (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      parameters:
+        - name: plan_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminPlanPriceCreateRequest"
+      responses:
+        "201":
+          description: New price version created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanPriceItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /api/v1/admin/billing/plans/{plan_id}/entitlements/{feature_key}:
+    put:
+      tags: [Admin, Billing]
+      summary: Upsert a plan entitlement or quota (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      parameters:
+        - name: plan_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: feature_key
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminPlanEntitlementUpsertRequest"
+      responses:
+        "200":
+          description: Entitlement upserted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlanEntitlementItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          description: Registry validation error
+    delete:
+      tags: [Admin, Billing]
+      summary: Delete a plan entitlement override (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      parameters:
+        - name: plan_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: feature_key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Entitlement override deleted
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /api/v1/admin/billing/audit-logs:
+    get:
+      tags: [Admin, Billing]
+      summary: List billing admin audit logs (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: Paginated audit logs
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedAdminAuditLogsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
 components:
   securitySchemes:
     BearerAuth:
@@ -1440,5 +1778,307 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/AdminUserItem"
+        pagination:
+          $ref: "#/components/schemas/PaginationMeta"
+
+    FeatureDefinitionItem:
+      type: object
+      required: [key, name, description, value_type, reset_period, default_is_unlimited, is_future_capability]
+      properties:
+        key:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        value_type:
+          type: string
+          enum: [limit, boolean, string, json]
+        unit:
+          type: [string, "null"]
+        reset_period:
+          type: string
+          enum: [monthly, lifetime, none]
+        default_limit:
+          type: [integer, "null"]
+        default_is_unlimited:
+          type: boolean
+        default_bool:
+          type: [boolean, "null"]
+        default_config:
+          type: [object, "null"]
+        is_future_capability:
+          type: boolean
+
+    PlanPriceItem:
+      type: object
+      required: [id, plan_id, currency, billing_interval, unit_amount, version, is_current, is_active, effective_from, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        plan_id:
+          type: string
+          format: uuid
+        currency:
+          type: string
+          enum: [USD, PKR]
+        billing_interval:
+          type: string
+          enum: [month, year]
+        unit_amount:
+          type: integer
+        version:
+          type: integer
+        is_current:
+          type: boolean
+        is_active:
+          type: boolean
+        stripe_price_id:
+          type: [string, "null"]
+        effective_from:
+          type: string
+          format: date-time
+        retired_at:
+          type: [string, "null"]
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+
+    PlanEntitlementItem:
+      type: object
+      required: [id, plan_id, feature_key, value_type, is_unlimited, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        plan_id:
+          type: string
+          format: uuid
+        feature_key:
+          type: string
+        value_type:
+          type: string
+          enum: [limit, boolean, string, json]
+        limit_value:
+          type: [integer, "null"]
+        is_unlimited:
+          type: boolean
+        bool_value:
+          type: [boolean, "null"]
+        config_json:
+          type: [object, "null"]
+        description:
+          type: [string, "null"]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    PlanItem:
+      type: object
+      required: [id, code, name, sort_order, is_default, is_active, publication_status, metadata_json, created_at, updated_at, prices, entitlements]
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        name:
+          type: string
+        description:
+          type: [string, "null"]
+        sort_order:
+          type: integer
+        is_default:
+          type: boolean
+        is_active:
+          type: boolean
+        publication_status:
+          type: string
+          enum: [draft, published, archived]
+        stripe_product_id:
+          type: [string, "null"]
+        metadata_json:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        prices:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlanPriceItem"
+        entitlements:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlanEntitlementItem"
+
+    AdminPlanCreateRequest:
+      type: object
+      required: [code, name]
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        description:
+          type: [string, "null"]
+        sort_order:
+          type: integer
+          default: 0
+        is_default:
+          type: boolean
+          default: false
+        is_active:
+          type: boolean
+          default: true
+        publication_status:
+          type: string
+          enum: [draft, published, archived]
+          default: draft
+        stripe_product_id:
+          type: [string, "null"]
+        metadata_json:
+          type: object
+
+    AdminPlanUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: [string, "null"]
+        description:
+          type: [string, "null"]
+        sort_order:
+          type: [integer, "null"]
+        is_default:
+          type: [boolean, "null"]
+        is_active:
+          type: [boolean, "null"]
+        stripe_product_id:
+          type: [string, "null"]
+        metadata_json:
+          type: [object, "null"]
+
+    AdminPlanPriceCreateRequest:
+      type: object
+      required: [currency, billing_interval, unit_amount]
+      properties:
+        currency:
+          type: string
+          enum: [USD, PKR]
+        billing_interval:
+          type: string
+          enum: [month, year]
+        unit_amount:
+          type: integer
+          minimum: 0
+        is_active:
+          type: boolean
+          default: true
+        stripe_price_id:
+          type: [string, "null"]
+
+    AdminPlanEntitlementUpsertRequest:
+      type: object
+      required: [value_type]
+      properties:
+        value_type:
+          type: string
+          enum: [limit, boolean, string, json]
+        limit_value:
+          type: [integer, "null"]
+        is_unlimited:
+          type: boolean
+          default: false
+        bool_value:
+          type: [boolean, "null"]
+        config_json:
+          type: [object, "null"]
+        description:
+          type: [string, "null"]
+
+    WorkspaceBillingSummary:
+      type: object
+      required: [workspace_id, subscription_id, plan_id, plan_code, plan_name, status, billing_interval, currency, current_period_start, current_period_end, cancel_at_period_end, entitlements]
+      properties:
+        workspace_id:
+          type: string
+          format: uuid
+        subscription_id:
+          type: string
+          format: uuid
+        plan_id:
+          type: string
+          format: uuid
+        plan_code:
+          type: string
+        plan_name:
+          type: string
+        status:
+          type: string
+          enum: [trialing, active, past_due, canceled, expired]
+        billing_interval:
+          type: string
+          enum: [month, year]
+        currency:
+          type: string
+          enum: [USD, PKR]
+        current_period_start:
+          type: string
+          format: date-time
+        current_period_end:
+          type: string
+          format: date-time
+        cancel_at_period_end:
+          type: boolean
+        stripe_customer_id:
+          type: [string, "null"]
+        stripe_subscription_id:
+          type: [string, "null"]
+        entitlements:
+          type: object
+          additionalProperties:
+            type: object
+
+    AdminAuditLogItem:
+      type: object
+      required: [id, action, target_type, target_id, metadata_json, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        actor_user_id:
+          type: [string, "null"]
+          format: uuid
+        action:
+          type: string
+        target_type:
+          type: string
+        target_id:
+          type: string
+        before_json:
+          type: [object, "null"]
+        after_json:
+          type: [object, "null"]
+        metadata_json:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+
+    PaginatedAdminAuditLogsResponse:
+      type: object
+      required: [items, pagination]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminAuditLogItem"
         pagination:
           $ref: "#/components/schemas/PaginationMeta"
