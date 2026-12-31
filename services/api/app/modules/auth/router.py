@@ -92,9 +92,24 @@ def _clear_auth_cookies(response: Response, settings: Settings) -> None:
         "samesite": settings.auth_cookie_samesite,
         "domain": settings.auth_cookie_domain,
     }
-    response.delete_cookie(key=settings.auth_access_cookie_name, path="/", **common)
-    response.delete_cookie(key=settings.auth_refresh_cookie_name, path="/api/v1/auth", **common)
-    response.delete_cookie(key=settings.auth_csrf_cookie_name, path="/", **common)
+    response.delete_cookie(
+        key=settings.auth_access_cookie_name,
+        path="/",
+        httponly=True,
+        **common,
+    )
+    response.delete_cookie(
+        key=settings.auth_refresh_cookie_name,
+        path="/api/v1/auth",
+        httponly=True,
+        **common,
+    )
+    response.delete_cookie(
+        key=settings.auth_csrf_cookie_name,
+        path="/",
+        httponly=False,
+        **common,
+    )
 
 
 def _build_session_response(
@@ -260,10 +275,23 @@ def refresh(
 def logout(
     request: Request,
     response: Response,
-    _auth: AuthContext = Depends(require_auth_context),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> LogoutResponse:
+    has_auth_cookies = bool(
+        request.cookies.get(settings.auth_access_cookie_name)
+        or request.cookies.get(settings.auth_refresh_cookie_name)
+    )
+    if has_auth_cookies and "authorization" not in request.headers:
+        csrf_cookie = request.cookies.get(settings.auth_csrf_cookie_name)
+        csrf_header = request.headers.get(settings.auth_csrf_header_name)
+        if not verify_csrf_token(csrf_cookie, csrf_header):
+            raise ApiError(
+                status_code=403,
+                code="CSRF_VALIDATION_FAILED",
+                message="Missing or invalid CSRF token.",
+            )
+
     refresh_token = request.cookies.get(settings.auth_refresh_cookie_name)
     revoke_refresh_token(db=db, refresh_token=refresh_token)
     _clear_auth_cookies(response, settings)

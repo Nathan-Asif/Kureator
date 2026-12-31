@@ -78,3 +78,5 @@ tests/*
 ml/datasets/video-summarization-dataset/
 docs/Kureator_Development_Roadmap.pdf
 apps/web/tsconfig.tsbuildinfo
+
+highlight_dataset/*

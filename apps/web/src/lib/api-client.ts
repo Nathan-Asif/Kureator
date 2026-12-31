@@ -80,6 +80,7 @@ async function tryRefreshSession(): Promise<boolean> {
         headers,
       });
       if (!res.ok) {
+        setCsrfToken(null);
         return false;
       }
       const data = (await res.json()) as { csrf_token?: string };
@@ -88,6 +89,7 @@ async function tryRefreshSession(): Promise<boolean> {
       }
       return true;
     } catch {
+      setCsrfToken(null);
       return false;
     } finally {
       refreshPromise = null;
@@ -148,7 +150,8 @@ export async function apiRequest<T>(
     response.status === 401 &&
     !normalizedPath.startsWith("/auth/login") &&
     !normalizedPath.startsWith("/auth/register") &&
-    !normalizedPath.startsWith("/auth/refresh");
+    !normalizedPath.startsWith("/auth/refresh") &&
+    !normalizedPath.startsWith("/auth/logout");
 
   if (canRetry) {
     const refreshed = await tryRefreshSession();

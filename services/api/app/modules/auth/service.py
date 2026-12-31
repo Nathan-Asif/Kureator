@@ -18,6 +18,7 @@ from app.core.security import (
     verify_password,
 )
 from app.modules.auth.models import AuthSession, User, utc_now
+from app.modules.auth.schemas import normalize_and_validate_email
 from app.modules.billing.service import provision_default_workspace_subscription
 from app.modules.workspaces.models import Workspace, WorkspaceMembership
 
@@ -325,3 +326,36 @@ def get_auth_me_details(
             message="User does not have access to this workspace.",
         )
     return user, row[0], row[1]
+
+
+def promote_user_to_platform_admin(*, db: Session, email: str) -> User:
+    """Explicitly promote an existing active user to platform_admin."""
+    try:
+        normalized_email = normalize_and_validate_email(email)
+    except ValueError as exc:
+        raise ApiError(
+            status_code=422,
+            code="VALIDATION_ERROR",
+            message=str(exc),
+        ) from exc
+
+    user = db.execute(select(User).where(User.email == normalized_email)).scalar_one_or_none()
+    if user is None:
+        raise ApiError(
+            status_code=404,
+            code="USER_NOT_FOUND",
+            message=f"No user found with email '{normalized_email}'.",
+        )
+    if not user.is_active:
+        raise ApiError(
+            status_code=400,
+            code="USER_INACTIVE",
+            message="Cannot promote an inactive user to platform_admin.",
+        )
+
+    if user.platform_role != "platform_admin":
+        user.platform_role = "platform_admin"
+        user.updated_at = utc_now()
+        db.commit()
+        db.refresh(user)
+    return user

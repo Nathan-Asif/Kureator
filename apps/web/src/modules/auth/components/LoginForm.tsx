@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
 import { ApiClientError } from "@/lib/api-client";
-import { loginAccount } from "@/modules/auth/api";
+import { getCurrentUser, loginAccount } from "@/modules/auth/api";
 
 function resolveSafeRedirect(nextPath?: string): string {
   if (!nextPath || !nextPath.startsWith("/") || nextPath.startsWith("//")) {
@@ -13,7 +13,13 @@ function resolveSafeRedirect(nextPath?: string): string {
   return nextPath;
 }
 
-export function LoginForm({ nextPath }: { nextPath?: string }) {
+export function LoginForm({
+  nextPath,
+  adminOnly = false,
+}: {
+  nextPath?: string;
+  adminOnly?: boolean;
+}) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -37,7 +43,17 @@ export function LoginForm({ nextPath }: { nextPath?: string }) {
     setIsSubmitting(true);
     try {
       await loginAccount({ email: trimmedEmail, password });
-      router.push(resolveSafeRedirect(nextPath));
+
+      if (adminOnly) {
+        const session = await getCurrentUser();
+
+        if (session.platform_role !== "platform_admin") {
+          setError("This account does not have administrator access.");
+          return;
+        }
+      }
+
+      router.replace(resolveSafeRedirect(nextPath));
       router.refresh();
     } catch (err) {
       if (err instanceof ApiClientError) {

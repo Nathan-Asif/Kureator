@@ -28,11 +28,11 @@ export function WorkspaceNavigation({ mobile = false, isAdmin = false }: { mobil
             </Link>
           </li>
         ))}
-        {isAdmin && (
+        {/* {isAdmin && (
           <li>
             <Link href="/admin" onClick={closeMenu}><Icon name="settings" /> Admin</Link>
           </li>
-        )}
+        )} */}
       </ul>
       <Link className="kuro-link" href={kuro.href} aria-current={pathname === kuro.href ? "page" : undefined}
         onClick={closeMenu}>

@@ -60,7 +60,9 @@ from app.core.security import (
     verify_password,
 )
 from app.main import create_app
+from app.core.errors import ApiError
 from app.modules.auth.models import AuthSession, User
+from app.modules.auth.service import promote_user_to_platform_admin
 from app.modules.clips import models as _clips_models  # noqa: F401
 from app.modules.highlights import models as _highlights_models  # noqa: F401
 from app.modules.media.models import Media
@@ -436,6 +438,235 @@ class AuthWorkspacesRbacTests(unittest.TestCase):
         )
         self.assertEqual(ws_denied.status_code, 403)
         self.assertEqual(ws_denied.json()["error"]["code"], "WORKSPACE_OWNER_REQUIRED")
+
+    def test_explicit_platform_admin_promotion_and_admin_portal_access(self) -> None:
+        # Unauthenticated requests to /auth/me and /admin/* are rejected with 401
+        self.assertEqual(self.client.get("/api/v1/auth/me").status_code, 401)
+        self.assertEqual(self.client.get("/api/v1/admin/users").status_code, 401)
+        self.assertEqual(self.client.get("/api/v1/admin/billing/plans").status_code, 401)
+
+        # Register user A (workspace owner, but platform_role='creator')
+        reg_a = self.client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "creator-owner@example.com",
+                "password": "ValidPassword123",
+                "display_name": "Creator Owner",
+            },
+        )
+        self.assertEqual(reg_a.status_code, 201)
+
+        # Workspace owner is NOT a platform_admin
+        me_before = self.client.get("/api/v1/auth/me")
+        self.assertEqual(me_before.status_code, 200)
+        self.assertEqual(me_before.json()["platform_role"], "creator")
+        self.assertEqual(me_before.json()["workspace_role"], "owner")
+        self.assertEqual(self.client.get("/api/v1/admin/users").status_code, 403)
+        self.assertEqual(self.client.get("/api/v1/admin/billing/plans").status_code, 403)
+
+        # Register user B (remains creator)
+        self.client.cookies.clear()
+        reg_b = self.client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "other-creator@example.com",
+                "password": "ValidPassword123",
+                "display_name": "Other Creator",
+            },
+        )
+        self.assertEqual(reg_b.status_code, 201)
+
+        # Explicitly promote user A only
+        with self.SessionLocal() as db:
+            promoted = promote_user_to_platform_admin(
+                db=db, email="CREATOR-OWNER@example.com"
+            )
+            self.assertEqual(promoted.platform_role, "platform_admin")
+
+            # Missing or inactive users cannot be promoted
+            with self.assertRaises(ApiError) as missing_exc:
+                promote_user_to_platform_admin(db=db, email="missing@example.com")
+            self.assertEqual(missing_exc.exception.code, "USER_NOT_FOUND")
+
+            user_b = db.execute(
+                select(User).where(User.email == "other-creator@example.com")
+            ).scalar_one()
+            self.assertEqual(user_b.platform_role, "creator")
+            user_b.is_active = False
+            db.commit()
+            with self.assertRaises(ApiError) as inactive_exc:
+                promote_user_to_platform_admin(db=db, email="other-creator@example.com")
+            self.assertEqual(inactive_exc.exception.code, "USER_INACTIVE")
+
+        # User A logs in and /auth/me + /admin/* reflect platform_admin
+        self.client.cookies.clear()
+        login_a = self.client.post(
+            "/api/v1/auth/login",
+            json={
+                "email": "creator-owner@example.com",
+                "password": "ValidPassword123",
+            },
+        )
+        self.assertEqual(login_a.status_code, 200)
+        me_after = self.client.get("/api/v1/auth/me")
+        self.assertEqual(me_after.status_code, 200)
+        self.assertEqual(me_after.json()["platform_role"], "platform_admin")
+        self.assertEqual(me_after.json()["user"]["platform_role"], "platform_admin")
+        self.assertEqual(me_after.json()["workspace_role"], "owner")
+        self.assertEqual(self.client.get("/api/v1/admin/users").status_code, 200)
+        self.assertEqual(self.client.get("/api/v1/admin/billing/plans").status_code, 200)
+
+    def test_dev_identity_never_grants_platform_admin(self) -> None:
+        self.settings = _make_test_settings(
+            allow_dev_identity=True,
+            dev_workspace_id=uuid4(),
+            dev_user_id=uuid4(),
+        )
+        me = self.client.get("/api/v1/auth/me")
+        self.assertEqual(me.status_code, 200)
+        self.assertEqual(me.json()["auth_method"], "development")
+        self.assertEqual(me.json()["platform_role"], "creator")
+        self.assertEqual(self.client.get("/api/v1/admin/users").status_code, 403)
+        self.assertEqual(self.client.get("/api/v1/admin/billing/plans").status_code, 403)
+
+    def test_logout_revokes_session_clears_cookies_and_blocks_refresh(self) -> None:
+        reg = self.client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "logout-audit@example.com",
+                "password": "ValidPassword123",
+                "display_name": "Logout Audit",
+            },
+        )
+        self.assertEqual(reg.status_code, 201)
+        refresh_token = reg.cookies["kureator_refresh_token"]
+        csrf_token = reg.json()["csrf_token"]
+
+        # Logout with valid CSRF token
+        logout_res = self.client.post(
+            "/api/v1/auth/logout",
+            headers={"X-CSRF-Token": csrf_token},
+        )
+        self.assertEqual(logout_res.status_code, 200)
+
+        # Verify Set-Cookie headers clear all 3 cookies with matching attributes
+        set_cookie_headers = logout_res.headers.get_list("set-cookie")
+        access_clear = next(h for h in set_cookie_headers if "kureator_access_token=" in h)
+        refresh_clear = next(h for h in set_cookie_headers if "kureator_refresh_token=" in h)
+        csrf_clear = next(h for h in set_cookie_headers if "kureator_csrf_token=" in h)
+        self.assertIn("Max-Age=0", access_clear)
+        self.assertIn("Path=/", access_clear)
+        self.assertIn("HttpOnly", access_clear)
+        self.assertIn("Max-Age=0", refresh_clear)
+        self.assertIn("Path=/api/v1/auth", refresh_clear)
+        self.assertIn("HttpOnly", refresh_clear)
+        self.assertIn("Max-Age=0", csrf_clear)
+        self.assertIn("Path=/", csrf_clear)
+        self.assertNotIn("HttpOnly", csrf_clear)
+
+        # Refresh session row is revoked in DB
+        with self.SessionLocal() as db:
+            sess = db.execute(
+                select(AuthSession).where(
+                    AuthSession.refresh_token_hash == hash_refresh_token(refresh_token)
+                )
+            ).scalar_one()
+            self.assertIsNotNone(sess.revoked_at)
+
+        # Subsequent /auth/me and protected routes are rejected
+        self.assertEqual(self.client.get("/api/v1/auth/me").status_code, 401)
+        self.assertEqual(self.client.get("/api/v1/workspaces/current").status_code, 401)
+
+        # Replaying the revoked refresh token cannot restore the session
+        self.client.cookies.set("kureator_refresh_token", refresh_token)
+        self.client.cookies.set("kureator_csrf_token", csrf_token)
+        replay = self.client.post(
+            "/api/v1/auth/refresh",
+            headers={"X-CSRF-Token": csrf_token},
+        )
+        self.assertEqual(replay.status_code, 401)
+        self.assertEqual(replay.json()["error"]["code"], "REFRESH_TOKEN_REUSED")
+
+    def test_logout_with_expired_access_token_still_revokes_and_clears(self) -> None:
+        reg = self.client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "expired-logout@example.com",
+                "password": "ValidPassword123",
+                "display_name": "Expired Logout",
+            },
+        )
+        self.assertEqual(reg.status_code, 201)
+        body = reg.json()
+        refresh_token = reg.cookies["kureator_refresh_token"]
+        csrf_token = body["csrf_token"]
+
+        expired_access = create_access_token(
+            user_id=UUID(body["user"]["id"]),
+            workspace_id=UUID(body["workspace"]["id"]),
+            platform_role="creator",
+            workspace_role="owner",
+            settings=self.settings,
+            expires_minutes=-1,
+        )
+        self.client.cookies.clear()
+        self.client.cookies.set("kureator_access_token", expired_access)
+        self.client.cookies.set("kureator_refresh_token", refresh_token)
+        self.client.cookies.set("kureator_csrf_token", csrf_token)
+
+        # Protected endpoint rejects expired access token
+        me_expired = self.client.get("/api/v1/auth/me")
+        self.assertEqual(me_expired.status_code, 401)
+        self.assertEqual(me_expired.json()["error"]["code"], "TOKEN_EXPIRED")
+
+        # Logout with missing CSRF header is still rejected
+        bad_logout = self.client.post("/api/v1/auth/logout")
+        self.assertEqual(bad_logout.status_code, 403)
+        self.assertEqual(bad_logout.json()["error"]["code"], "CSRF_VALIDATION_FAILED")
+
+        # Logout with valid CSRF header succeeds despite expired access token
+        ok_logout = self.client.post(
+            "/api/v1/auth/logout",
+            headers={"X-CSRF-Token": csrf_token},
+        )
+        self.assertEqual(ok_logout.status_code, 200)
+
+        with self.SessionLocal() as db:
+            sess = db.execute(
+                select(AuthSession).where(
+                    AuthSession.refresh_token_hash == hash_refresh_token(refresh_token)
+                )
+            ).scalar_one()
+            self.assertIsNotNone(sess.revoked_at)
+
+    def test_expired_refresh_token_is_rejected_and_marked_revoked(self) -> None:
+        reg = self.client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "expired-refresh@example.com",
+                "password": "ValidPassword123",
+                "display_name": "Expired Refresh",
+            },
+        )
+        self.assertEqual(reg.status_code, 201)
+        refresh_token = reg.cookies["kureator_refresh_token"]
+        csrf_token = reg.json()["csrf_token"]
+
+        with self.SessionLocal() as db:
+            sess = db.execute(
+                select(AuthSession).where(
+                    AuthSession.refresh_token_hash == hash_refresh_token(refresh_token)
+                )
+            ).scalar_one()
+            sess.expires_at = datetime.now(timezone.utc) - timedelta(minutes=5)
+            db.commit()
+
+        res = self.client.post(
+            "/api/v1/auth/refresh",
+            headers={"X-CSRF-Token": csrf_token},
+        )
+        self.assertEqual(res.status_code, 401)
+        self.assertEqual(res.json()["error"]["code"], "REFRESH_TOKEN_EXPIRED")
 
 
 if __name__ == "__main__":

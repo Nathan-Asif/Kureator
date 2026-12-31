@@ -5,7 +5,13 @@ import { useState } from "react";
 
 import { logoutAccount } from "@/modules/auth/api";
 
-export function LogoutButton() {
+type LogoutButtonProps = {
+  redirectTo?: string;
+};
+
+export function LogoutButton({
+  redirectTo = "/login",
+}: LogoutButtonProps) {
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
 
@@ -16,7 +22,7 @@ export function LogoutButton() {
     } catch {
       // Clear navigation even if session was already expired.
     } finally {
-      router.push("/login");
+      router.push(redirectTo);
       router.refresh();
       setIsPending(false);
     }

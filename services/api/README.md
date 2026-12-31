@@ -27,6 +27,15 @@ alembic upgrade head
 
 Authentication is not yet implemented. Media and job endpoints are restricted to `APP_ENV=development` with `ALLOW_DEV_IDENTITY=true` and explicit `DEV_WORKSPACE_ID` / `DEV_USER_ID` UUIDs in `.env`. `X-Workspace-Id` is never trusted as proof of authentication.
 
+## Local Platform Admin Promotion
+
+Registered accounts are always created with `platform_role="creator"` (even when `workspace_role="owner"` on their personal workspace). To grant an existing local-development user access to `/admin`, `/admin/billing`, and `/api/v1/admin/*` endpoints, run the explicit promotion CLI from `services/api`:
+
+```powershell
+cd services/api
+.\.venv\Scripts\python.exe scripts/promote_platform_admin.py --email your-dev-user@example.com
+```
+
 ## Domain Modules (`app/modules/`)
 
 `auth/`, `workspaces/`, `media/`, `highlights/`, `clips/`, `kuro/`, `analytics/`, `integrations/`

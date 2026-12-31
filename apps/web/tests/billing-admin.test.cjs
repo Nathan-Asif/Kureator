@@ -87,9 +87,9 @@ test("billing API client targets exact M3-01 FastAPI endpoints", async () => {
   );
 });
 
-test("/admin/billing page enforces requireAdminSession", () => {
+test("/admin/packages page enforces requireAdminSession", () => {
   const pageSource = fs.readFileSync(
-    path.join(__dirname, "../src/app/(admin)/admin/billing/page.tsx"),
+    path.join(__dirname, "../src/app/(admin)/admin/(portal)/packages/page.tsx"),
     "utf8"
   );
   assert.match(pageSource, /requireAdminSession\(\)/);

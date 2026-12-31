@@ -5,6 +5,12 @@ import type {
   LogoutResponse,
 } from "@/modules/auth/types";
 
+export async function getCurrentUser(): Promise<AuthMeResponse> {
+  return apiRequest<AuthMeResponse>("/auth/me", {
+    method: "GET",
+  });
+}
+
 export interface RegisterPayload {
   email: string;
   password: string;
@@ -40,11 +46,13 @@ export async function loginAccount(
 }
 
 export async function logoutAccount(): Promise<LogoutResponse> {
-  const res = await apiRequest<LogoutResponse>("/auth/logout", {
-    method: "POST",
-  });
-  setCsrfToken(null);
-  return res;
+  try {
+    return await apiRequest<LogoutResponse>("/auth/logout", {
+      method: "POST",
+    });
+  } finally {
+    setCsrfToken(null);
+  }
 }
 
 export function fetchAuthMe(): Promise<AuthMeResponse> {
