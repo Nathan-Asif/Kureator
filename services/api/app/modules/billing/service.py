@@ -255,6 +255,7 @@ def resolve_workspace_entitlements(
         workspace_id=workspace_id,
         subscription_id=sub.id,
         plan_id=plan.id,
+        plan_price_id=sub.plan_price_id,
         plan_code=plan.code,
         plan_name=plan.name,
         status=sub.status,  # type: ignore[arg-type]
@@ -263,6 +264,7 @@ def resolve_workspace_entitlements(
         current_period_start=sub.current_period_start,
         current_period_end=sub.current_period_end,
         cancel_at_period_end=sub.cancel_at_period_end,
+        canceled_at=sub.canceled_at,
         stripe_customer_id=sub.stripe_customer_id,
         stripe_subscription_id=sub.stripe_subscription_id,
         entitlements=resolved,
@@ -1080,3 +1082,80 @@ def list_admin_audit_logs(
         .limit(page_size)
     ).scalars().all()
     return list(rows), total_items, total_pages
+
+
+def list_admin_subscriptions(
+    db: Session,
+    *,
+    page: int,
+    page_size: int,
+    status_filter: str | None = None,
+    search: str | None = None,
+) -> tuple[list[dict[str, Any]], int, int]:
+    """Return paginated workspace subscriptions joined with workspace, plan, and price metadata."""
+    from sqlalchemy import or_
+    from app.modules.workspaces.models import Workspace
+
+    base_stmt = (
+        select(WorkspaceSubscription, Workspace, Plan, PlanPrice)
+        .join(Workspace, Workspace.id == WorkspaceSubscription.workspace_id)
+        .join(Plan, Plan.id == WorkspaceSubscription.plan_id)
+        .outerjoin(PlanPrice, PlanPrice.id == WorkspaceSubscription.plan_price_id)
+    )
+
+    conditions = []
+    if status_filter:
+        conditions.append(WorkspaceSubscription.status == status_filter)
+    if search and search.strip():
+        pattern = f"%{search.strip()}%"
+        conditions.append(
+            or_(
+                Workspace.name.ilike(pattern),
+                Workspace.slug.ilike(pattern),
+                Plan.name.ilike(pattern),
+                Plan.code.ilike(pattern),
+                WorkspaceSubscription.stripe_customer_id.ilike(pattern),
+                WorkspaceSubscription.stripe_subscription_id.ilike(pattern),
+            )
+        )
+    if conditions:
+        base_stmt = base_stmt.where(*conditions)
+
+    count_stmt = select(func.count()).select_from(base_stmt.subquery())
+    total_items = int(db.execute(count_stmt).scalar_one())
+    total_pages = max(1, ceil(total_items / page_size)) if total_items > 0 else 1
+
+    rows = db.execute(
+        base_stmt.order_by(WorkspaceSubscription.updated_at.desc(), WorkspaceSubscription.created_at.desc())
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    ).all()
+
+    items: list[dict[str, Any]] = []
+    for sub, workspace, plan, plan_price in rows:
+        items.append(
+            {
+                "id": sub.id,
+                "workspace_id": sub.workspace_id,
+                "workspace_name": workspace.name,
+                "workspace_slug": workspace.slug,
+                "plan_id": sub.plan_id,
+                "plan_code": plan.code,
+                "plan_name": plan.name,
+                "plan_price_id": sub.plan_price_id,
+                "price_version": plan_price.version if plan_price is not None else None,
+                "unit_amount": plan_price.unit_amount if plan_price is not None else None,
+                "status": sub.status,
+                "billing_interval": sub.billing_interval,
+                "currency": sub.currency,
+                "current_period_start": sub.current_period_start,
+                "current_period_end": sub.current_period_end,
+                "cancel_at_period_end": sub.cancel_at_period_end,
+                "canceled_at": sub.canceled_at,
+                "stripe_customer_id": sub.stripe_customer_id,
+                "stripe_subscription_id": sub.stripe_subscription_id,
+                "created_at": sub.created_at,
+                "updated_at": sub.updated_at,
+            }
+        )
+    return items, total_items, total_pages

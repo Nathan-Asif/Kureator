@@ -134,6 +134,7 @@ class WorkspaceBillingSummary(BaseModel):
     workspace_id: UUID
     subscription_id: UUID
     plan_id: UUID
+    plan_price_id: UUID | None = None
     plan_code: str
     plan_name: str
     status: Literal["trialing", "active", "past_due", "canceled", "expired"]
@@ -142,6 +143,7 @@ class WorkspaceBillingSummary(BaseModel):
     current_period_start: datetime
     current_period_end: datetime
     cancel_at_period_end: bool
+    canceled_at: datetime | None = None
     stripe_customer_id: str | None = None
     stripe_subscription_id: str | None = None
     entitlements: dict[str, ResolvedEntitlementItem]
@@ -232,3 +234,59 @@ class StripeSyncResponse(BaseModel):
     synced_at: datetime
     summary: StripeSyncSummary
     plans: list[StripePlanSyncResult]
+
+
+class CreateCheckoutSessionRequest(BaseModel):
+    """Client selects trusted local IDs only; Stripe IDs and amounts are resolved server-side."""
+
+    plan_id: UUID
+    plan_price_id: UUID
+
+
+class CreateCheckoutSessionResponse(BaseModel):
+    checkout_url: str
+    session_id: str
+    plan_id: UUID
+    plan_price_id: UUID
+    currency: Literal["USD", "PKR"]
+    billing_interval: Literal["month", "year"]
+
+
+class CreatePortalSessionResponse(BaseModel):
+    portal_url: str
+
+
+class StripeWebhookResponse(BaseModel):
+    received: bool = True
+    event_id: str
+    event_type: str
+    status: Literal["processed", "ignored", "duplicate", "failed"]
+
+
+class AdminSubscriptionItem(BaseModel):
+    id: UUID
+    workspace_id: UUID
+    workspace_name: str
+    workspace_slug: str
+    plan_id: UUID
+    plan_code: str
+    plan_name: str
+    plan_price_id: UUID | None = None
+    price_version: int | None = None
+    unit_amount: int | None = None
+    status: Literal["trialing", "active", "past_due", "canceled", "expired"]
+    billing_interval: Literal["month", "year"]
+    currency: Literal["USD", "PKR"]
+    current_period_start: datetime
+    current_period_end: datetime
+    cancel_at_period_end: bool
+    canceled_at: datetime | None = None
+    stripe_customer_id: str | None = None
+    stripe_subscription_id: str | None = None
+    created_at: datetime
+    updated_at: datetime
+
+
+class PaginatedAdminSubscriptionsResponse(BaseModel):
+    items: list[AdminSubscriptionItem]
+    pagination: PaginationMeta

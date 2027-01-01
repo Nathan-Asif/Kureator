@@ -91,9 +91,11 @@ class Settings(BaseSettings):
     auth_rate_limit_max_attempts: int = 10
     auth_rate_limit_window_seconds: int = 60
 
-    # Stripe Sandbox configuration (M3-03A; test-mode keys only — live keys rejected)
+    # Stripe Sandbox configuration (M3-03A/B; test-mode keys only — live keys rejected)
     stripe_secret_key: str | None = None
     stripe_webhook_secret: str | None = None
+    frontend_base_url: str = "http://localhost:3000"
+    stripe_checkout_lock_minutes: int = 15
 
     @property
     def cookie_secure(self) -> bool:

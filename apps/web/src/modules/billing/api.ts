@@ -4,8 +4,12 @@ import type {
   AdminPlanEntitlementUpsertRequest,
   AdminPlanPriceCreateRequest,
   AdminPlanUpdateRequest,
+  CreateCheckoutSessionRequest,
+  CreateCheckoutSessionResponse,
+  CreatePortalSessionResponse,
   FeatureDefinitionItem,
   PaginatedAdminAuditLogsResponse,
+  PaginatedAdminSubscriptionsResponse,
   PlanEntitlementItem,
   PlanItem,
   PlanPriceItem,
@@ -13,6 +17,8 @@ import type {
   StripeConnectionVerifyResponse,
   StripeStatusResponse,
   StripeSyncResponse,
+  SubscriptionStatus,
+  WorkspaceBillingSummary,
 } from "./types";
 
 export function fetchAdminBillingFeatures(
@@ -121,4 +127,50 @@ export function syncAdminStripeCatalog(): Promise<StripeSyncResponse> {
   return apiRequest<StripeSyncResponse>("/admin/billing/stripe/sync", {
     method: "POST",
   });
+}
+
+export function fetchPublishedBillingPlans(): Promise<PlanItem[]> {
+  return apiRequest<PlanItem[]>("/billing/plans", { method: "GET" });
+}
+
+export function fetchWorkspaceBillingSummary(): Promise<WorkspaceBillingSummary> {
+  return apiRequest<WorkspaceBillingSummary>("/billing/subscription", {
+    method: "GET",
+  });
+}
+
+export function createBillingCheckoutSession(
+  payload: CreateCheckoutSessionRequest
+): Promise<CreateCheckoutSessionResponse> {
+  return apiRequest<CreateCheckoutSessionResponse>("/billing/checkout-session", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function createBillingPortalSession(): Promise<CreatePortalSessionResponse> {
+  return apiRequest<CreatePortalSessionResponse>("/billing/portal-session", {
+    method: "POST",
+  });
+}
+
+export function fetchAdminSubscriptions(params?: {
+  page?: number;
+  pageSize?: number;
+  status?: SubscriptionStatus | "all";
+  search?: string;
+}): Promise<PaginatedAdminSubscriptionsResponse> {
+  const query = new URLSearchParams();
+  query.set("page", String(params?.page ?? 1));
+  query.set("page_size", String(params?.pageSize ?? 20));
+  if (params?.status && params.status !== "all") {
+    query.set("status", params.status);
+  }
+  if (params?.search && params.search.trim()) {
+    query.set("search", params.search.trim());
+  }
+  return apiRequest<PaginatedAdminSubscriptionsResponse>(
+    `/admin/billing/subscriptions?${query.toString()}`,
+    { method: "GET" }
+  );
 }

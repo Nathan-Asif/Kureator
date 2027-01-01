@@ -9,6 +9,7 @@ export const destinations = [
   { href: "/dashboard/publishing", label: "Publishing", icon: "publishing", description: "Publishing drafts and scheduling are planned." },
   { href: "/dashboard/analytics", label: "Analytics", icon: "analytics", description: "Connected performance reporting is planned." },
   { href: "/dashboard/live", label: "Live Center", icon: "live", description: "Livestream monitoring and integrations are planned." },
+  { href: "/dashboard/billing", label: "Billing", icon: "subscriptions", description: "Manage your workspace plan, billing cycle, and Stripe Sandbox subscription." },
   { href: "/settings", label: "Settings", icon: "settings", description: "Manage your profile and workspace." },
 ] satisfies { href: string; label: string; icon: IconName; description: string }[];
 

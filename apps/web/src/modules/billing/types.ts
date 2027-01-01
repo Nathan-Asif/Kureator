@@ -202,3 +202,90 @@ export interface StripeSyncResponse {
   summary: StripeSyncSummary;
   plans: StripePlanSyncResult[];
 }
+
+export type SubscriptionStatus =
+  | "trialing"
+  | "active"
+  | "past_due"
+  | "canceled"
+  | "expired";
+
+export interface ResolvedEntitlementItem {
+  feature_key: string;
+  value_type: EntitlementValueType;
+  limit_value: number | null;
+  is_unlimited: boolean;
+  bool_value: boolean | null;
+  config_json: Record<string, unknown> | null;
+  unit: string | null;
+  reset_period: QuotaResetPeriod;
+  is_future_capability: boolean;
+  used_value: number | null;
+  remaining_value: number | null;
+}
+
+export interface WorkspaceBillingSummary {
+  workspace_id: string;
+  subscription_id: string;
+  plan_id: string;
+  plan_price_id: string | null;
+  plan_code: string;
+  plan_name: string;
+  status: SubscriptionStatus;
+  billing_interval: BillingInterval;
+  currency: BillingCurrency;
+  current_period_start: string;
+  current_period_end: string;
+  cancel_at_period_end: boolean;
+  canceled_at: string | null;
+  stripe_customer_id: string | null;
+  stripe_subscription_id: string | null;
+  entitlements: Record<string, ResolvedEntitlementItem>;
+}
+
+export interface CreateCheckoutSessionRequest {
+  plan_id: string;
+  plan_price_id: string;
+}
+
+export interface CreateCheckoutSessionResponse {
+  checkout_url: string;
+  session_id: string;
+  plan_id: string;
+  plan_price_id: string;
+  currency: BillingCurrency;
+  billing_interval: BillingInterval;
+}
+
+export interface CreatePortalSessionResponse {
+  portal_url: string;
+}
+
+export interface AdminSubscriptionItem {
+  id: string;
+  workspace_id: string;
+  workspace_name: string;
+  workspace_slug: string;
+  plan_id: string;
+  plan_code: string;
+  plan_name: string;
+  plan_price_id: string | null;
+  price_version: number | null;
+  unit_amount: number | null;
+  status: SubscriptionStatus;
+  billing_interval: BillingInterval;
+  currency: BillingCurrency;
+  current_period_start: string;
+  current_period_end: string;
+  cancel_at_period_end: boolean;
+  canceled_at: string | null;
+  stripe_customer_id: string | null;
+  stripe_subscription_id: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PaginatedAdminSubscriptionsResponse {
+  items: AdminSubscriptionItem[];
+  pagination: PaginationMeta;
+}

@@ -1,13 +1,14 @@
 from dataclasses import asdict
+from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Header, Query, Request, status
 from sqlalchemy.orm import Session
 
 from app.core.auth import AuthContext, require_auth_context
 from app.core.config import Settings, get_settings
 from app.core.database import get_db
-from app.core.permissions import require_platform_admin
+from app.core.permissions import require_platform_admin, require_workspace_owner
 from app.modules.billing.registry import list_feature_definitions
 from app.modules.billing.schemas import (
     AdminAuditLogItem,
@@ -16,15 +17,27 @@ from app.modules.billing.schemas import (
     AdminPlanPriceCreateRequest,
     AdminPlanPublicationRequest,
     AdminPlanUpdateRequest,
+    AdminSubscriptionItem,
+    CreateCheckoutSessionRequest,
+    CreateCheckoutSessionResponse,
+    CreatePortalSessionResponse,
     FeatureDefinitionItem,
     PaginatedAdminAuditLogsResponse,
+    PaginatedAdminSubscriptionsResponse,
     PlanEntitlementItem,
     PlanItem,
     PlanPriceItem,
     StripeConnectionVerifyResponse,
     StripeStatusResponse,
     StripeSyncResponse,
+    StripeWebhookResponse,
     WorkspaceBillingSummary,
+)
+from app.modules.billing.stripe_checkout_service import (
+    create_checkout_session,
+    create_customer_portal_session,
+    process_stripe_webhook_event,
+    verify_and_construct_webhook_event,
 )
 from app.modules.billing.stripe_service import (
     get_stripe_status,
@@ -38,6 +51,7 @@ from app.modules.billing.service import (
     get_admin_plan,
     list_admin_audit_logs,
     list_admin_plans,
+    list_admin_subscriptions,
     list_published_plans,
     resolve_workspace_entitlements,
     update_admin_plan,
@@ -73,6 +87,63 @@ def get_workspace_billing_summary(
     db: Session = Depends(get_db),
 ) -> WorkspaceBillingSummary:
     return resolve_workspace_entitlements(db, workspace_id=auth.workspace_id)
+
+
+@router.post(
+    "/billing/checkout-session",
+    tags=["Billing"],
+    response_model=CreateCheckoutSessionResponse,
+    summary="Create a Stripe Sandbox Checkout Session for a published paid plan (workspace owner only)",
+)
+def create_billing_checkout_session(
+    payload: CreateCheckoutSessionRequest,
+    auth: AuthContext = Depends(require_workspace_owner),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> CreateCheckoutSessionResponse:
+    return create_checkout_session(
+        db,
+        settings,
+        workspace_id=auth.workspace_id,
+        user_id=auth.user_id,
+        plan_id=payload.plan_id,
+        plan_price_id=payload.plan_price_id,
+    )
+
+
+@router.post(
+    "/billing/portal-session",
+    tags=["Billing"],
+    response_model=CreatePortalSessionResponse,
+    summary="Create a Stripe Sandbox Customer Portal session (workspace owner only)",
+)
+def create_billing_portal_session(
+    auth: AuthContext = Depends(require_workspace_owner),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> CreatePortalSessionResponse:
+    return create_customer_portal_session(
+        db,
+        settings,
+        workspace_id=auth.workspace_id,
+    )
+
+
+@router.post(
+    "/billing/webhooks/stripe",
+    tags=["Billing"],
+    response_model=StripeWebhookResponse,
+    summary="Public Stripe Sandbox webhook endpoint (signature-verified raw body)",
+)
+async def stripe_webhook(
+    request: Request,
+    stripe_signature: str | None = Header(default=None, alias="Stripe-Signature"),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> StripeWebhookResponse:
+    raw_body = await request.body()
+    event = verify_and_construct_webhook_event(raw_body, stripe_signature, settings)
+    return process_stripe_webhook_event(db, settings, event=event)
 
 
 @router.get(
@@ -260,6 +331,40 @@ def admin_list_audit_logs(
     )
     return PaginatedAdminAuditLogsResponse(
         items=[AdminAuditLogItem.model_validate(item) for item in items],
+        pagination=PaginationMeta(
+            page=page,
+            page_size=page_size,
+            total_items=total_items,
+            total_pages=total_pages,
+        ),
+    )
+
+
+@router.get(
+    "/admin/billing/subscriptions",
+    tags=["Admin", "Billing"],
+    response_model=PaginatedAdminSubscriptionsResponse,
+    summary="List workspace subscriptions with plan and Stripe metadata (platform_admin only)",
+)
+def admin_list_subscriptions(
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=20, ge=1, le=100),
+    status_filter: Literal["trialing", "active", "past_due", "canceled", "expired"] | None = Query(
+        default=None, alias="status"
+    ),
+    search: str | None = Query(default=None),
+    _admin: AuthContext = Depends(require_platform_admin),
+    db: Session = Depends(get_db),
+) -> PaginatedAdminSubscriptionsResponse:
+    items, total_items, total_pages = list_admin_subscriptions(
+        db,
+        page=page,
+        page_size=page_size,
+        status_filter=status_filter,
+        search=search,
+    )
+    return PaginatedAdminSubscriptionsResponse(
+        items=[AdminSubscriptionItem.model_validate(item) for item in items],
         pagination=PaginationMeta(
             page=page,
             page_size=page_size,

@@ -645,6 +645,82 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
 
+  /api/v1/billing/checkout-session:
+    post:
+      tags: [Billing]
+      summary: Create a Stripe Sandbox Checkout Session for a published paid plan (workspace owner only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCheckoutSessionRequest"
+      responses:
+        "200":
+          description: Stripe-hosted Checkout Session URL and metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateCheckoutSessionResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+  /api/v1/billing/portal-session:
+    post:
+      tags: [Billing]
+      summary: Create a Stripe Sandbox Customer Portal session (workspace owner only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      responses:
+        "200":
+          description: Stripe Customer Portal session URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreatePortalSessionResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+  /api/v1/billing/webhooks/stripe:
+    post:
+      tags: [Billing]
+      summary: Public Stripe Sandbox webhook endpoint (signature-verified raw body)
+      parameters:
+        - in: header
+          name: Stripe-Signature
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Webhook processing acknowledgement
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StripeWebhookResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
   /api/v1/admin/billing/features:
     get:
       tags: [Admin, Billing]
@@ -1018,6 +1094,48 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "503":
           $ref: "#/components/responses/ServiceUnavailable"
+
+  /api/v1/admin/billing/subscriptions:
+    get:
+      tags: [Admin, Billing]
+      summary: List workspace subscriptions with plan and Stripe metadata (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: page_size
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [trialing, active, past_due, canceled, expired]
+        - in: query
+          name: search
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Paginated workspace subscriptions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedAdminSubscriptionsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
 
 components:
   securitySchemes:
@@ -2083,6 +2201,9 @@ components:
         plan_id:
           type: string
           format: uuid
+        plan_price_id:
+          type: [string, "null"]
+          format: uuid
         plan_code:
           type: string
         plan_name:
@@ -2104,6 +2225,9 @@ components:
           format: date-time
         cancel_at_period_end:
           type: boolean
+        canceled_at:
+          type: [string, "null"]
+          format: date-time
         stripe_customer_id:
           type: [string, "null"]
         stripe_subscription_id:
@@ -2239,6 +2363,9 @@ components:
         plan_id:
           type: string
           format: uuid
+        plan_price_id:
+          type: [string, "null"]
+          format: uuid
         plan_code:
           type: string
         plan_name:
@@ -2299,3 +2426,126 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/StripePlanSyncResult"
+
+    CreateCheckoutSessionRequest:
+      type: object
+      required: [plan_id, plan_price_id]
+      properties:
+        plan_id:
+          type: string
+          format: uuid
+        plan_price_id:
+          type: string
+          format: uuid
+
+    CreateCheckoutSessionResponse:
+      type: object
+      required: [checkout_url, session_id, plan_id, plan_price_id, currency, billing_interval]
+      properties:
+        checkout_url:
+          type: string
+        session_id:
+          type: string
+        plan_id:
+          type: string
+          format: uuid
+        plan_price_id:
+          type: string
+          format: uuid
+        currency:
+          type: string
+          enum: [USD, PKR]
+        billing_interval:
+          type: string
+          enum: [month, year]
+
+    CreatePortalSessionResponse:
+      type: object
+      required: [portal_url]
+      properties:
+        portal_url:
+          type: string
+
+    StripeWebhookResponse:
+      type: object
+      required: [received, event_id, event_type, status]
+      properties:
+        received:
+          type: boolean
+        event_id:
+          type: string
+        event_type:
+          type: string
+        status:
+          type: string
+          enum: [processed, ignored, duplicate, failed]
+
+    AdminSubscriptionItem:
+      type: object
+      required: [id, workspace_id, workspace_name, workspace_slug, plan_id, plan_code, plan_name, status, billing_interval, currency, current_period_start, current_period_end, cancel_at_period_end, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        workspace_id:
+          type: string
+          format: uuid
+        workspace_name:
+          type: string
+        workspace_slug:
+          type: string
+        plan_id:
+          type: string
+          format: uuid
+        plan_code:
+          type: string
+        plan_name:
+          type: string
+        plan_price_id:
+          type: [string, "null"]
+          format: uuid
+        price_version:
+          type: [integer, "null"]
+        unit_amount:
+          type: [integer, "null"]
+        status:
+          type: string
+          enum: [trialing, active, past_due, canceled, expired]
+        billing_interval:
+          type: string
+          enum: [month, year]
+        currency:
+          type: string
+          enum: [USD, PKR]
+        current_period_start:
+          type: string
+          format: date-time
+        current_period_end:
+          type: string
+          format: date-time
+        cancel_at_period_end:
+          type: boolean
+        canceled_at:
+          type: [string, "null"]
+          format: date-time
+        stripe_customer_id:
+          type: [string, "null"]
+        stripe_subscription_id:
+          type: [string, "null"]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    PaginatedAdminSubscriptionsResponse:
+      type: object
+      required: [items, pagination]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminSubscriptionItem"
+        pagination:
+          $ref: "#/components/schemas/PaginationMeta"

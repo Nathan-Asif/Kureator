@@ -1,5 +1,5 @@
-import { Badge, Card, EmptyState } from "@/components/ui";
 import { requireAdminSession } from "@/lib/session";
+import { AdminSubscriptionsTable } from "@/modules/billing/components/AdminSubscriptionsTable";
 
 export default async function AdminSubscriptionsPage() {
   await requireAdminSession();
@@ -14,16 +14,12 @@ export default async function AdminSubscriptionsPage() {
           Subscriptions
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Placeholder for workspace subscription oversight and lifecycle management.
+          Inspect workspace subscriptions, billing periods, statuses, and linked Stripe
+          Sandbox identifiers.
         </p>
       </div>
 
-      <Card title="Subscription Management" action={<Badge>Placeholder</Badge>}>
-        <EmptyState icon="subscriptions" title="Coming in a future milestone">
-          No subscription records or metrics are connected here yet. Use Packages to manage plan
-          definitions, pricing versions, and entitlements.
-        </EmptyState>
-      </Card>
+      <AdminSubscriptionsTable />
     </div>
   );
 }

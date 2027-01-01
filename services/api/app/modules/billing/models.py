@@ -217,6 +217,7 @@ class WorkspaceSubscription(Base):
         ),
         Index("ix_workspace_subscriptions_workspace_id", "workspace_id"),
         Index("ix_workspace_subscriptions_plan_id", "plan_id"),
+        Index("ix_workspace_subscriptions_stripe_customer_id", "stripe_customer_id"),
         Index(
             "uq_workspace_subscriptions_one_live",
             "workspace_id",
@@ -256,6 +257,9 @@ class WorkspaceSubscription(Base):
     stripe_customer_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
     stripe_subscription_id: Mapped[str | None] = mapped_column(
         String(255), nullable=True, unique=True
+    )
+    last_stripe_event_created_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
     )
     metadata_json: Mapped[dict[str, Any]] = mapped_column(
         _json_type(), nullable=False, default=dict
