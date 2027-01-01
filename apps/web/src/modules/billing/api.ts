@@ -10,6 +10,9 @@ import type {
   PlanItem,
   PlanPriceItem,
   PlanPublicationStatus,
+  StripeConnectionVerifyResponse,
+  StripeStatusResponse,
+  StripeSyncResponse,
 } from "./types";
 
 export function fetchAdminBillingFeatures(
@@ -100,4 +103,22 @@ export function fetchAdminBillingAuditLogs(
     `/admin/billing/audit-logs?page=${page}&page_size=${pageSize}`,
     { method: "GET" }
   );
+}
+
+export function fetchAdminStripeStatus(): Promise<StripeStatusResponse> {
+  return apiRequest<StripeStatusResponse>("/admin/billing/stripe/status", {
+    method: "GET",
+  });
+}
+
+export function verifyAdminStripeConnection(): Promise<StripeConnectionVerifyResponse> {
+  return apiRequest<StripeConnectionVerifyResponse>("/admin/billing/stripe/verify", {
+    method: "POST",
+  });
+}
+
+export function syncAdminStripeCatalog(): Promise<StripeSyncResponse> {
+  return apiRequest<StripeSyncResponse>("/admin/billing/stripe/sync", {
+    method: "POST",
+  });
 }

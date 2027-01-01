@@ -1,5 +1,5 @@
-import { Badge, Card, EmptyState } from "@/components/ui";
 import { requireAdminSession } from "@/lib/session";
+import { StripeSettingsSection } from "@/modules/billing/components/StripeSettingsSection";
 
 export default async function AdminSettingsPage() {
   await requireAdminSession();
@@ -14,15 +14,11 @@ export default async function AdminSettingsPage() {
           Settings
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Placeholder for platform-wide administration configuration.
+          Configure and verify platform integrations including Stripe Sandbox billing sync.
         </p>
       </div>
 
-      <Card title="Platform Settings" action={<Badge>Placeholder</Badge>}>
-        <EmptyState icon="settings" title="Coming in a future milestone">
-          Administrative configuration controls are not implemented yet.
-        </EmptyState>
-      </Card>
+      <StripeSettingsSection />
     </div>
   );
 }

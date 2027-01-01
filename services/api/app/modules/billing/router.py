@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.auth import AuthContext, require_auth_context
+from app.core.config import Settings, get_settings
 from app.core.database import get_db
 from app.core.permissions import require_platform_admin
 from app.modules.billing.registry import list_feature_definitions
@@ -20,7 +21,15 @@ from app.modules.billing.schemas import (
     PlanEntitlementItem,
     PlanItem,
     PlanPriceItem,
+    StripeConnectionVerifyResponse,
+    StripeStatusResponse,
+    StripeSyncResponse,
     WorkspaceBillingSummary,
+)
+from app.modules.billing.stripe_service import (
+    get_stripe_status,
+    sync_plans_to_stripe,
+    verify_stripe_connection,
 )
 from app.modules.billing.service import (
     create_admin_plan,
@@ -257,4 +266,48 @@ def admin_list_audit_logs(
             total_items=total_items,
             total_pages=total_pages,
         ),
+    )
+
+
+@router.get(
+    "/admin/billing/stripe/status",
+    tags=["Admin", "Billing"],
+    response_model=StripeStatusResponse,
+    summary="Get masked Stripe Sandbox configuration status (platform_admin only)",
+)
+def admin_get_stripe_status(
+    _admin: AuthContext = Depends(require_platform_admin),
+    settings: Settings = Depends(get_settings),
+) -> StripeStatusResponse:
+    return get_stripe_status(settings)
+
+
+@router.post(
+    "/admin/billing/stripe/verify",
+    tags=["Admin", "Billing"],
+    response_model=StripeConnectionVerifyResponse,
+    summary="Verify Stripe Sandbox API connectivity (platform_admin only)",
+)
+def admin_verify_stripe_connection(
+    _admin: AuthContext = Depends(require_platform_admin),
+    settings: Settings = Depends(get_settings),
+) -> StripeConnectionVerifyResponse:
+    return verify_stripe_connection(settings)
+
+
+@router.post(
+    "/admin/billing/stripe/sync",
+    tags=["Admin", "Billing"],
+    response_model=StripeSyncResponse,
+    summary="Idempotently sync published paid plans and prices to Stripe Sandbox (platform_admin only)",
+)
+def admin_sync_stripe_catalog(
+    admin: AuthContext = Depends(require_platform_admin),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> StripeSyncResponse:
+    return sync_plans_to_stripe(
+        db,
+        settings,
+        actor_user_id=admin.user_id,
     )

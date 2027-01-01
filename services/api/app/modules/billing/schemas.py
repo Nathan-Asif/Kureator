@@ -164,3 +164,71 @@ class AdminAuditLogItem(BaseModel):
 class PaginatedAdminAuditLogsResponse(BaseModel):
     items: list[AdminAuditLogItem]
     pagination: PaginationMeta
+
+
+class StripeStatusResponse(BaseModel):
+    mode: Literal["sandbox", "invalid", "not_configured"]
+    configured: bool
+    api_key_configured: bool
+    api_key_masked: str | None = None
+    api_key_status: Literal[
+        "valid_sandbox",
+        "live_key_rejected",
+        "invalid_format",
+        "not_configured",
+    ]
+    webhook_secret_configured: bool
+    webhook_secret_valid_prefix: bool
+    sdk_installed: bool
+    error_code: str | None = None
+    error_message: str | None = None
+
+
+class StripeConnectionVerifyResponse(BaseModel):
+    connected: bool
+    mode: Literal["sandbox"]
+    account_id: str | None = None
+    country: str | None = None
+    default_currency: str | None = None
+    livemode: bool
+    checked_at: datetime
+
+
+class StripePriceSyncResult(BaseModel):
+    price_id: UUID
+    currency: Literal["USD", "PKR"]
+    billing_interval: Literal["month", "year"]
+    unit_amount: int
+    version: int
+    stripe_price_id: str | None = None
+    status: Literal["created", "already_synced", "skipped", "failed"]
+    reason: str | None = None
+    error: str | None = None
+
+
+class StripePlanSyncResult(BaseModel):
+    plan_id: UUID
+    plan_code: str
+    plan_name: str
+    publication_status: Literal["draft", "published", "archived"]
+    stripe_product_id: str | None = None
+    product_status: Literal["created", "already_synced", "skipped", "failed"]
+    reason: str | None = None
+    error: str | None = None
+    prices: list[StripePriceSyncResult] = Field(default_factory=list)
+
+
+class StripeSyncSummary(BaseModel):
+    products_created: int
+    products_existing: int
+    prices_created: int
+    prices_existing: int
+    skipped: int
+    failed: int
+
+
+class StripeSyncResponse(BaseModel):
+    status: Literal["synced", "partial_failure", "failed"]
+    synced_at: datetime
+    summary: StripeSyncSummary
+    plans: list[StripePlanSyncResult]

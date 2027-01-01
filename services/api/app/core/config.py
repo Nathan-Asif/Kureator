@@ -91,6 +91,10 @@ class Settings(BaseSettings):
     auth_rate_limit_max_attempts: int = 10
     auth_rate_limit_window_seconds: int = 60
 
+    # Stripe Sandbox configuration (M3-03A; test-mode keys only — live keys rejected)
+    stripe_secret_key: str | None = None
+    stripe_webhook_secret: str | None = None
+
     @property
     def cookie_secure(self) -> bool:
         """Return whether auth cookies must set the Secure flag."""
@@ -105,7 +109,15 @@ class Settings(BaseSettings):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
         return value
 
-    @field_validator("dev_workspace_id", "dev_user_id", "whisper_language", "auth_cookie_domain", mode="before")
+    @field_validator(
+        "dev_workspace_id",
+        "dev_user_id",
+        "whisper_language",
+        "auth_cookie_domain",
+        "stripe_secret_key",
+        "stripe_webhook_secret",
+        mode="before",
+    )
     @classmethod
     def empty_str_to_none(cls, value: str | UUID | None) -> str | UUID | None:
         if isinstance(value, str) and not value.strip():

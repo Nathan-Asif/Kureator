@@ -126,3 +126,79 @@ export interface PaginatedAdminAuditLogsResponse {
   items: AdminAuditLogItem[];
   pagination: PaginationMeta;
 }
+
+export type StripeMode = "sandbox" | "invalid" | "not_configured";
+export type StripeApiKeyStatus =
+  | "valid_sandbox"
+  | "live_key_rejected"
+  | "invalid_format"
+  | "not_configured";
+
+export interface StripeStatusResponse {
+  mode: StripeMode;
+  configured: boolean;
+  api_key_configured: boolean;
+  api_key_masked: string | null;
+  api_key_status: StripeApiKeyStatus;
+  webhook_secret_configured: boolean;
+  webhook_secret_valid_prefix: boolean;
+  sdk_installed: boolean;
+  error_code: string | null;
+  error_message: string | null;
+}
+
+export interface StripeConnectionVerifyResponse {
+  connected: boolean;
+  mode: "sandbox";
+  account_id: string | null;
+  country: string | null;
+  default_currency: string | null;
+  livemode: boolean;
+  checked_at: string;
+}
+
+export type StripeObjectSyncStatus =
+  | "created"
+  | "already_synced"
+  | "skipped"
+  | "failed";
+
+export interface StripePriceSyncResult {
+  price_id: string;
+  currency: BillingCurrency;
+  billing_interval: BillingInterval;
+  unit_amount: number;
+  version: number;
+  stripe_price_id: string | null;
+  status: StripeObjectSyncStatus;
+  reason: string | null;
+  error: string | null;
+}
+
+export interface StripePlanSyncResult {
+  plan_id: string;
+  plan_code: string;
+  plan_name: string;
+  publication_status: PlanPublicationStatus;
+  stripe_product_id: string | null;
+  product_status: StripeObjectSyncStatus;
+  reason: string | null;
+  error: string | null;
+  prices: StripePriceSyncResult[];
+}
+
+export interface StripeSyncSummary {
+  products_created: number;
+  products_existing: number;
+  prices_created: number;
+  prices_existing: number;
+  skipped: number;
+  failed: number;
+}
+
+export interface StripeSyncResponse {
+  status: "synced" | "partial_failure" | "failed";
+  synced_at: string;
+  summary: StripeSyncSummary;
+  plans: StripePlanSyncResult[];
+}

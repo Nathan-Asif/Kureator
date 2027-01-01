@@ -952,6 +952,73 @@ paths:
         "403":
           $ref: "#/components/responses/Forbidden"
 
+  /api/v1/admin/billing/stripe/status:
+    get:
+      tags: [Admin, Billing]
+      summary: Get masked Stripe Sandbox configuration status (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      responses:
+        "200":
+          description: Masked Stripe Sandbox configuration status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StripeStatusResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /api/v1/admin/billing/stripe/verify:
+    post:
+      tags: [Admin, Billing]
+      summary: Verify Stripe Sandbox API connectivity (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      responses:
+        "200":
+          description: Stripe Sandbox connection verified
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StripeConnectionVerifyResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "502":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+  /api/v1/admin/billing/stripe/sync:
+    post:
+      tags: [Admin, Billing]
+      summary: Idempotently sync published paid plans and prices to Stripe Sandbox (platform_admin only)
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      responses:
+        "200":
+          description: Stripe Product and Price synchronization results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StripeSyncResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
 components:
   securitySchemes:
     BearerAuth:
@@ -2082,3 +2149,153 @@ components:
             $ref: "#/components/schemas/AdminAuditLogItem"
         pagination:
           $ref: "#/components/schemas/PaginationMeta"
+
+    StripeStatusResponse:
+      type: object
+      required:
+        - mode
+        - configured
+        - api_key_configured
+        - api_key_status
+        - webhook_secret_configured
+        - webhook_secret_valid_prefix
+        - sdk_installed
+      properties:
+        mode:
+          type: string
+          enum: [sandbox, invalid, not_configured]
+        configured:
+          type: boolean
+        api_key_configured:
+          type: boolean
+        api_key_masked:
+          type: [string, "null"]
+        api_key_status:
+          type: string
+          enum: [valid_sandbox, live_key_rejected, invalid_format, not_configured]
+        webhook_secret_configured:
+          type: boolean
+        webhook_secret_valid_prefix:
+          type: boolean
+        sdk_installed:
+          type: boolean
+        error_code:
+          type: [string, "null"]
+        error_message:
+          type: [string, "null"]
+
+    StripeConnectionVerifyResponse:
+      type: object
+      required: [connected, mode, livemode, checked_at]
+      properties:
+        connected:
+          type: boolean
+        mode:
+          type: string
+          enum: [sandbox]
+        account_id:
+          type: [string, "null"]
+        country:
+          type: [string, "null"]
+        default_currency:
+          type: [string, "null"]
+        livemode:
+          type: boolean
+        checked_at:
+          type: string
+          format: date-time
+
+    StripePriceSyncResult:
+      type: object
+      required: [price_id, currency, billing_interval, unit_amount, version, status]
+      properties:
+        price_id:
+          type: string
+          format: uuid
+        currency:
+          type: string
+          enum: [USD, PKR]
+        billing_interval:
+          type: string
+          enum: [month, year]
+        unit_amount:
+          type: integer
+        version:
+          type: integer
+        stripe_price_id:
+          type: [string, "null"]
+        status:
+          type: string
+          enum: [created, already_synced, skipped, failed]
+        reason:
+          type: [string, "null"]
+        error:
+          type: [string, "null"]
+
+    StripePlanSyncResult:
+      type: object
+      required: [plan_id, plan_code, plan_name, publication_status, product_status, prices]
+      properties:
+        plan_id:
+          type: string
+          format: uuid
+        plan_code:
+          type: string
+        plan_name:
+          type: string
+        publication_status:
+          type: string
+          enum: [draft, published, archived]
+        stripe_product_id:
+          type: [string, "null"]
+        product_status:
+          type: string
+          enum: [created, already_synced, skipped, failed]
+        reason:
+          type: [string, "null"]
+        error:
+          type: [string, "null"]
+        prices:
+          type: array
+          items:
+            $ref: "#/components/schemas/StripePriceSyncResult"
+
+    StripeSyncSummary:
+      type: object
+      required:
+        - products_created
+        - products_existing
+        - prices_created
+        - prices_existing
+        - skipped
+        - failed
+      properties:
+        products_created:
+          type: integer
+        products_existing:
+          type: integer
+        prices_created:
+          type: integer
+        prices_existing:
+          type: integer
+        skipped:
+          type: integer
+        failed:
+          type: integer
+
+    StripeSyncResponse:
+      type: object
+      required: [status, synced_at, summary, plans]
+      properties:
+        status:
+          type: string
+          enum: [synced, partial_failure, failed]
+        synced_at:
+          type: string
+          format: date-time
+        summary:
+          $ref: "#/components/schemas/StripeSyncSummary"
+        plans:
+          type: array
+          items:
+            $ref: "#/components/schemas/StripePlanSyncResult"
