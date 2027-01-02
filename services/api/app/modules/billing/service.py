@@ -937,14 +937,14 @@ def get_workspace_usage_summary(
     processing = _metric(
         "processing_minutes_monthly",
         "Processing minutes",
-        is_operational=False,
-        status_note="Quota enforced by worker metering hook once async processing billing is enabled.",
+        is_operational=True,
+        status_note="Processing minutes used during transcription and highlight generation.",
     )
     exports = _metric(
         "clip_exports_monthly",
         "Clip exports",
-        is_operational=False,
-        status_note="Quota tracking reserved; automated export metering is not yet active.",
+        is_operational=True,
+        status_note="Completed and reserved clip exports count toward your monthly allowance.",
     )
     kuro_credits = _metric(
         "kuro_credits_monthly",

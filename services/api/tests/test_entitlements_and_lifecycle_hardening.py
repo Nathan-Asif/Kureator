@@ -548,9 +548,22 @@ class EntitlementsAndLifecycleHardeningTests(unittest.TestCase):
         data = resp.json()
         self.assertEqual(data["plan_code"], "free")
         self.assertTrue(data["storage"]["is_operational"])
-        self.assertFalse(data["processing_minutes"]["is_operational"])
-        self.assertFalse(data["exports"]["is_operational"])
+        self.assertIsNone(data["storage"]["status_note"])
+        self.assertTrue(data["processing_minutes"]["is_operational"])
+        self.assertEqual(
+            data["processing_minutes"]["status_note"],
+            "Processing minutes used during transcription and highlight generation.",
+        )
+        self.assertTrue(data["exports"]["is_operational"])
+        self.assertEqual(
+            data["exports"]["status_note"],
+            "Completed and reserved clip exports count toward your monthly allowance.",
+        )
         self.assertFalse(data["kuro_credits"]["is_operational"])
+        self.assertEqual(
+            data["kuro_credits"]["status_note"],
+            "Reserved allowance; Kuro AI generation is not yet active.",
+        )
         self.assertEqual(data["storage"]["limit_value"], 2 * GIB)
         self.assertGreaterEqual(len(data["limits"]), 5)
 

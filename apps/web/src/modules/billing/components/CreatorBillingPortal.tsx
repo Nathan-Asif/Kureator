@@ -20,6 +20,7 @@ import {
   formatEntitlementSummary,
   getCurrentPrice,
 } from "../format";
+import { getMeterBadgeLabel, getMeterPresentation } from "../usage-presentation";
 import type {
   BillingCurrency,
   BillingInterval,
@@ -407,6 +408,7 @@ export function CreatorBillingPortal({
                   ].map((metric) => {
                     const barPct = Math.min(100, Math.max(0, metric.percent_used));
                     const isNearLimit = barPct >= 85;
+                    const presentation = getMeterPresentation(metric);
                     const limitLabel = metric.is_unlimited
                       ? "Unlimited"
                       : metric.limit_value !== null
@@ -431,12 +433,12 @@ export function CreatorBillingPortal({
                           </div>
                           <span
                             className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${
-                              metric.is_operational
+                              presentation.isOperational
                                 ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                                 : "border-[var(--control-border)] text-[var(--muted)]"
                             }`}
                           >
-                            {metric.is_operational ? "Active" : "Not yet metered"}
+                            {getMeterBadgeLabel(presentation.isOperational)}
                           </span>
                         </div>
 
@@ -463,9 +465,9 @@ export function CreatorBillingPortal({
                           />
                         </div>
 
-                        {metric.status_note && (
+                        {presentation.description && (
                           <p className="mt-2 text-[11px] text-[var(--muted)]">
-                            {metric.status_note}
+                            {presentation.description}
                           </p>
                         )}
                       </div>

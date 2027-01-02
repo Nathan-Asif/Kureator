@@ -127,7 +127,11 @@ test("creator billing usage API and Usage & Limits UI use correct registry keys"
   assert.match(src, /clip_exports_monthly/);
   assert.match(src, /kuro_credits_monthly/);
   assert.match(src, /custom_branding_watermark_removal/);
-  assert.match(src, /Not yet metered/);
+  assert.match(src, /getMeterPresentation/);
+  assert.match(src, /getMeterBadgeLabel/);
+  assert.match(src, /metric\.percent_used/);
+  assert.match(src, /style=\{\{ width: `\$\{barPct\}%` \}\}/);
+  assert.match(src, /formatMetricValue\(metric, metric\.used_value\)/);
 
   const adminSrc = fs.readFileSync(
     path.join(__dirname, "../src/modules/billing/components/AdminSubscriptionsTable.tsx"),
@@ -140,4 +144,57 @@ test("creator billing usage API and Usage & Limits UI use correct registry keys"
     "utf8"
   );
   assert.match(apiSrc, /\/billing\/usage/);
+});
+
+test("usage meters follow API operational state and descriptions", () => {
+  const { getMeterPresentation, getMeterBadgeLabel } = loadTsModule(
+    "modules/billing/usage-presentation.ts"
+  );
+
+  const processing = getMeterPresentation({
+    is_operational: true,
+    status_note: "Processing minutes used during transcription and highlight generation.",
+  });
+  assert.equal(processing.isOperational, true);
+  assert.equal(getMeterBadgeLabel(processing.isOperational), "Active");
+  assert.equal(
+    processing.description,
+    "Processing minutes used during transcription and highlight generation."
+  );
+
+  const exports = getMeterPresentation({
+    is_operational: true,
+    status_note: "Completed and reserved clip exports count toward your monthly allowance.",
+  });
+  assert.equal(exports.isOperational, true);
+  assert.equal(getMeterBadgeLabel(exports.isOperational), "Active");
+  assert.equal(
+    exports.description,
+    "Completed and reserved clip exports count toward your monthly allowance."
+  );
+
+  const kuro = getMeterPresentation({
+    is_operational: false,
+    status_note: "Reserved allowance; Kuro AI generation is not yet active.",
+  });
+  assert.equal(kuro.isOperational, false);
+  assert.equal(getMeterBadgeLabel(kuro.isOperational), "Not yet metered");
+  assert.equal(kuro.description, "Reserved allowance; Kuro AI generation is not yet active.");
+
+  const storage = getMeterPresentation({
+    is_operational: true,
+    status_note: null,
+  });
+  assert.equal(storage.isOperational, true);
+  assert.equal(getMeterBadgeLabel(storage.isOperational), "Active");
+  assert.equal(storage.description, null);
+
+  // The UI must not override an API non-operational flag.
+  const nonOperational = getMeterPresentation({
+    is_operational: false,
+    status_note: "Future capability",
+  });
+  assert.equal(nonOperational.isOperational, false);
+  assert.equal(getMeterBadgeLabel(nonOperational.isOperational), "Not yet metered");
+  assert.equal(nonOperational.description, "Future capability");
 });
