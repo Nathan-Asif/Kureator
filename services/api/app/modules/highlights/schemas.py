@@ -59,11 +59,25 @@ class TranscriptionStateResponse(BaseModel):
     transcript: TranscriptResponse | None = None
 
 
+class HighlightGenerationJobAccepted(BaseModel):
+    media_id: UUID
+    job: JobStatus
+
+
+class HighlightGenerationStateResponse(BaseModel):
+    media_id: UUID
+    active: bool
+    transcript_ready: bool
+    highlights_count: int = Field(ge=0)
+    job: JobStatus | None = None
+
+
 class HighlightCandidateItem(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
     media_id: UUID
+    transcript_id: UUID | None = None
     workspace_id: UUID
     start_seconds: float = Field(ge=0.0)
     end_seconds: float = Field(gt=0.0)

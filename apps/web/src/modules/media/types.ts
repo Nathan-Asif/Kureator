@@ -86,6 +86,40 @@ export interface TranscriptionState {
   transcript: TranscriptItem | null;
 }
 
+export interface HighlightCandidateItem {
+  id: string;
+  media_id: string;
+  transcript_id?: string | null;
+  workspace_id: string;
+  start_seconds: number;
+  end_seconds: number;
+  score: number;
+  rank: number;
+  explanation: string;
+  scoring_method: string;
+  features_json: Record<string, unknown>;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PaginatedHighlightsResponse {
+  items: HighlightCandidateItem[];
+  pagination: {
+    page: number;
+    page_size: number;
+    total_items: number;
+    total_pages: number;
+  };
+}
+
+export interface HighlightGenerationState {
+  media_id: string;
+  active: boolean;
+  transcript_ready: boolean;
+  highlights_count: number;
+  job: JobStatus | null;
+}
+
 export interface MediaUploadResponse {
   media: MediaItem;
   job: {

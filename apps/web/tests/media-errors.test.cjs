@@ -267,6 +267,7 @@ test("missing and malformed media responses render the not-found state", () => {
       "@/components/toast": { useToast: () => ({ notify() {} }) },
       "./DeleteMediaDialog": { DeleteMediaDialog: "DeleteMediaDialog" },
       "./TranscriptPanel": { TranscriptPanel: "TranscriptPanel" },
+      "./HighlightPanel": { HighlightPanel: "HighlightPanel" },
       "@/lib/api-client": { ApiClientError },
       "./useMediaRequest": { useMediaRequest: () => ({
         result: { status: "error", error: new ApiClientError(status, { code: "FIXTURE", message: "Missing" }) },

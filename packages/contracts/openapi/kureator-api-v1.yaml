@@ -18,6 +18,8 @@ info:
       - `GET /api/v1/media/{media_id}/transcription` (latest transcription job status & transcript)
       - `GET /api/v1/media/{media_id}/transcript` (transcript status & timestamped segments)
       - `GET /api/v1/media/{media_id}/highlights` (ranked baseline highlight candidates)
+      - `POST /api/v1/media/{media_id}/highlights/generate` (queue baseline highlight generation with processing-minute reservation)
+      - `GET /api/v1/media/{media_id}/highlights/generation` (latest highlight generation job state)
       - `POST /api/v1/clips` (queue FFmpeg 9:16 vertical clip render job)
       - `GET /api/v1/clips` (workspace-scoped paginated clips)
       - `GET /api/v1/clips/{clip_id}` (clip metadata, status, and render config)
@@ -502,6 +504,60 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PaginatedHighlightsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /api/v1/media/{media_id}/highlights/generate:
+    post:
+      tags: [Highlights]
+      summary: Queue baseline highlight generation
+      description: |
+        Implemented in M4-02. Reserves processing minutes from the workspace monthly quota
+        and queues an asynchronous `media.generate_highlights` job for a ready media asset
+        with a completed transcript. Duplicate active jobs are rejected. Failed jobs refund
+        the reserved minutes.
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceIdHeader"
+        - $ref: "#/components/parameters/MediaIdPath"
+      responses:
+        "202":
+          description: Highlight generation job queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HighlightGenerationJobAccepted"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+
+  /api/v1/media/{media_id}/highlights/generation:
+    get:
+      tags: [Highlights]
+      summary: Get highlight generation job state
+      description: |
+        Implemented in M4-02. Returns the latest `media.generate_highlights` job
+        progress/error, transcript readiness, and persisted highlight candidate count.
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceIdHeader"
+        - $ref: "#/components/parameters/MediaIdPath"
+      responses:
+        "200":
+          description: Highlight generation job state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HighlightGenerationStateResponse"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -1641,6 +1697,35 @@ components:
           items:
             $ref: "#/components/schemas/TranscriptSegmentItem"
 
+    HighlightGenerationJobAccepted:
+      type: object
+      required: [media_id, job]
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        job:
+          $ref: "#/components/schemas/JobStatus"
+
+    HighlightGenerationStateResponse:
+      type: object
+      required: [media_id, active, transcript_ready, highlights_count]
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        active:
+          type: boolean
+        transcript_ready:
+          type: boolean
+        highlights_count:
+          type: integer
+          minimum: 0
+        job:
+          anyOf:
+            - $ref: "#/components/schemas/JobStatus"
+            - type: "null"
+
     HighlightCandidate:
       type: object
       required:
@@ -1665,6 +1750,9 @@ components:
           format: uuid
         media_id:
           type: string
+          format: uuid
+        transcript_id:
+          type: [string, "null"]
           format: uuid
         start_seconds:
           type: number

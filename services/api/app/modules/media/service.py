@@ -29,6 +29,7 @@ from app.modules.media.ffprobe import (
 from app.modules.media.models import Media, ProcessingJob, utc_now
 
 TRANSCRIBE_JOB_TYPE = "media.transcribe"
+HIGHLIGHT_GENERATION_JOB_TYPE = "media.generate_highlights"
 
 
 def _derive_title(raw_title: str | None, sanitized_filename: str) -> str:
@@ -302,23 +303,30 @@ def delete_workspace_media(
             message="The requested media asset was not found in this workspace.",
         )
 
-    # Release any processing-minute reservation held by active transcription jobs.
+    # Release any processing-minute reservation held by active transcription or highlight jobs.
     active_jobs = list(
         db.scalars(
             select(ProcessingJob).where(
                 ProcessingJob.media_id == media.id,
-                ProcessingJob.job_type == TRANSCRIBE_JOB_TYPE,
+                ProcessingJob.job_type.in_(
+                    (TRANSCRIBE_JOB_TYPE, HIGHLIGHT_GENERATION_JOB_TYPE)
+                ),
                 ProcessingJob.state.in_(("queued", "running")),
             )
         ).all()
     )
     for active_job in active_jobs:
+        idem_prefix = (
+            "transcription:refund"
+            if active_job.job_type == TRANSCRIBE_JOB_TYPE
+            else "highlights:refund"
+        )
         refund_workspace_quota(
             db,
             workspace_id=workspace_id,
             feature_key="processing_minutes_monthly",
             amount=estimate_processing_minutes(media.duration_seconds),
-            idempotency_key=f"transcription:refund:{active_job.id}",
+            idempotency_key=f"{idem_prefix}:{active_job.id}",
             resource_type="processing_job",
             resource_id=str(active_job.id),
             metadata={"reason": "media_deleted"},

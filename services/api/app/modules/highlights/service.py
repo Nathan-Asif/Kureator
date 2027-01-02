@@ -10,6 +10,7 @@ from app.modules.billing.service import reserve_workspace_quota
 from app.modules.highlights.models import HighlightCandidate, Transcript
 from app.modules.media.models import ProcessingJob, utc_now
 from app.modules.media.service import (
+    HIGHLIGHT_GENERATION_JOB_TYPE,
     TRANSCRIBE_JOB_TYPE,
     estimate_processing_minutes,
     get_workspace_media,
@@ -166,6 +167,128 @@ def get_workspace_transcript(
             message="No transcript was found for this media asset.",
         )
     return transcript
+
+
+def enqueue_highlight_generation_job(
+    db: Session,
+    workspace_id: UUID,
+    media_id: UUID,
+) -> ProcessingJob:
+    """Validate media and transcript, reserve processing minutes, and queue highlight generation."""
+    media = get_workspace_media(db=db, workspace_id=workspace_id, media_id=media_id)
+
+    if media.status != "ready":
+        raise ApiError(
+            status_code=422,
+            code="MEDIA_NOT_READY",
+            message=(
+                "Media asset must be in 'ready' status before highlight generation "
+                f"(current: '{media.status}')."
+            ),
+        )
+
+    transcript = db.scalar(
+        select(Transcript).where(
+            Transcript.media_id == media.id,
+            Transcript.workspace_id == workspace_id,
+        )
+    )
+    if transcript is None or transcript.status != "ready":
+        raise ApiError(
+            status_code=422,
+            code="TRANSCRIPT_NOT_READY",
+            message="A completed transcript is required before generating highlights.",
+        )
+
+    existing_job = db.scalar(
+        select(ProcessingJob).where(
+            ProcessingJob.media_id == media.id,
+            ProcessingJob.job_type == HIGHLIGHT_GENERATION_JOB_TYPE,
+            ProcessingJob.state.in_(ACTIVE_JOB_STATES),
+        )
+    )
+    if existing_job is not None:
+        raise ApiError(
+            status_code=409,
+            code="JOB_ALREADY_ACTIVE",
+            message="A highlight generation job is already queued or running for this media asset.",
+            details={"job_id": str(existing_job.id), "state": existing_job.state},
+        )
+
+    now = utc_now()
+    job_id = uuid4()
+    job = ProcessingJob(
+        id=job_id,
+        media_id=media.id,
+        workspace_id=workspace_id,
+        job_type=HIGHLIGHT_GENERATION_JOB_TYPE,
+        state="queued",
+        progress=0,
+        created_at=now,
+    )
+    db.add(job)
+    try:
+        db.flush()
+        reserve_workspace_quota(
+            db,
+            workspace_id=workspace_id,
+            feature_key=PROCESSING_MINUTES_FEATURE,
+            amount=estimate_processing_minutes(media.duration_seconds),
+            idempotency_key=f"highlights:reserve:{job_id}",
+            resource_type="processing_job",
+            resource_id=str(job_id),
+            metadata={"media_id": str(media.id)},
+        )
+        db.commit()
+    except ApiError:
+        db.rollback()
+        raise
+    except IntegrityError as exc:
+        db.rollback()
+        raise ApiError(
+            status_code=409,
+            code="JOB_ALREADY_ACTIVE",
+            message="A highlight generation job is already queued or running for this media asset.",
+        ) from exc
+
+    db.refresh(job)
+    return job
+
+
+def get_workspace_highlight_state(
+    db: Session,
+    workspace_id: UUID,
+    media_id: UUID,
+) -> tuple[ProcessingJob | None, bool, int]:
+    """Return the latest highlight job, transcript readiness, and candidate count."""
+    get_workspace_media(db=db, workspace_id=workspace_id, media_id=media_id)
+
+    job = db.scalar(
+        select(ProcessingJob)
+        .where(
+            ProcessingJob.media_id == media_id,
+            ProcessingJob.workspace_id == workspace_id,
+            ProcessingJob.job_type == HIGHLIGHT_GENERATION_JOB_TYPE,
+        )
+        .order_by(ProcessingJob.created_at.desc())
+        .limit(1)
+    )
+    transcript = db.scalar(
+        select(Transcript).where(
+            Transcript.media_id == media_id,
+            Transcript.workspace_id == workspace_id,
+        )
+    )
+    transcript_ready = transcript is not None and transcript.status == "ready"
+    highlights_count = db.scalar(
+        select(func.count())
+        .select_from(HighlightCandidate)
+        .where(
+            HighlightCandidate.media_id == media_id,
+            HighlightCandidate.workspace_id == workspace_id,
+        )
+    ) or 0
+    return job, transcript_ready, int(highlights_count)
 
 
 def list_workspace_highlights(

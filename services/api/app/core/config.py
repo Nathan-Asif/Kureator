@@ -57,16 +57,22 @@ class Settings(BaseSettings):
     # Native background worker settings (M2-01)
     worker_poll_interval_seconds: float = 2.0
 
-    # Baseline highlight ranking settings (M2-01)
+    # Baseline highlight generation and ranking settings (M2-01, M4-02)
     highlight_window_seconds: float = 30.0
     highlight_stride_seconds: float = 10.0
-    highlight_min_duration_seconds: float = 8.0
+    highlight_min_duration_seconds: float = 15.0
+    highlight_max_duration_seconds: float = 60.0
+    highlight_pause_threshold_seconds: float = 2.0
     highlight_max_overlap_ratio: float = 0.4
     highlight_max_candidates: int = 10
-    highlight_weight_speech_density: float = 0.30
-    highlight_weight_keyword_signals: float = 0.25
-    highlight_weight_question_hook: float = 0.25
-    highlight_weight_sentence_completeness: float = 0.20
+    highlight_weight_speech_density: float = 0.24
+    highlight_weight_keyword_signals: float = 0.14
+    highlight_weight_question_hook: float = 0.10
+    highlight_weight_sentence_completeness: float = 0.14
+    highlight_weight_opening_hook: float = 0.16
+    highlight_weight_qa_pattern: float = 0.10
+    highlight_weight_duration_fit: float = 0.12
+    highlight_weight_repetition_filler: float = 0.18
 
     # Temporary development-only identity (disabled by default; never valid outside development)
     allow_dev_identity: bool = False

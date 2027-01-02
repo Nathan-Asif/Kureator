@@ -11,6 +11,10 @@ from app.core.config import get_settings  # noqa: E402
 from app.core.database import get_session_factory  # noqa: E402
 from app.core.storage import LocalFilesystemStorage  # noqa: E402
 from worker.pipelines.transcribe import WhisperModelManager  # noqa: E402
+from worker.tasks.generate_highlights import (  # noqa: E402
+    HIGHLIGHT_JOB_TYPE,
+    process_generate_highlights_job,
+)
 from worker.tasks.render_clip import (  # noqa: E402
     CLIP_RENDER_JOB_TYPE,
     process_clip_render_job,
@@ -28,6 +32,7 @@ from worker.tasks.transcribe_media import (  # noqa: E402
 logger = logging.getLogger("kureator.worker")
 SUPPORTED_WORKER_JOB_TYPES = (
     TRANSCRIBE_ONLY_JOB_TYPE,
+    HIGHLIGHT_JOB_TYPE,
     TRANSCRIBE_HIGHLIGHT_JOB_TYPE,
     CLIP_RENDER_JOB_TYPE,
 )
@@ -60,6 +65,12 @@ def run_once(model_manager: WhisperModelManager | None = None) -> bool:
                 storage=storage,
                 settings=settings,
                 model_manager=manager,
+            )
+        elif job.job_type == HIGHLIGHT_JOB_TYPE:
+            process_generate_highlights_job(
+                db=db,
+                job=job,
+                settings=settings,
             )
         else:
             process_transcribe_and_highlight_job(

@@ -1,10 +1,12 @@
 import { apiRequest, uploadMultipart } from "@/lib/api-client";
 import type {
+  HighlightGenerationState,
   JobStatus,
   MediaItem,
   MediaPage,
   MediaUploadRequest,
   MediaUploadResponse,
+  PaginatedHighlightsResponse,
   TranscriptionState,
   TranscriptItem,
 } from "./types";
@@ -34,6 +36,27 @@ export function startTranscription(mediaId: string, force = false) {
 export function getTranscript(mediaId: string, signal?: AbortSignal) {
   return apiRequest<TranscriptItem>(
     `/media/${encodeURIComponent(mediaId)}/transcript`,
+    { signal, cache: "no-store" },
+  );
+}
+
+export function getHighlightGeneration(mediaId: string, signal?: AbortSignal) {
+  return apiRequest<HighlightGenerationState>(
+    `/media/${encodeURIComponent(mediaId)}/highlights/generation`,
+    { signal, cache: "no-store" },
+  );
+}
+
+export function startHighlightGeneration(mediaId: string) {
+  return apiRequest<{ media_id: string; job: JobStatus }>(
+    `/media/${encodeURIComponent(mediaId)}/highlights/generate`,
+    { method: "POST" },
+  );
+}
+
+export function listHighlights(mediaId: string, signal?: AbortSignal) {
+  return apiRequest<PaginatedHighlightsResponse>(
+    `/media/${encodeURIComponent(mediaId)}/highlights?page=1&page_size=50`,
     { signal, cache: "no-store" },
   );
 }

@@ -112,6 +112,7 @@ function createHarness(file, exportName, props, imports = {}) {
     "./MediaUpload": { MediaUpload: "MediaUpload" },
     "./DeleteMediaDialog": { DeleteMediaDialog: "DeleteMediaDialog" },
     "./TranscriptPanel": { TranscriptPanel: "TranscriptPanel" },
+    "./HighlightPanel": { HighlightPanel: "HighlightPanel" },
     ...imports,
   });
   const Component = mod[exportName];

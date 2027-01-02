@@ -129,6 +129,7 @@ class HighlightCandidate(Base):
         ),
         Index("ix_highlight_candidates_media_rank", "media_id", "rank"),
         Index("ix_highlight_candidates_workspace_media", "workspace_id", "media_id"),
+        Index("ix_highlight_candidates_transcript_id", "transcript_id"),
     )
 
     id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -136,6 +137,11 @@ class HighlightCandidate(Base):
         PG_UUID(as_uuid=True),
         ForeignKey("media.id", ondelete="CASCADE"),
         nullable=False,
+    )
+    transcript_id: Mapped[UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("transcripts.id", ondelete="SET NULL"),
+        nullable=True,
     )
     workspace_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
     start_seconds: Mapped[float] = mapped_column(Float, nullable=False)
