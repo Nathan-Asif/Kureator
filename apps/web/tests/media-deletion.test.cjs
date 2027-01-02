@@ -106,10 +106,12 @@ function createHarness(file, exportName, props, imports = {}) {
       formatDuration: (v) => `${v}s`,
       formatResolution: (w, h) => `${w}x${h}`,
       formatSize: (b) => `${b} B`,
+      formatTimestamp: (s) => `${s}s`,
       statusLabel: (s) => s,
     },
     "./MediaUpload": { MediaUpload: "MediaUpload" },
     "./DeleteMediaDialog": { DeleteMediaDialog: "DeleteMediaDialog" },
+    "./TranscriptPanel": { TranscriptPanel: "TranscriptPanel" },
     ...imports,
   });
   const Component = mod[exportName];

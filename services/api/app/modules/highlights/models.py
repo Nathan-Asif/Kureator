@@ -47,6 +47,9 @@ class Transcript(Base):
     language: Mapped[str | None] = mapped_column(String(32), nullable=True)
     full_text: Mapped[str] = mapped_column(Text, nullable=False, default="")
     model_size: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    provider: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    processing_duration_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    completed_at: Mapped[DateTime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="pending")
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[DateTime] = mapped_column(

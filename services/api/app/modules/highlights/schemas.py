@@ -42,11 +42,21 @@ class TranscriptResponse(BaseModel):
     language: str | None = None
     full_text: str
     model_size: str | None = None
+    provider: str | None = None
+    processing_duration_ms: int | None = None
     status: TranscriptStatus
     error_message: str | None = None
     created_at: datetime
     updated_at: datetime
+    completed_at: datetime | None = None
     segments: list[TranscriptSegmentItem] = Field(default_factory=list)
+
+
+class TranscriptionStateResponse(BaseModel):
+    media_id: UUID
+    active: bool
+    job: JobStatus | None = None
+    transcript: TranscriptResponse | None = None
 
 
 class HighlightCandidateItem(BaseModel):

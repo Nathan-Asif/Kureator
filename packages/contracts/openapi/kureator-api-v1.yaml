@@ -14,7 +14,8 @@ info:
       - `GET /api/v1/media` (workspace-scoped paginated list)
       - `GET /api/v1/media/{media_id}`
       - `GET /api/v1/jobs/{job_id}`
-      - `POST /api/v1/media/{media_id}/transcribe` (queue Faster-Whisper + baseline highlight job)
+      - `POST /api/v1/media/{media_id}/transcribe` (queue Faster-Whisper transcription job with processing-minute reservation)
+      - `GET /api/v1/media/{media_id}/transcription` (latest transcription job status & transcript)
       - `GET /api/v1/media/{media_id}/transcript` (transcript status & timestamped segments)
       - `GET /api/v1/media/{media_id}/highlights` (ranked baseline highlight candidates)
       - `POST /api/v1/clips` (queue FFmpeg 9:16 vertical clip render job)
@@ -400,12 +401,13 @@ paths:
 
   /api/v1/media/{media_id}/transcribe:
     post:
-      tags: [Highlights]
-      summary: Queue transcription and baseline highlight analysis
+      tags: [Transcription]
+      summary: Queue video transcription
       description: |
-        Implemented in M2-01 (development-only until authentication is added).
-        Queues an asynchronous `media.transcribe_and_highlight` job in PostgreSQL for
-        Faster-Whisper transcription and deterministic baseline highlight ranking.
+        Implemented in M4-01. Reserves processing minutes from the workspace monthly quota
+        and queues an asynchronous `media.transcribe` job in PostgreSQL for local
+        Faster-Whisper transcription. Duplicate active jobs and ready transcripts are
+        rejected unless `force=true`. Failed jobs refund the reserved minutes.
       parameters:
         - $ref: "#/components/parameters/WorkspaceIdHeader"
         - $ref: "#/components/parameters/MediaIdPath"
@@ -433,9 +435,33 @@ paths:
         "422":
           $ref: "#/components/responses/ValidationError"
 
+  /api/v1/media/{media_id}/transcription:
+    get:
+      tags: [Transcription]
+      summary: Get transcription job status and transcript state
+      description: |
+        Implemented in M4-01. Returns the latest `media.transcribe` job progress/error and the
+        current transcript with ordered timestamped segments, if one exists.
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceIdHeader"
+        - $ref: "#/components/parameters/MediaIdPath"
+      responses:
+        "200":
+          description: Transcription job and transcript state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TranscriptionStateResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
   /api/v1/media/{media_id}/transcript:
     get:
-      tags: [Highlights]
+      tags: [Transcription]
       summary: Get media transcript and timestamped segments
       description: |
         Implemented in M2-01 (development-only until authentication is added).
@@ -1547,6 +1573,24 @@ components:
         text:
           type: string
 
+    TranscriptionStateResponse:
+      type: object
+      required: [media_id, active]
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        active:
+          type: boolean
+        job:
+          anyOf:
+            - $ref: "#/components/schemas/JobStatus"
+            - type: "null"
+        transcript:
+          anyOf:
+            - $ref: "#/components/schemas/TranscriptResponse"
+            - type: "null"
+
     TranscriptResponse:
       type: object
       required:
@@ -1574,6 +1618,14 @@ components:
           type: string
         model_size:
           type: [string, "null"]
+        provider:
+          type: [string, "null"]
+        processing_duration_ms:
+          type: [integer, "null"]
+          minimum: 0
+        completed_at:
+          type: [string, "null"]
+          format: date-time
         status:
           $ref: "#/components/schemas/TranscriptStatus"
         error_message:

@@ -18,6 +18,7 @@ from app.modules.billing.service import (
     get_workspace_storage_used_bytes,
     lock_workspace_subscription_for_update,
     record_media_storage_delta,
+    refund_workspace_quota,
     resolve_workspace_entitlements,
 )
 from app.modules.media.ffprobe import (
@@ -26,6 +27,8 @@ from app.modules.media.ffprobe import (
     probe_video,
 )
 from app.modules.media.models import Media, ProcessingJob, utc_now
+
+TRANSCRIBE_JOB_TYPE = "media.transcribe"
 
 
 def _derive_title(raw_title: str | None, sanitized_filename: str) -> str:
@@ -243,6 +246,13 @@ def list_workspace_media(
     return items, total_items, total_pages
 
 
+def estimate_processing_minutes(duration_seconds: float | None) -> int:
+    """Return whole processing minutes to reserve for a media asset (minimum 1)."""
+    if duration_seconds is None or duration_seconds <= 0:
+        return 1
+    return max(1, math.ceil(float(duration_seconds) / 60.0))
+
+
 def get_workspace_media(db: Session, workspace_id: UUID, media_id: UUID) -> Media:
     """Return a single workspace-scoped media record or raise 404."""
     media = db.scalar(
@@ -291,6 +301,31 @@ def delete_workspace_media(
             code="RESOURCE_NOT_FOUND",
             message="The requested media asset was not found in this workspace.",
         )
+
+    # Release any processing-minute reservation held by active transcription jobs.
+    active_jobs = list(
+        db.scalars(
+            select(ProcessingJob).where(
+                ProcessingJob.media_id == media.id,
+                ProcessingJob.job_type == TRANSCRIBE_JOB_TYPE,
+                ProcessingJob.state.in_(("queued", "running")),
+            )
+        ).all()
+    )
+    for active_job in active_jobs:
+        refund_workspace_quota(
+            db,
+            workspace_id=workspace_id,
+            feature_key="processing_minutes_monthly",
+            amount=estimate_processing_minutes(media.duration_seconds),
+            idempotency_key=f"transcription:refund:{active_job.id}",
+            resource_type="processing_job",
+            resource_id=str(active_job.id),
+            metadata={"reason": "media_deleted"},
+        )
+        active_job.state = "cancelled"
+        active_job.error_message = "Media asset was deleted."
+        active_job.completed_at = utc_now()
 
     storage_key = media.storage_key
     file_size_bytes = int(media.file_size_bytes or 0)

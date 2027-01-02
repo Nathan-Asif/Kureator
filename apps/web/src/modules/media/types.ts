@@ -36,6 +36,56 @@ export interface MediaUploadRequest {
   title?: string;
 }
 
+export type JobState = "queued" | "running" | "succeeded" | "failed" | "cancelled";
+
+export interface JobStatus {
+  id: string;
+  media_id: string;
+  workspace_id: string;
+  job_type: string;
+  state: JobState;
+  progress: number;
+  error_message?: string | null;
+  created_at: string;
+  started_at?: string | null;
+  completed_at?: string | null;
+}
+
+export type TranscriptStatus = "pending" | "processing" | "ready" | "failed";
+
+export interface TranscriptSegmentItem {
+  id: string;
+  transcript_id: string;
+  sequence_number: number;
+  start_seconds: number;
+  end_seconds: number;
+  text: string;
+}
+
+export interface TranscriptItem {
+  id: string;
+  media_id: string;
+  workspace_id: string;
+  language?: string | null;
+  full_text: string;
+  model_size?: string | null;
+  provider?: string | null;
+  processing_duration_ms?: number | null;
+  status: TranscriptStatus;
+  error_message?: string | null;
+  created_at: string;
+  updated_at: string;
+  completed_at?: string | null;
+  segments: TranscriptSegmentItem[];
+}
+
+export interface TranscriptionState {
+  media_id: string;
+  active: boolean;
+  job: JobStatus | null;
+  transcript: TranscriptItem | null;
+}
+
 export interface MediaUploadResponse {
   media: MediaItem;
   job: {

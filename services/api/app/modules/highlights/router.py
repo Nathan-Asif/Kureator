@@ -10,10 +10,13 @@ from app.modules.highlights.schemas import (
     PaginatedHighlightsResponse,
     TranscribeJobAccepted,
     TranscribeRequest,
+    TranscriptionStateResponse,
     TranscriptResponse,
 )
 from app.modules.highlights.service import (
+    ACTIVE_JOB_STATES,
     enqueue_transcription_job,
+    get_workspace_transcription_state,
     get_workspace_transcript,
     list_workspace_highlights,
 )
@@ -24,13 +27,13 @@ router = APIRouter()
 
 @router.post(
     "/media/{media_id}/transcribe",
-    tags=["Highlights"],
     status_code=status.HTTP_202_ACCEPTED,
     response_model=TranscribeJobAccepted,
-    summary="Queue transcription and baseline highlight analysis",
+    tags=["Transcription"],
+    summary="Queue video transcription",
     description=(
-        "Queues an asynchronous Faster-Whisper transcription and baseline highlight ranking "
-        "job for an uploaded ready media asset. Prevents duplicate active jobs."
+        "Reserves processing minutes and queues an asynchronous Faster-Whisper transcription "
+        "job for a ready media asset. Prevents duplicate active jobs."
     ),
 )
 def trigger_transcription(
@@ -54,7 +57,7 @@ def trigger_transcription(
 
 @router.get(
     "/media/{media_id}/transcript",
-    tags=["Highlights"],
+    tags=["Transcription"],
     response_model=TranscriptResponse,
     summary="Get media transcript and timestamped segments",
     description="Returns transcription status, detected language, full text, and ordered segments.",
@@ -70,6 +73,34 @@ def get_transcript(
         media_id=media_id,
     )
     return TranscriptResponse.model_validate(transcript)
+
+
+@router.get(
+    "/media/{media_id}/transcription",
+    tags=["Transcription"],
+    response_model=TranscriptionStateResponse,
+    summary="Get transcription job status and transcript state",
+    description=(
+        "Returns the latest transcription job progress/error and the current transcript "
+        "with ordered segments, if one exists."
+    ),
+)
+def get_transcription_state(
+    media_id: UUID,
+    identity: AuthContext = Depends(require_auth_context),
+    db: Session = Depends(get_db),
+) -> TranscriptionStateResponse:
+    job, transcript = get_workspace_transcription_state(
+        db=db,
+        workspace_id=identity.workspace_id,
+        media_id=media_id,
+    )
+    return TranscriptionStateResponse(
+        media_id=media_id,
+        active=job is not None and job.state in ACTIVE_JOB_STATES,
+        job=JobStatus.model_validate(job) if job is not None else None,
+        transcript=TranscriptResponse.model_validate(transcript) if transcript is not None else None,
+    )
 
 
 @router.get(

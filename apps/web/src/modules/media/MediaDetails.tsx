@@ -7,6 +7,7 @@ import { Badge, ButtonLink, Card, EmptyState, LoadingState } from "@/components/
 import { ApiClientError } from "@/lib/api-client";
 import { deleteMedia, getMedia } from "./api";
 import { DeleteMediaDialog } from "./DeleteMediaDialog";
+import { TranscriptPanel } from "./TranscriptPanel";
 import { formatDate, formatDuration, formatResolution, formatSize, statusLabel } from "./format";
 import { useMediaRequest } from "./useMediaRequest";
 
@@ -127,6 +128,7 @@ export function MediaDetails({ mediaId }: { mediaId: string }) {
           ))}
         </dl>
       </Card>
+      <TranscriptPanel mediaId={mediaId} mediaStatus={media.status} />
       <DeleteMediaDialog
         open={confirmOpen}
         count={1}

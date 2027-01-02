@@ -1,6 +1,10 @@
+import logging
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Protocol
+
+logger = logging.getLogger(__name__)
 
 
 class TranscriptionError(Exception):
@@ -113,6 +117,103 @@ class WhisperModelManager:
 
         self._cached_key = key
         return self._model
+
+
+class TranscriptionProvider(Protocol):
+    """Provider interface for local speech-to-text transcription."""
+
+    name: str
+
+    def transcribe(
+        self,
+        file_path: Path,
+        *,
+        model_size: str,
+        device: str,
+        compute_type: str,
+        language: str | None,
+        beam_size: int,
+        vad_filter: bool,
+        has_audio_stream: bool | None,
+    ) -> TranscriptionResult:
+        """Return a validated transcription result for the given local media file."""
+        ...
+
+
+class FasterWhisperProvider:
+    """Local Faster-Whisper transcription provider (no paid external services)."""
+
+    name = "faster-whisper"
+
+    def __init__(self, model_manager: WhisperModelManager) -> None:
+        self._model_manager = model_manager
+
+    def transcribe(
+        self,
+        file_path: Path,
+        *,
+        model_size: str,
+        device: str,
+        compute_type: str,
+        language: str | None,
+        beam_size: int,
+        vad_filter: bool,
+        has_audio_stream: bool | None,
+    ) -> TranscriptionResult:
+        return transcribe_media_file(
+            file_path=file_path,
+            model_manager=self._model_manager,
+            model_size=model_size,
+            device=device,
+            compute_type=compute_type,
+            language=language,
+            beam_size=beam_size,
+            vad_filter=vad_filter,
+            has_audio_stream=has_audio_stream,
+        )
+
+
+def extract_audio_track(
+    file_path: Path,
+    output_path: Path,
+    ffmpeg_bin: str = "ffmpeg",
+    timeout_seconds: int = 120,
+) -> Path:
+    """Extract a 16 kHz mono WAV audio track with host FFmpeg for transcription."""
+    if not file_path.exists() or not file_path.is_file():
+        raise MissingAudioError(f"Media file does not exist on disk: {file_path}")
+
+    command = [
+        ffmpeg_bin,
+        "-y",
+        "-loglevel",
+        "error",
+        "-i",
+        str(file_path),
+        "-vn",
+        "-ac",
+        "1",
+        "-ar",
+        "16000",
+        "-c:a",
+        "pcm_s16le",
+        str(output_path),
+    ]
+    try:
+        completed = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            timeout=timeout_seconds,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise MissingAudioError(f"FFmpeg audio extraction failed: {exc}") from exc
+
+    if completed.returncode != 0 or not output_path.exists():
+        stderr = (completed.stderr or "").strip()[:500]
+        raise MissingAudioError(f"FFmpeg audio extraction failed: {stderr or 'unknown error'}")
+    return output_path
 
 
 def transcribe_media_file(

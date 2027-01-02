@@ -1,5 +1,13 @@
 import { apiRequest, uploadMultipart } from "@/lib/api-client";
-import type { MediaItem, MediaPage, MediaUploadRequest, MediaUploadResponse } from "./types";
+import type {
+  JobStatus,
+  MediaItem,
+  MediaPage,
+  MediaUploadRequest,
+  MediaUploadResponse,
+  TranscriptionState,
+  TranscriptItem,
+} from "./types";
 
 export function listMedia(page: number, signal: AbortSignal) {
   return apiRequest<MediaPage>(`/media?page=${page}&page_size=20`, { signal, cache: "no-store" });
@@ -7,6 +15,27 @@ export function listMedia(page: number, signal: AbortSignal) {
 
 export function getMedia(id: string, signal: AbortSignal) {
   return apiRequest<MediaItem>(`/media/${encodeURIComponent(id)}`, { signal, cache: "no-store" });
+}
+
+export function getTranscription(mediaId: string, signal?: AbortSignal) {
+  return apiRequest<TranscriptionState>(
+    `/media/${encodeURIComponent(mediaId)}/transcription`,
+    { signal, cache: "no-store" },
+  );
+}
+
+export function startTranscription(mediaId: string, force = false) {
+  return apiRequest<{ media_id: string; job: JobStatus }>(
+    `/media/${encodeURIComponent(mediaId)}/transcribe`,
+    { method: "POST", body: JSON.stringify({ force }) },
+  );
+}
+
+export function getTranscript(mediaId: string, signal?: AbortSignal) {
+  return apiRequest<TranscriptItem>(
+    `/media/${encodeURIComponent(mediaId)}/transcript`,
+    { signal, cache: "no-store" },
+  );
 }
 
 export function deleteMedia(id: string): Promise<void> {

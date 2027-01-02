@@ -20,9 +20,17 @@ from worker.tasks.transcribe_and_highlight import (  # noqa: E402
     claim_next_job,
     process_transcribe_and_highlight_job,
 )
+from worker.tasks.transcribe_media import (  # noqa: E402
+    TRANSCRIBE_ONLY_JOB_TYPE,
+    process_transcribe_job,
+)
 
 logger = logging.getLogger("kureator.worker")
-SUPPORTED_WORKER_JOB_TYPES = (TRANSCRIBE_HIGHLIGHT_JOB_TYPE, CLIP_RENDER_JOB_TYPE)
+SUPPORTED_WORKER_JOB_TYPES = (
+    TRANSCRIBE_ONLY_JOB_TYPE,
+    TRANSCRIBE_HIGHLIGHT_JOB_TYPE,
+    CLIP_RENDER_JOB_TYPE,
+)
 
 
 def run_once(model_manager: WhisperModelManager | None = None) -> bool:
@@ -44,6 +52,14 @@ def run_once(model_manager: WhisperModelManager | None = None) -> bool:
                 job=job,
                 storage=storage,
                 settings=settings,
+            )
+        elif job.job_type == TRANSCRIBE_ONLY_JOB_TYPE:
+            process_transcribe_job(
+                db=db,
+                job=job,
+                storage=storage,
+                settings=settings,
+                model_manager=manager,
             )
         else:
             process_transcribe_and_highlight_job(

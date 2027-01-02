@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import sys
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 from uuid import uuid4
 
 API_ROOT = Path(__file__).resolve().parents[1]
@@ -18,10 +18,12 @@ from app.modules.highlights.schemas import (
 )
 from app.modules.highlights.service import (
     enqueue_transcription_job,
+    get_workspace_transcription_state,
     get_workspace_transcript,
     list_workspace_highlights,
 )
 from app.modules.media.models import Media, ProcessingJob
+from app.modules.media.service import estimate_processing_minutes
 
 
 class HighlightsApiTests(unittest.TestCase):
@@ -46,44 +48,135 @@ class HighlightsApiTests(unittest.TestCase):
             status="ready",
         )
 
-    def test_duplicate_active_job_is_rejected(self) -> None:
+    def test_duplicate_active_job_is_rejected_without_charging_quota(self) -> None:
         media = self._ready_media()
         active_job = ProcessingJob(
             id=uuid4(),
             media_id=self.media_id,
             workspace_id=self.workspace_id,
-            job_type="media.transcribe_and_highlight",
+            job_type="media.transcribe",
             state="queued",
             progress=0,
         )
         db = MagicMock()
         db.scalar.side_effect = [media, active_job]
 
+        with patch("app.modules.highlights.service.reserve_workspace_quota") as reserve:
+            with self.assertRaises(ApiError) as ctx:
+                enqueue_transcription_job(
+                    db=db,
+                    workspace_id=self.workspace_id,
+                    media_id=self.media_id,
+                )
+        self.assertEqual(ctx.exception.status_code, 409)
+        self.assertEqual(ctx.exception.code, "JOB_ALREADY_ACTIVE")
+        reserve.assert_not_called()
+
+    def test_enqueue_reserves_processing_minutes_and_creates_transcribe_job(self) -> None:
+        media = self._ready_media()
+        media.duration_seconds = 125.0
+        db = MagicMock()
+        db.scalar.side_effect = [media, None, None]
+
+        with patch("app.modules.highlights.service.reserve_workspace_quota") as reserve:
+            job = enqueue_transcription_job(
+                db=db,
+                workspace_id=self.workspace_id,
+                media_id=self.media_id,
+            )
+        self.assertEqual(job.job_type, "media.transcribe")
+        self.assertEqual(job.state, "queued")
+        self.assertEqual(job.progress, 0)
+        self.assertEqual(job.workspace_id, self.workspace_id)
+        db.add.assert_called_once()
+        self.assertEqual(db.commit.call_count, 1)
+        reserve.assert_called_once()
+        kwargs = reserve.call_args.kwargs
+        self.assertEqual(kwargs["feature_key"], "processing_minutes_monthly")
+        self.assertEqual(kwargs["amount"], 3)
+        self.assertEqual(kwargs["idempotency_key"], f"transcription:reserve:{job.id}")
+
+    def test_quota_exceeded_rolls_back_job_creation(self) -> None:
+        media = self._ready_media()
+        media.duration_seconds = 30.0
+        db = MagicMock()
+        db.scalar.side_effect = [media, None, None]
+        error = ApiError(status_code=402, code="QUOTA_EXCEEDED", message="quota exceeded")
+
+        with patch("app.modules.highlights.service.reserve_workspace_quota", side_effect=error):
+            with self.assertRaises(ApiError) as ctx:
+                enqueue_transcription_job(
+                    db=db,
+                    workspace_id=self.workspace_id,
+                    media_id=self.media_id,
+                )
+        self.assertEqual(ctx.exception.status_code, 402)
+        db.rollback.assert_called_once()
+        db.commit.assert_not_called()
+
+    def test_processing_minute_estimate_rounds_up_with_minimum_one(self) -> None:
+        self.assertEqual(estimate_processing_minutes(None), 1)
+        self.assertEqual(estimate_processing_minutes(0), 1)
+        self.assertEqual(estimate_processing_minutes(0.5), 1)
+        self.assertEqual(estimate_processing_minutes(60.0), 1)
+        self.assertEqual(estimate_processing_minutes(60.1), 2)
+
+    def test_deleted_or_unready_media_is_rejected_safely(self) -> None:
+        db = MagicMock()
+        db.scalar.return_value = None
         with self.assertRaises(ApiError) as ctx:
             enqueue_transcription_job(
                 db=db,
                 workspace_id=self.workspace_id,
                 media_id=self.media_id,
             )
-        self.assertEqual(ctx.exception.status_code, 409)
-        self.assertEqual(ctx.exception.code, "JOB_ALREADY_ACTIVE")
+        self.assertEqual(ctx.exception.status_code, 404)
 
-    def test_enqueue_transcription_job_succeeds_when_ready_and_no_active_job(self) -> None:
-        media = self._ready_media()
+        unready = self._ready_media()
+        unready.status = "processing"
         db = MagicMock()
-        db.scalar.side_effect = [media, None, None]
+        db.scalar.return_value = unready
+        with self.assertRaises(ApiError) as ctx2:
+            enqueue_transcription_job(
+                db=db,
+                workspace_id=self.workspace_id,
+                media_id=self.media_id,
+            )
+        self.assertEqual(ctx2.exception.status_code, 422)
+        self.assertEqual(ctx2.exception.code, "MEDIA_NOT_READY")
 
-        job = enqueue_transcription_job(
+    def test_transcription_state_returns_latest_job_and_transcript(self) -> None:
+        media = self._ready_media()
+        now = datetime.now(timezone.utc)
+        job = ProcessingJob(
+            id=uuid4(),
+            media_id=self.media_id,
+            workspace_id=self.workspace_id,
+            job_type="media.transcribe",
+            state="running",
+            progress=30,
+            created_at=now,
+        )
+        transcript = Transcript(
+            id=uuid4(),
+            media_id=self.media_id,
+            workspace_id=self.workspace_id,
+            status="processing",
+            full_text="",
+            provider="faster-whisper",
+            created_at=now,
+            updated_at=now,
+        )
+        db = MagicMock()
+        db.scalar.side_effect = [media, job, transcript]
+
+        got_job, got_transcript = get_workspace_transcription_state(
             db=db,
             workspace_id=self.workspace_id,
             media_id=self.media_id,
         )
-        self.assertEqual(job.job_type, "media.transcribe_and_highlight")
-        self.assertEqual(job.state, "queued")
-        self.assertEqual(job.progress, 0)
-        self.assertEqual(job.workspace_id, self.workspace_id)
-        db.add.assert_called_once()
-        db.commit.assert_called_once()
+        self.assertIs(got_job, job)
+        self.assertIs(got_transcript, transcript)
 
     def test_workspace_isolation_blocks_other_workspace_access(self) -> None:
         db = MagicMock()

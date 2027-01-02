@@ -1,18 +1,24 @@
 import math
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import ApiError
+from app.modules.billing.service import reserve_workspace_quota
 from app.modules.highlights.models import HighlightCandidate, Transcript
 from app.modules.media.models import ProcessingJob, utc_now
-from app.modules.media.service import get_workspace_media
+from app.modules.media.service import (
+    TRANSCRIBE_JOB_TYPE,
+    estimate_processing_minutes,
+    get_workspace_media,
+)
 
 
 TRANSCRIBE_HIGHLIGHT_JOB_TYPE = "media.transcribe_and_highlight"
 ACTIVE_JOB_STATES = ("queued", "running")
+PROCESSING_MINUTES_FEATURE = "processing_minutes_monthly"
 
 
 def enqueue_transcription_job(
@@ -21,7 +27,7 @@ def enqueue_transcription_job(
     media_id: UUID,
     force: bool = False,
 ) -> ProcessingJob:
-    """Validate media eligibility, prevent duplicate active jobs, and enqueue transcription."""
+    """Validate media, reserve processing minutes, and enqueue a transcription job."""
     media = get_workspace_media(db=db, workspace_id=workspace_id, media_id=media_id)
 
     if media.status != "ready":
@@ -41,7 +47,7 @@ def enqueue_transcription_job(
     existing_job = db.scalar(
         select(ProcessingJob).where(
             ProcessingJob.media_id == media.id,
-            ProcessingJob.job_type == TRANSCRIBE_HIGHLIGHT_JOB_TYPE,
+            ProcessingJob.job_type == TRANSCRIBE_JOB_TYPE,
             ProcessingJob.state.in_(ACTIVE_JOB_STATES),
         )
     )
@@ -49,7 +55,7 @@ def enqueue_transcription_job(
         raise ApiError(
             status_code=409,
             code="JOB_ALREADY_ACTIVE",
-            message="A transcription and highlight job is already queued or running for this media asset.",
+            message="A transcription job is already queued or running for this media asset.",
             details={"job_id": str(existing_job.id), "state": existing_job.state},
         )
 
@@ -69,27 +75,72 @@ def enqueue_transcription_job(
             )
 
     now = utc_now()
+    job_id = uuid4()
     job = ProcessingJob(
+        id=job_id,
         media_id=media.id,
         workspace_id=workspace_id,
-        job_type=TRANSCRIBE_HIGHLIGHT_JOB_TYPE,
+        job_type=TRANSCRIBE_JOB_TYPE,
         state="queued",
         progress=0,
         created_at=now,
     )
     db.add(job)
     try:
+        db.flush()
+        reserve_workspace_quota(
+            db,
+            workspace_id=workspace_id,
+            feature_key=PROCESSING_MINUTES_FEATURE,
+            amount=estimate_processing_minutes(media.duration_seconds),
+            idempotency_key=f"transcription:reserve:{job_id}",
+            resource_type="processing_job",
+            resource_id=str(job_id),
+            metadata={"media_id": str(media.id)},
+        )
         db.commit()
+    except ApiError:
+        db.rollback()
+        raise
     except IntegrityError as exc:
         db.rollback()
         raise ApiError(
             status_code=409,
             code="JOB_ALREADY_ACTIVE",
-            message="A transcription and highlight job is already queued or running for this media asset.",
+            message="A transcription job is already queued or running for this media asset.",
         ) from exc
 
     db.refresh(job)
     return job
+
+
+def get_workspace_transcription_state(
+    db: Session,
+    workspace_id: UUID,
+    media_id: UUID,
+) -> tuple[ProcessingJob | None, Transcript | None]:
+    """Return the latest transcription job and transcript for a workspace media asset."""
+    get_workspace_media(db=db, workspace_id=workspace_id, media_id=media_id)
+
+    job = db.scalar(
+        select(ProcessingJob)
+        .where(
+            ProcessingJob.media_id == media_id,
+            ProcessingJob.workspace_id == workspace_id,
+            ProcessingJob.job_type == TRANSCRIBE_JOB_TYPE,
+        )
+        .order_by(ProcessingJob.created_at.desc())
+        .limit(1)
+    )
+    transcript = db.scalar(
+        select(Transcript)
+        .options(selectinload(Transcript.segments))
+        .where(
+            Transcript.media_id == media_id,
+            Transcript.workspace_id == workspace_id,
+        )
+    )
+    return job, transcript
 
 
 def get_workspace_transcript(

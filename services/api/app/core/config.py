@@ -45,7 +45,8 @@ class Settings(BaseSettings):
     clip_caption_max_chars_per_line: int = 28
     clip_caption_max_lines: int = 2
 
-    # Faster-Whisper transcription settings (M2-01)
+    # Faster-Whisper transcription settings (M2-01, M4-01)
+    transcription_extract_audio: bool = True
     whisper_model_size: str = "base"
     whisper_device: str = "cpu"
     whisper_compute_type: str = "int8"
