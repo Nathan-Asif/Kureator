@@ -19,6 +19,7 @@ import type {
   StripeSyncResponse,
   SubscriptionStatus,
   WorkspaceBillingSummary,
+  WorkspaceUsageSummaryResponse,
 } from "./types";
 
 export function fetchAdminBillingFeatures(
@@ -135,6 +136,12 @@ export function fetchPublishedBillingPlans(): Promise<PlanItem[]> {
 
 export function fetchWorkspaceBillingSummary(): Promise<WorkspaceBillingSummary> {
   return apiRequest<WorkspaceBillingSummary>("/billing/subscription", {
+    method: "GET",
+  });
+}
+
+export function fetchWorkspaceUsageSummary(): Promise<WorkspaceUsageSummaryResponse> {
+  return apiRequest<WorkspaceUsageSummaryResponse>("/billing/usage", {
     method: "GET",
   });
 }

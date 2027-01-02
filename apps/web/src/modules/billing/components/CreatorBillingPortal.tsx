@@ -12,8 +12,10 @@ import {
   createBillingPortalSession,
   fetchPublishedBillingPlans,
   fetchWorkspaceBillingSummary,
+  fetchWorkspaceUsageSummary,
 } from "../api";
 import {
+  formatBytes,
   formatCurrencyAmount,
   formatEntitlementSummary,
   getCurrentPrice,
@@ -21,22 +23,49 @@ import {
 import type {
   BillingCurrency,
   BillingInterval,
+  EntitlementLimitSummary,
   PlanItem,
   SubscriptionStatus,
+  UsageMetricSummary,
   WorkspaceBillingSummary,
+  WorkspaceUsageSummaryResponse,
 } from "../types";
 
 const HIGHLIGHTED_FEATURES: Record<string, string> = {
-  processing_minutes_per_month: "Processing minutes / mo",
+  processing_minutes_monthly: "Processing minutes / mo",
   storage_bytes: "Cloud storage",
   max_upload_size_bytes: "Max upload size",
-  clip_exports_per_month: "Clip exports / mo",
-  kuro_credits_per_month: "Kuro AI credits / mo",
+  clip_exports_monthly: "Clip exports / mo",
+  kuro_credits_monthly: "Kuro AI credits / mo",
+  social_accounts: "Social accounts",
   export_resolution: "Export resolution",
-  remove_watermark: "Watermark removal",
+  custom_branding_watermark_removal: "Watermark removal",
   priority_processing: "Priority processing",
   team_seats: "Workspace seats",
 };
+
+function formatMetricValue(metric: UsageMetricSummary, value: number): string {
+  if (metric.unit === "bytes") {
+    return formatBytes(value);
+  }
+  return value.toLocaleString("en-US");
+}
+
+function formatLimitItemValue(item: EntitlementLimitSummary): string {
+  if (item.value_type === "boolean") {
+    return item.bool_value ? "Included" : "Not included";
+  }
+  if (item.value_type === "limit") {
+    if (item.is_unlimited) return "Unlimited";
+    if (item.limit_value === null) return "—";
+    if (item.unit === "bytes") return formatBytes(item.limit_value);
+    return item.limit_value.toLocaleString("en-US");
+  }
+  if (item.config_json && "value" in item.config_json) {
+    return String(item.config_json.value);
+  }
+  return "—";
+}
 
 function formatStatusLabel(status: SubscriptionStatus): string {
   switch (status) {
@@ -88,6 +117,7 @@ export function CreatorBillingPortal({
   const checkoutParam = searchParams.get("checkout");
 
   const [subscription, setSubscription] = useState<WorkspaceBillingSummary | null>(null);
+  const [usage, setUsage] = useState<WorkspaceUsageSummaryResponse | null>(null);
   const [plans, setPlans] = useState<PlanItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -103,11 +133,13 @@ export function CreatorBillingPortal({
     setLoading(true);
     setError(null);
     try {
-      const [subData, plansData] = await Promise.all([
+      const [subData, usageData, plansData] = await Promise.all([
         fetchWorkspaceBillingSummary(),
+        fetchWorkspaceUsageSummary(),
         fetchPublishedBillingPlans(),
       ]);
       setSubscription(subData);
+      setUsage(usageData);
       setPlans(plansData);
       setCurrency(subData.currency);
       setInterval(subData.billing_interval);
@@ -337,6 +369,138 @@ export function CreatorBillingPortal({
               </button>
             </div>
           </Card>
+
+          {usage && (
+            <Card
+              title="Usage & Limits"
+              action={
+                <span className="text-xs text-[var(--muted)]">
+                  Period resets {new Date(usage.reset_at).toLocaleDateString()}
+                </span>
+              }
+            >
+              <div className="space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
+                  <span>
+                    Usage period:{" "}
+                    <strong className="text-[var(--text)]">
+                      {new Date(usage.period_start).toLocaleDateString()}
+                    </strong>{" "}
+                    to{" "}
+                    <strong className="text-[var(--text)]">
+                      {new Date(usage.period_end).toLocaleDateString()}
+                    </strong>
+                  </span>
+                  <span>
+                    Active plan:{" "}
+                    <strong className="text-[var(--text)]">{usage.plan_name}</strong>
+                    {usage.cancel_at_period_end ? " (paid access until period end)" : ""}
+                  </span>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    usage.storage,
+                    usage.processing_minutes,
+                    usage.exports,
+                    usage.kuro_credits,
+                  ].map((metric) => {
+                    const barPct = Math.min(100, Math.max(0, metric.percent_used));
+                    const isNearLimit = barPct >= 85;
+                    const limitLabel = metric.is_unlimited
+                      ? "Unlimited"
+                      : metric.limit_value !== null
+                        ? formatMetricValue(metric, metric.limit_value)
+                        : "—";
+
+                    return (
+                      <div
+                        key={metric.feature_key}
+                        className="rounded-xl border border-[var(--control-border)] bg-[var(--background)] p-4"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <p className="text-sm font-semibold text-[var(--text)]">
+                              {metric.label}
+                            </p>
+                            <p className="text-[11px] text-[var(--muted)]">
+                              {metric.reset_period === "lifetime"
+                                ? "Lifetime total (does not reset monthly)"
+                                : "Monthly allowance"}
+                            </p>
+                          </div>
+                          <span
+                            className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${
+                              metric.is_operational
+                                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                                : "border-[var(--control-border)] text-[var(--muted)]"
+                            }`}
+                          >
+                            {metric.is_operational ? "Active" : "Not yet metered"}
+                          </span>
+                        </div>
+
+                        <div className="mt-3 flex items-baseline justify-between gap-2 text-xs">
+                          <span className="font-semibold text-[var(--text)]">
+                            {formatMetricValue(metric, metric.used_value)}
+                          </span>
+                          <span className="text-[var(--muted)]">of {limitLabel}</span>
+                        </div>
+
+                        <div
+                          role="progressbar"
+                          aria-label={metric.label}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-valuenow={Math.round(barPct)}
+                          className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--control-border)]/40"
+                        >
+                          <div
+                            className={`h-full rounded-full transition-all ${
+                              isNearLimit ? "bg-amber-500" : "bg-[var(--accent-ink)]"
+                            }`}
+                            style={{ width: `${barPct}%` }}
+                          />
+                        </div>
+
+                        {metric.status_note && (
+                          <p className="mt-2 text-[11px] text-[var(--muted)]">
+                            {metric.status_note}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="rounded-xl border border-[var(--control-border)] bg-[var(--background)] p-4">
+                  <p className="text-xs font-semibold text-[var(--text)]">
+                    Plan Entitlements &amp; Limits
+                  </p>
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    {usage.limits.map((item) => (
+                      <div
+                        key={item.feature_key}
+                        className="flex items-start justify-between gap-2 rounded-lg border border-[var(--control-border)]/60 px-3 py-2 text-xs"
+                      >
+                        <div>
+                          <p className="text-[var(--text)]">{item.label}</p>
+                          {!item.is_operational && (
+                            <p className="text-[10px] text-[var(--muted)]">
+                              {item.status_note ?? "Not yet operational"}
+                            </p>
+                          )}
+                        </div>
+                        <span className="shrink-0 font-semibold text-[var(--text)]">
+                          {formatLimitItemValue(item)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Card>
+          )}
 
           <Card
             title="Available Plans"

@@ -352,6 +352,22 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Media]
+      summary: Delete a media asset and release workspace storage
+      description: Permanently deletes a workspace-scoped media asset, its stored file, and releases its storage usage.
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      parameters:
+        - $ref: "#/components/parameters/MediaIdPath"
+      responses:
+        "204":
+          description: Media asset deleted
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
 
   /api/v1/jobs/{job_id}:
     get:
@@ -642,6 +658,23 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/WorkspaceBillingSummary"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/billing/usage:
+    get:
+      tags: [Billing]
+      summary: Get workspace usage counters, limits, and entitlement summary
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      responses:
+        "200":
+          description: Workspace usage and limits summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkspaceUsageSummaryResponse"
         "401":
           $ref: "#/components/responses/Unauthorized"
 

@@ -15,6 +15,7 @@ from app.modules.media.schemas import (
     PaginationMeta,
 )
 from app.modules.media.service import (
+    delete_workspace_media,
     get_workspace_job,
     get_workspace_media,
     ingest_uploaded_video,
@@ -114,6 +115,27 @@ def get_media(
 ) -> MediaItem:
     media = get_workspace_media(db=db, workspace_id=identity.workspace_id, media_id=media_id)
     return MediaItem.model_validate(media)
+
+
+@router.delete(
+    "/media/{media_id}",
+    tags=["Media"],
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Delete a media asset and release workspace storage",
+    description="Permanently deletes a workspace-scoped media asset, its stored file, and releases its storage usage.",
+)
+def delete_media(
+    media_id: UUID,
+    identity: AuthContext = Depends(require_auth_context),
+    db: Session = Depends(get_db),
+    storage: StorageProvider = Depends(get_storage_provider),
+) -> None:
+    delete_workspace_media(
+        db=db,
+        storage=storage,
+        workspace_id=identity.workspace_id,
+        media_id=media_id,
+    )
 
 
 @router.get(

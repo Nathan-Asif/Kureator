@@ -32,6 +32,7 @@ from app.modules.billing.schemas import (
     StripeSyncResponse,
     StripeWebhookResponse,
     WorkspaceBillingSummary,
+    WorkspaceUsageSummaryResponse,
 )
 from app.modules.billing.stripe_checkout_service import (
     create_checkout_session,
@@ -49,6 +50,7 @@ from app.modules.billing.service import (
     create_plan_price_version,
     delete_plan_entitlement,
     get_admin_plan,
+    get_workspace_usage_summary,
     list_admin_audit_logs,
     list_admin_plans,
     list_admin_subscriptions,
@@ -87,6 +89,19 @@ def get_workspace_billing_summary(
     db: Session = Depends(get_db),
 ) -> WorkspaceBillingSummary:
     return resolve_workspace_entitlements(db, workspace_id=auth.workspace_id)
+
+
+@router.get(
+    "/billing/usage",
+    tags=["Billing"],
+    response_model=WorkspaceUsageSummaryResponse,
+    summary="Get workspace usage counters, limits, and entitlement summary",
+)
+def get_workspace_usage(
+    auth: AuthContext = Depends(require_auth_context),
+    db: Session = Depends(get_db),
+) -> WorkspaceUsageSummaryResponse:
+    return get_workspace_usage_summary(db, workspace_id=auth.workspace_id)
 
 
 @router.post(

@@ -115,3 +115,29 @@ test("/admin/subscriptions replaces placeholder with AdminSubscriptionsTable", (
   assert.match(pageSource, /AdminSubscriptionsTable/);
   assert.doesNotMatch(pageSource, /Coming in a future milestone/);
 });
+
+test("creator billing usage API and Usage & Limits UI use correct registry keys", () => {
+  const src = fs.readFileSync(
+    path.join(__dirname, "../src/modules/billing/components/CreatorBillingPortal.tsx"),
+    "utf8"
+  );
+  assert.match(src, /Usage & Limits/);
+  assert.match(src, /fetchWorkspaceUsageSummary/);
+  assert.match(src, /processing_minutes_monthly/);
+  assert.match(src, /clip_exports_monthly/);
+  assert.match(src, /kuro_credits_monthly/);
+  assert.match(src, /custom_branding_watermark_removal/);
+  assert.match(src, /Not yet metered/);
+
+  const adminSrc = fs.readFileSync(
+    path.join(__dirname, "../src/modules/billing/components/AdminSubscriptionsTable.tsx"),
+    "utf8"
+  );
+  assert.match(adminSrc, /Cancels \{new Date\(sub\.current_period_end\)/);
+
+  const apiSrc = fs.readFileSync(
+    path.join(__dirname, "../src/modules/billing/api.ts"),
+    "utf8"
+  );
+  assert.match(apiSrc, /\/billing\/usage/);
+});

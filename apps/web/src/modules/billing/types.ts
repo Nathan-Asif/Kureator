@@ -289,3 +289,51 @@ export interface PaginatedAdminSubscriptionsResponse {
   items: AdminSubscriptionItem[];
   pagination: PaginationMeta;
 }
+
+export interface UsageMetricSummary {
+  feature_key: string;
+  label: string;
+  unit: string | null;
+  reset_period: QuotaResetPeriod;
+  used_value: number;
+  limit_value: number | null;
+  remaining_value: number | null;
+  is_unlimited: boolean;
+  percent_used: number;
+  is_operational: boolean;
+  status_note: string | null;
+}
+
+export interface EntitlementLimitSummary {
+  feature_key: string;
+  label: string;
+  value_type: EntitlementValueType;
+  limit_value: number | null;
+  is_unlimited: boolean;
+  bool_value: boolean | null;
+  config_json: Record<string, unknown> | null;
+  unit: string | null;
+  is_operational: boolean;
+  status_note: string | null;
+}
+
+export interface WorkspaceUsageSummaryResponse {
+  workspace_id: string;
+  subscription_id: string;
+  plan_id: string;
+  plan_code: string;
+  plan_name: string;
+  status: SubscriptionStatus;
+  billing_interval: BillingInterval;
+  currency: BillingCurrency;
+  period_start: string;
+  period_end: string;
+  reset_at: string;
+  cancel_at_period_end: boolean;
+  canceled_at: string | null;
+  storage: UsageMetricSummary;
+  processing_minutes: UsageMetricSummary;
+  exports: UsageMetricSummary;
+  kuro_credits: UsageMetricSummary;
+  limits: EntitlementLimitSummary[];
+}

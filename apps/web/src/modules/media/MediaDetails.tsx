@@ -1,15 +1,55 @@
 "use client";
 
-import { useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useRef, useState } from "react";
+import { useToast } from "@/components/toast";
 import { Badge, ButtonLink, Card, EmptyState, LoadingState } from "@/components/ui";
 import { ApiClientError } from "@/lib/api-client";
-import { getMedia } from "./api";
+import { deleteMedia, getMedia } from "./api";
+import { DeleteMediaDialog } from "./DeleteMediaDialog";
 import { formatDate, formatDuration, formatResolution, formatSize, statusLabel } from "./format";
 import { useMediaRequest } from "./useMediaRequest";
 
 export function MediaDetails({ mediaId }: { mediaId: string }) {
+  const router = useRouter();
+  const { notify } = useToast();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const deletingRef = useRef(false);
+
   const load = useCallback((signal: AbortSignal) => getMedia(mediaId, signal), [mediaId]);
   const { result, refresh } = useMediaRequest(load);
+
+  async function handleConfirmDelete() {
+    if (deletingRef.current) return;
+    deletingRef.current = true;
+    setDeleting(true);
+    setDeleteError(null);
+
+    try {
+      await deleteMedia(mediaId);
+      setConfirmOpen(false);
+      notify({
+        variant: "success",
+        title: "Media deleted",
+        message: "The recording was permanently deleted and workspace storage was released.",
+      });
+      router.push("/dashboard/library");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Could not delete this media item.";
+      setDeleteError(message);
+      setConfirmOpen(false);
+      notify({
+        variant: "error",
+        title: "Deletion failed",
+        message,
+      });
+    } finally {
+      deletingRef.current = false;
+      setDeleting(false);
+    }
+  }
 
   if (!result) return <LoadingState>Loading media details…</LoadingState>;
 
@@ -46,16 +86,37 @@ export function MediaDetails({ mediaId }: { mediaId: string }) {
     ["Video codec", media.video_codec ?? "Unavailable"],
     ["Audio codec", media.audio_codec ?? "Unavailable"],
     ["File size", formatSize(media.file_size_bytes)],
-    ["Created", <time dateTime={media.created_at}>{formatDate(media.created_at)}</time>],
-    ["Updated", <time dateTime={media.updated_at}>{formatDate(media.updated_at)}</time>],
+    ["Created", <time key="created" dateTime={media.created_at}>{formatDate(media.created_at)}</time>],
+    ["Updated", <time key="updated" dateTime={media.updated_at}>{formatDate(media.updated_at)}</time>],
   ] as const;
 
   return (
     <>
       <div className="page-heading">
         <h1 className="min-w-0 break-words">{media.title}</h1>
-        <Badge>{statusLabel(media.status)}</Badge>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge>{statusLabel(media.status)}</Badge>
+          <button
+            type="button"
+            className="button button-primary disabled:opacity-50"
+            disabled={deleting}
+            onClick={() => {
+              setDeleteError(null);
+              setConfirmOpen(true);
+            }}
+          >
+            {deleting ? "Deleting…" : "Delete Media"}
+          </button>
+        </div>
       </div>
+      {deleteError && (
+        <div
+          role="alert"
+          className="rounded-lg border border-[var(--primary)] bg-[var(--accent-surface)] px-3 py-2 text-sm text-[var(--text)]"
+        >
+          {deleteError}
+        </div>
+      )}
       <Card title="Media metadata">
         <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {metadata.map(([label, value]) => (
@@ -66,6 +127,16 @@ export function MediaDetails({ mediaId }: { mediaId: string }) {
           ))}
         </dl>
       </Card>
+      <DeleteMediaDialog
+        open={confirmOpen}
+        count={1}
+        itemTitle={media.title}
+        busy={deleting}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => {
+          if (!deletingRef.current) setConfirmOpen(false);
+        }}
+      />
     </>
   );
 }

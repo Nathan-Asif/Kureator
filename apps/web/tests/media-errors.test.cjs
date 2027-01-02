@@ -42,6 +42,7 @@ function frontend(file, name, props, imports) {
       return values[cursor++] ??= { current: initial };
     },
     useCallback: (callback) => callback,
+    useEffect: () => {},
     useId: () => "validation-fixture",
     createContext: () => ({ Provider: "Provider" }),
   };
@@ -213,6 +214,9 @@ test("FastAPI validation reaches the upload alert and a persisted probe failure 
   let requestedPage;
   const library = frontend("modules/media/MediaLibrary.tsx", "MediaLibrary", {}, {
     "@/lib/api-client": {},
+    "@/components/toast": { useToast: () => ({ notify() {} }) },
+    "@/modules/billing/api": { fetchWorkspaceUsageSummary: async () => ({ storage: null }) },
+    "./DeleteMediaDialog": { DeleteMediaDialog: "DeleteMediaDialog" },
     "./api": { listMedia(page) { requestedPage = page; } },
     "./MediaUpload": { MediaUpload: "MediaUpload" },
     "./useMediaRequest": { useMediaRequest(load) {
@@ -258,6 +262,9 @@ test("missing and malformed media responses render the not-found state", () => {
   const { ApiClientError } = transport([]).api;
   for (const status of [404, 422]) {
     const render = frontend("modules/media/MediaDetails.tsx", "MediaDetails", { mediaId: "fixture" }, {
+      "next/navigation": { useRouter: () => ({ push() {} }) },
+      "@/components/toast": { useToast: () => ({ notify() {} }) },
+      "./DeleteMediaDialog": { DeleteMediaDialog: "DeleteMediaDialog" },
       "@/lib/api-client": { ApiClientError },
       "./useMediaRequest": { useMediaRequest: () => ({
         result: { status: "error", error: new ApiClientError(status, { code: "FIXTURE", message: "Missing" }) },

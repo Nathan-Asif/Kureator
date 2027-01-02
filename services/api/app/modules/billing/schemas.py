@@ -290,3 +290,51 @@ class AdminSubscriptionItem(BaseModel):
 class PaginatedAdminSubscriptionsResponse(BaseModel):
     items: list[AdminSubscriptionItem]
     pagination: PaginationMeta
+
+
+class UsageMetricSummary(BaseModel):
+    feature_key: str
+    label: str
+    unit: str | None = None
+    reset_period: Literal["monthly", "lifetime", "none"]
+    used_value: int
+    limit_value: int | None = None
+    remaining_value: int | None = None
+    is_unlimited: bool = False
+    percent_used: float = 0.0
+    is_operational: bool = True
+    status_note: str | None = None
+
+
+class EntitlementLimitSummary(BaseModel):
+    feature_key: str
+    label: str
+    value_type: Literal["limit", "boolean", "string", "json"]
+    limit_value: int | None = None
+    is_unlimited: bool = False
+    bool_value: bool | None = None
+    config_json: dict[str, Any] | None = None
+    unit: str | None = None
+    is_operational: bool = True
+    status_note: str | None = None
+
+
+class WorkspaceUsageSummaryResponse(BaseModel):
+    workspace_id: UUID
+    subscription_id: UUID
+    plan_id: UUID
+    plan_code: str
+    plan_name: str
+    status: Literal["trialing", "active", "past_due", "canceled", "expired"]
+    billing_interval: Literal["month", "year"]
+    currency: Literal["USD", "PKR"]
+    period_start: datetime
+    period_end: datetime
+    reset_at: datetime
+    cancel_at_period_end: bool
+    canceled_at: datetime | None = None
+    storage: UsageMetricSummary
+    processing_minutes: UsageMetricSummary
+    exports: UsageMetricSummary
+    kuro_credits: UsageMetricSummary
+    limits: list[EntitlementLimitSummary]

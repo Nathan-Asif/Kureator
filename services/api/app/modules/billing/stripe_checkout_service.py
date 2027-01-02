@@ -40,6 +40,7 @@ _LIVE_SUBSCRIPTION_STATUSES = ("trialing", "active", "past_due")
 _HANDLED_WEBHOOK_EVENTS = frozenset(
     {
         "checkout.session.completed",
+        "checkout.session.expired",
         "customer.subscription.created",
         "customer.subscription.updated",
         "customer.subscription.deleted",
@@ -581,15 +582,24 @@ def _resolve_workspace_id_for_event(
     metadata: dict[str, Any] | None,
     client_reference_id: str | None = None,
 ) -> UUID | None:
+    sub_ws_id: UUID | None = None
     if stripe_sub_id:
-        ws_id = db.execute(
+        sub_ws_id = db.execute(
             select(WorkspaceSubscription.workspace_id).where(
                 WorkspaceSubscription.stripe_subscription_id == stripe_sub_id
             )
         ).scalar_one_or_none()
-        if ws_id is not None:
-            return ws_id
 
+    customer_ws_id: UUID | None = None
+    if stripe_customer_id:
+        customer_ws_id = db.execute(
+            select(WorkspaceSubscription.workspace_id)
+            .where(WorkspaceSubscription.stripe_customer_id == stripe_customer_id)
+            .order_by(WorkspaceSubscription.updated_at.desc())
+            .limit(1)
+        ).scalar_one_or_none()
+
+    meta_ws_id: UUID | None = None
     for candidate in (
         _attr(metadata, "kureator_workspace_id") if metadata else None,
         client_reference_id,
@@ -601,21 +611,20 @@ def _resolve_workspace_id_for_event(
                     select(Workspace.id).where(Workspace.id == ws_uuid)
                 ).scalar_one_or_none()
                 if exists is not None:
-                    return exists
+                    meta_ws_id = exists
+                    break
             except ValueError:
                 pass
 
-    if stripe_customer_id:
-        ws_id = db.execute(
-            select(WorkspaceSubscription.workspace_id)
-            .where(WorkspaceSubscription.stripe_customer_id == stripe_customer_id)
-            .order_by(WorkspaceSubscription.updated_at.desc())
-            .limit(1)
-        ).scalar_one_or_none()
-        if ws_id is not None:
-            return ws_id
+    # Safety guard: reject mismatched customer/workspace or subscription/workspace associations.
+    if sub_ws_id is not None and customer_ws_id is not None and sub_ws_id != customer_ws_id:
+        return None
+    if sub_ws_id is not None and meta_ws_id is not None and sub_ws_id != meta_ws_id:
+        return None
+    if customer_ws_id is not None and meta_ws_id is not None and customer_ws_id != meta_ws_id:
+        return None
 
-    return None
+    return sub_ws_id or customer_ws_id or meta_ws_id
 
 
 def _retrieve_authoritative_subscription(
@@ -656,11 +665,12 @@ def _sync_subscription_state(
     stripe_customer_str = str(stripe_customer_id) if stripe_customer_id else None
 
     plan, price = _resolve_plan_and_price_for_stripe_sub(db, stripe_sub)
-    existing_by_sub_id = db.execute(
-        select(WorkspaceSubscription).where(
-            WorkspaceSubscription.stripe_subscription_id == stripe_sub_id
-        )
-    ).scalar_one_or_none()
+    existing_sub_stmt = select(WorkspaceSubscription).where(
+        WorkspaceSubscription.stripe_subscription_id == stripe_sub_id
+    )
+    if db.bind is not None and db.bind.dialect.name != "sqlite":
+        existing_sub_stmt = existing_sub_stmt.with_for_update()
+    existing_by_sub_id = db.execute(existing_sub_stmt).scalar_one_or_none()
 
     # Stale event guard: never allow an older event timestamp to overwrite a newer record.
     if existing_by_sub_id is not None:
@@ -871,7 +881,29 @@ def process_stripe_webhook_event(
     data_object = _attr(_attr(event, "data"), "object") or {}
 
     try:
-        if event_type == "checkout.session.completed":
+        if event_type == "checkout.session.expired":
+            expired_session_id = str(_attr(data_object, "id") or "").strip() or None
+            stripe_customer_id = _attr(data_object, "customer")
+            if isinstance(stripe_customer_id, dict):
+                stripe_customer_id = stripe_customer_id.get("id")
+            stripe_customer_str = str(stripe_customer_id) if stripe_customer_id else None
+            workspace_id = _resolve_workspace_id_for_event(
+                db,
+                stripe_sub_id=None,
+                stripe_customer_id=stripe_customer_str,
+                metadata=_attr(data_object, "metadata") or {},
+                client_reference_id=_attr(data_object, "client_reference_id"),
+            )
+            if workspace_id is not None:
+                live_sub = _lock_live_subscription(db, workspace_id)
+                pending = (live_sub.metadata_json or {}).get("pending_checkout")
+                pending_sid = pending.get("session_id") if isinstance(pending, dict) else None
+                if pending_sid is None or expired_session_id is None or pending_sid == expired_session_id:
+                    _clear_pending_checkout(live_sub)
+                    live_sub.updated_at = utc_now()
+                    db.flush()
+
+        elif event_type == "checkout.session.completed":
             stripe_sub_id = _attr(data_object, "subscription")
             if isinstance(stripe_sub_id, dict):
                 stripe_sub_id = stripe_sub_id.get("id")

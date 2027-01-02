@@ -215,7 +215,12 @@ export function AdminSubscriptionsTable() {
                         </span>
                         {sub.cancel_at_period_end && (
                           <p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400">
-                            Cancels at period end
+                            Cancels {new Date(sub.current_period_end).toLocaleDateString()}
+                          </p>
+                        )}
+                        {sub.canceled_at && !sub.cancel_at_period_end && (
+                          <p className="mt-1 text-[11px] text-[var(--muted)]">
+                            Canceled {new Date(sub.canceled_at).toLocaleDateString()}
                           </p>
                         )}
                       </td>

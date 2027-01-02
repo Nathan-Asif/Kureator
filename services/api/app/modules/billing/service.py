@@ -31,13 +31,33 @@ from app.modules.billing.schemas import (
     AdminPlanPriceCreateRequest,
     AdminPlanPublicationRequest,
     AdminPlanUpdateRequest,
+    EntitlementLimitSummary,
     ResolvedEntitlementItem,
+    UsageMetricSummary,
     WorkspaceBillingSummary,
+    WorkspaceUsageSummaryResponse,
 )
 from app.modules.billing.seed import seed_billing_catalog
 
 LIFETIME_PERIOD_START = datetime(1970, 1, 1, 0, 0, 0, tzinfo=timezone.utc)
 _LIVE_SUBSCRIPTION_STATUSES = ("trialing", "active", "past_due")
+
+
+def _ensure_utc(dt: datetime) -> datetime:
+    """Normalize naive datetimes (e.g. from SQLite) to timezone-aware UTC."""
+    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
+
+
+def get_workspace_storage_used_bytes(db: Session, *, workspace_id: UUID) -> int:
+    """Return total persisted media bytes for a workspace directly from media metadata."""
+    from app.modules.media.models import Media
+
+    total = db.execute(
+        select(func.coalesce(func.sum(Media.file_size_bytes), 0)).where(
+            Media.workspace_id == workspace_id
+        )
+    ).scalar_one()
+    return int(total or 0)
 
 
 @dataclass(frozen=True)
@@ -147,8 +167,15 @@ def resolve_workspace_subscription(
     db: Session,
     *,
     workspace_id: UUID,
+    now: datetime | None = None,
 ) -> tuple[WorkspaceSubscription, Plan]:
-    """Return the workspace's live subscription and plan, provisioning Free if absent."""
+    """Return the workspace's effective live subscription and plan.
+
+    - Retains paid entitlements during cancel_at_period_end until current_period_end.
+    - Transitions canceled-at-period-end subscriptions to canceled + Free fallback once expired.
+    - Advances Free local monthly billing periods cleanly without touching lifetime storage counters.
+    """
+    effective_now = _ensure_utc(now) if now is not None else utc_now()
     sub = db.execute(
         select(WorkspaceSubscription).where(
             WorkspaceSubscription.workspace_id == workspace_id,
@@ -158,12 +185,47 @@ def resolve_workspace_subscription(
 
     if sub is None:
         sub = provision_default_workspace_subscription(db, workspace_id=workspace_id, commit=True)
+    else:
+        period_end = _ensure_utc(sub.current_period_end)
+        if sub.cancel_at_period_end and effective_now >= period_end:
+            # Confirmed period-end expiration: never silently grant paid access past period end.
+            sub.status = "canceled"
+            sub.canceled_at = sub.canceled_at or effective_now
+            sub.updated_at = effective_now
+            db.flush()
+            sub = provision_default_workspace_subscription(db, workspace_id=workspace_id, commit=True)
+        elif sub.stripe_subscription_id is None and effective_now >= period_end:
+            # Roll local Free monthly period forward so monthly counters reset naturally.
+            new_start, new_end = _default_period_bounds(effective_now, "month")
+            sub.current_period_start = new_start
+            sub.current_period_end = new_end
+            sub.updated_at = effective_now
+            db.commit()
+            db.refresh(sub)
 
     plan = db.execute(
         select(Plan)
         .options(selectinload(Plan.entitlements))
         .where(Plan.id == sub.plan_id)
     ).scalar_one()
+    return sub, plan
+
+
+def lock_workspace_subscription_for_update(
+    db: Session,
+    *,
+    workspace_id: UUID,
+) -> tuple[WorkspaceSubscription, Plan]:
+    """Acquire a workspace-scoped row lock (FOR UPDATE on PostgreSQL) to serialize concurrent quota checks."""
+    sub, plan = resolve_workspace_subscription(db, workspace_id=workspace_id)
+    if db.bind is not None and db.bind.dialect.name != "sqlite":
+        locked = db.execute(
+            select(WorkspaceSubscription)
+            .where(WorkspaceSubscription.id == sub.id)
+            .with_for_update()
+        ).scalar_one_or_none()
+        if locked is not None:
+            sub = locked
     return sub, plan
 
 
@@ -215,9 +277,10 @@ def resolve_workspace_entitlements(
         )
     ).scalars().all()
     counter_map: dict[tuple[str, datetime], int] = {
-        (c.metric_key, c.period_start.replace(tzinfo=timezone.utc) if c.period_start.tzinfo is None else c.period_start): c.used_value
+        (c.metric_key, _ensure_utc(c.period_start)): c.used_value
         for c in counters
     }
+    actual_storage_bytes = get_workspace_storage_used_bytes(db, workspace_id=workspace_id)
 
     resolved: dict[str, ResolvedEntitlementItem] = {}
     for key, definition in FEATURE_REGISTRY.items():
@@ -227,13 +290,12 @@ def resolve_workspace_entitlements(
         used_value: int | None = None
         remaining_value: int | None = None
         if value_type == "limit" and definition.reset_period in ("monthly", "lifetime"):
-            period_start, _ = _period_bounds_for_feature(definition, sub)
-            normalized_start = (
-                period_start.replace(tzinfo=timezone.utc)
-                if period_start.tzinfo is None
-                else period_start
-            )
-            used_value = counter_map.get((key, normalized_start), 0)
+            if key == "storage_bytes":
+                used_value = actual_storage_bytes
+            else:
+                period_start, _ = _period_bounds_for_feature(definition, sub)
+                normalized_start = _ensure_utc(period_start)
+                used_value = counter_map.get((key, normalized_start), 0)
             if not is_unlimited and limit_value is not None:
                 remaining_value = max(0, limit_value - used_value)
 
@@ -284,6 +346,14 @@ def require_feature_enabled(
             status_code=422,
             code="INVALID_FEATURE_CHECK",
             message=f"Feature '{feature_key}' is not a boolean entitlement.",
+        )
+
+    if definition.is_future_capability:
+        raise ApiError(
+            status_code=403,
+            code="FEATURE_NOT_AVAILABLE",
+            message=f"Feature '{definition.name}' is reserved and not yet available.",
+            details={"feature_key": feature_key},
         )
 
     sub, plan = resolve_workspace_subscription(db, workspace_id=workspace_id)
@@ -340,15 +410,18 @@ def check_workspace_quota(
             remaining_value=remaining,
         )
 
-    period_start, _ = _period_bounds_for_feature(definition, sub)
-    counter = db.execute(
-        select(WorkspaceUsageCounter).where(
-            WorkspaceUsageCounter.workspace_id == workspace_id,
-            WorkspaceUsageCounter.metric_key == feature_key,
-            WorkspaceUsageCounter.period_start == period_start,
-        )
-    ).scalar_one_or_none()
-    used_value = counter.used_value if counter is not None else 0
+    if feature_key == "storage_bytes":
+        used_value = get_workspace_storage_used_bytes(db, workspace_id=workspace_id)
+    else:
+        period_start, _ = _period_bounds_for_feature(definition, sub)
+        counter = db.execute(
+            select(WorkspaceUsageCounter).where(
+                WorkspaceUsageCounter.workspace_id == workspace_id,
+                WorkspaceUsageCounter.metric_key == feature_key,
+                WorkspaceUsageCounter.period_start == period_start,
+            )
+        ).scalar_one_or_none()
+        used_value = counter.used_value if counter is not None else 0
 
     if is_unlimited:
         return QuotaCheckResult(
@@ -663,6 +736,220 @@ def release_workspace_quota(
         is_unlimited=is_unlimited,
         idempotent_replay=False,
         ledger_event_id=ledger_event.id,
+    )
+
+
+def reserve_workspace_quota(
+    db: Session,
+    *,
+    workspace_id: UUID,
+    feature_key: str,
+    amount: int,
+    idempotency_key: str,
+    resource_type: str | None = None,
+    resource_id: str | None = None,
+    metadata: dict[str, Any] | None = None,
+) -> UsageConsumptionResult:
+    """Atomically reserve quota for an asynchronous worker operation."""
+    enriched_meta = dict(metadata or {})
+    enriched_meta.setdefault("kind", "reservation")
+    return consume_workspace_quota(
+        db,
+        workspace_id=workspace_id,
+        feature_key=feature_key,
+        amount=amount,
+        idempotency_key=idempotency_key,
+        resource_type=resource_type,
+        resource_id=resource_id,
+        metadata=enriched_meta,
+    )
+
+
+def refund_workspace_quota(
+    db: Session,
+    *,
+    workspace_id: UUID,
+    feature_key: str,
+    amount: int,
+    idempotency_key: str,
+    resource_type: str | None = None,
+    resource_id: str | None = None,
+    metadata: dict[str, Any] | None = None,
+) -> UsageConsumptionResult:
+    """Idempotently refund reserved quota when a worker operation fails."""
+    enriched_meta = dict(metadata or {})
+    enriched_meta.setdefault("kind", "refund")
+    return release_workspace_quota(
+        db,
+        workspace_id=workspace_id,
+        feature_key=feature_key,
+        amount=amount,
+        idempotency_key=idempotency_key,
+        resource_type=resource_type,
+        resource_id=resource_id,
+        metadata=enriched_meta,
+    )
+
+
+def record_media_storage_delta(
+    db: Session,
+    *,
+    workspace_id: UUID,
+    subscription_id: UUID,
+    delta_bytes: int,
+    idempotency_key: str,
+    media_id: UUID,
+    commit: bool = False,
+) -> None:
+    """Idempotently sync the lifetime storage counter and ledger after media persistence or deletion."""
+    if delta_bytes == 0:
+        return
+    existing = db.execute(
+        select(UsageLedgerEvent.id).where(
+            UsageLedgerEvent.workspace_id == workspace_id,
+            UsageLedgerEvent.idempotency_key == idempotency_key,
+        )
+    ).scalar_one_or_none()
+    if existing is not None:
+        return
+
+    counter = _get_or_create_usage_counter(
+        db,
+        workspace_id=workspace_id,
+        metric_key="storage_bytes",
+        period_start=LIFETIME_PERIOD_START,
+        period_end=None,
+    )
+    ledger_event = UsageLedgerEvent(
+        workspace_id=workspace_id,
+        subscription_id=subscription_id,
+        metric_key="storage_bytes",
+        delta=delta_bytes,
+        idempotency_key=idempotency_key,
+        resource_type="media",
+        resource_id=str(media_id),
+        metadata_json={"source": "media_lifecycle"},
+        created_at=utc_now(),
+    )
+    try:
+        with db.begin_nested():
+            db.add(ledger_event)
+            db.flush()
+    except IntegrityError:
+        return
+
+    counter.used_value = max(0, get_workspace_storage_used_bytes(db, workspace_id=workspace_id))
+    counter.updated_at = utc_now()
+    if commit:
+        db.commit()
+
+
+def _calc_percent_used(used: int, limit: int | None, is_unlimited: bool) -> float:
+    if is_unlimited or limit is None or limit <= 0:
+        return 0.0
+    return round(min(100.0, (used / limit) * 100.0), 1)
+
+
+def get_workspace_usage_summary(
+    db: Session,
+    *,
+    workspace_id: UUID,
+) -> WorkspaceUsageSummaryResponse:
+    """Return a creator-facing usage and limits summary for the workspace."""
+    billing = resolve_workspace_entitlements(db, workspace_id=workspace_id)
+    ents = billing.entitlements
+
+    def _metric(
+        key: str,
+        label: str,
+        *,
+        is_operational: bool,
+        status_note: str | None = None,
+    ) -> UsageMetricSummary:
+        ent = ents[key]
+        used = ent.used_value or 0
+        limit = ent.limit_value
+        return UsageMetricSummary(
+            feature_key=key,
+            label=label,
+            unit=ent.unit,
+            reset_period=ent.reset_period,
+            used_value=used,
+            limit_value=limit,
+            remaining_value=ent.remaining_value,
+            is_unlimited=ent.is_unlimited,
+            percent_used=_calc_percent_used(used, limit, ent.is_unlimited),
+            is_operational=is_operational,
+            status_note=status_note,
+        )
+
+    storage = _metric("storage_bytes", "Workspace storage", is_operational=True)
+    processing = _metric(
+        "processing_minutes_monthly",
+        "Processing minutes",
+        is_operational=False,
+        status_note="Quota enforced by worker metering hook once async processing billing is enabled.",
+    )
+    exports = _metric(
+        "clip_exports_monthly",
+        "Clip exports",
+        is_operational=False,
+        status_note="Quota tracking reserved; automated export metering is not yet active.",
+    )
+    kuro_credits = _metric(
+        "kuro_credits_monthly",
+        "Kuro AI credits",
+        is_operational=False,
+        status_note="Reserved allowance; Kuro AI generation is not yet active.",
+    )
+
+    limit_specs = [
+        ("max_upload_size_bytes", "Max single upload size", True, None),
+        ("export_resolution", "Max export resolution", billing.plan_code != "studio", "4K export is a reserved future entitlement." if billing.plan_code == "studio" else None),
+        ("custom_branding_watermark_removal", "Watermark removal", False, "Reserved entitlement for clip renderer."),
+        ("priority_processing", "Priority processing", False, "Reserved entitlement for worker queue priority."),
+        ("social_accounts", "Connected social accounts", False, "Social integrations are not yet operational."),
+        ("team_seats", "Workspace team seats", False, "Multi-seat invitations are not yet operational."),
+    ]
+    limits: list[EntitlementLimitSummary] = []
+    for key, label, operational, note in limit_specs:
+        if key not in ents:
+            continue
+        ent = ents[key]
+        limits.append(
+            EntitlementLimitSummary(
+                feature_key=key,
+                label=label,
+                value_type=ent.value_type,
+                limit_value=ent.limit_value,
+                is_unlimited=ent.is_unlimited,
+                bool_value=ent.bool_value,
+                config_json=ent.config_json,
+                unit=ent.unit,
+                is_operational=operational,
+                status_note=note,
+            )
+        )
+
+    return WorkspaceUsageSummaryResponse(
+        workspace_id=billing.workspace_id,
+        subscription_id=billing.subscription_id,
+        plan_id=billing.plan_id,
+        plan_code=billing.plan_code,
+        plan_name=billing.plan_name,
+        status=billing.status,
+        billing_interval=billing.billing_interval,
+        currency=billing.currency,
+        period_start=billing.current_period_start,
+        period_end=billing.current_period_end,
+        reset_at=billing.current_period_end,
+        cancel_at_period_end=billing.cancel_at_period_end,
+        canceled_at=billing.canceled_at,
+        storage=storage,
+        processing_minutes=processing,
+        exports=exports,
+        kuro_credits=kuro_credits,
+        limits=limits,
     )
 
 
