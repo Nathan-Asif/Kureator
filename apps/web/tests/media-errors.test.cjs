@@ -68,7 +68,7 @@ const fileInput = (tree) => find(tree, (node) => node.props.type === "file");
 const submitButton = (tree) => find(tree, (node) => node.props.type === "submit");
 const fieldset = (tree) => find(tree, (node) => node.type === "fieldset");
 const fileAlert = (tree) => find(tree, (node) => node.props.id === "upload-file-error");
-const uploadAlert = (tree) => find(tree, (node) => node.type === "div" && node.props.role === "alert");
+const uploadAlert = (tree) => find(tree, (node) => node.type === "p" && node.props.role === "alert" && node.props.id !== "upload-file-error") ?? find(tree, (node) => node.type === "div" && node.props.role === "alert");
 const choose = (render, ...files) => fileInput(render()).props.onChange({ currentTarget: { files } });
 const submit = (render) => find(render(), (node) => node.type === "form").props.onSubmit(event);
 
@@ -138,11 +138,11 @@ test("picker and drop surface unsupported files in the same persistent, associat
   assert.match(fileAlert(render()).props.children, /notes\.txt.*unsupported format/);
   zone.props.onDrop({ ...event, dataTransfer: { files: [] } });
   assert.match(fileAlert(render()).props.children, /No file was dropped/);
-  zone.props.onDrop({ ...event, dataTransfer: { files: [video, video] } });
-  assert.match(fileAlert(render()).props.children, /one video at a time/);
-  zone.props.onDrop({ ...event, dataTransfer: { files: [video] } });
+  zone.props.onDrop({ ...event, dataTransfer: { files: [video, { name: "second.mov", size: 64 }] } });
   assert.equal(fileAlert(render()).props.children, null);
   assert.equal(submitButton(render()).props.disabled, false);
+  const queueItems = find(render(), (node) => node.props["aria-label"] === "Upload queue").props.children;
+  assert.equal(queueItems.length, 2);
 });
 
 test("empty and oversized files are rejected, and the exact 500 MiB boundary is allowed", () => {
@@ -150,11 +150,12 @@ test("empty and oversized files are rejected, and the exact 500 MiB boundary is 
   choose(render, { ...video, size: 0 });
   assert.match(fileAlert(render()).props.children, /file is empty/);
   assert.equal(submitButton(render()).props.disabled, true);
-  choose(render, { ...video, name: "video.WEBM", size: FILE_LIMIT });
-  assert.equal(submitButton(render()).props.disabled, false);
   choose(render, { ...video, size: FILE_LIMIT + 1 });
   assert.match(fileAlert(render()).props.children, /exceeds the 500 MiB/);
   assert.equal(submitButton(render()).props.disabled, true);
+  choose(render, { ...video, name: "video.WEBM", size: FILE_LIMIT });
+  assert.equal(fileAlert(render()).props.children, null);
+  assert.equal(submitButton(render()).props.disabled, false);
 });
 
 for (const refreshed of [true, false]) {
@@ -169,7 +170,7 @@ for (const refreshed of [true, false]) {
     assert.equal(requests.length, 1);
     assert.equal(refreshes.length, 1);
     assert.match(refreshes[0], /\/auth\/refresh$/);
-    assert.match(uploadAlert(render()).props.children.props.children,
+    assert.match(uploadAlert(render()).props.children,
       refreshed ? /session was refreshed/ : /Sign in again/);
     assert.equal(notifications[0].variant, refreshed ? "info" : "warning");
     assert.equal(notifications[0].announce, false);
@@ -189,7 +190,7 @@ test("interrupted uploads leave the form usable and recover on explicit resubmis
     assert(find(render(), (node) => node.type === "LoadingState"));
     finish();
     await pending;
-    assert.match(uploadAlert(render()).props.children.props.children, /Check the Library/);
+    assert.match(uploadAlert(render()).props.children, /Check the Library/);
     assert.equal(fieldset(render()).props.disabled, false);
     assert.equal(submitButton(render()).props.disabled, false);
     assert.equal(find(render(), (node) => node.type === "LoadingState" || node.type === "progress"), undefined);
@@ -201,7 +202,7 @@ test("interrupted uploads leave the form usable and recover on explicit resubmis
   assert.equal(requests.length, 4);
   assert.equal(submitButton(render()).props.disabled, true);
   assert.equal(find(render(), (node) => node.props.role === "status").props.children, null);
-  assert.equal(find(render(), (node) => node.props.children === "Remove video"), undefined);
+  assert.ok(find(render(), (node) => node.type === "button" && node.props.children === "Remove"));
   assert.equal(notifications[0].variant, "error");
   assert.equal(notifications[0].announce, false);
   assert.equal(notifications.at(-1).variant, "success");
@@ -242,7 +243,7 @@ test("FastAPI validation reaches the upload alert and a persisted probe failure 
   let pending = submit(render);
   finish();
   await pending;
-  assert.match(uploadAlert(render()).props.children.props.children, /title: Too long/);
+  assert.match(uploadAlert(render()).props.children, /title: Too long/);
   assert.equal(submitButton(render()).props.disabled, false);
   assert.equal(refreshes, 0);
 
@@ -250,7 +251,7 @@ test("FastAPI validation reaches the upload alert and a persisted probe failure 
   transferred();
   finish();
   await pending;
-  assert.match(uploadAlert(render()).props.children.props.children, /FFprobe unavailable/);
+  assert.match(uploadAlert(render()).props.children, /FFprobe unavailable/);
   assert.equal(fieldset(render()).props.disabled, false);
   assert.equal(submitButton(render()).props.disabled, true);
   assert.equal(refreshes, 1);
@@ -386,11 +387,9 @@ test("valid picker and drop selections clear only file validation and announce r
   assert.equal(fileAlert(render()).props.children, null);
   assert.equal(dismissed.at(-1), validationKey);
   assert.equal(submitButton(render()).props.disabled, false);
-  assert.match(ready(), /replacement\.MOV\. Ready to upload/);
-  assert(find(render(), (node) => node.props.name === "success"));
-  assert(find(render(), (node) => node.props.children === "Ready to upload"));
-  assert.match(uploadAlert(render()).props.children.props.children, /Unrelated upload error/);
-  assert(find(render(), (node) => node.type === "button" && Array.isArray(node.props.children) && node.props.children.includes("Change video")));
+  assert.match(ready(), /2 videos ready to upload/);
+  assert(find(render(), (node) => node.props.role === "alert" && node.props.children === "Unrelated upload error"));
+  assert(find(render(), (node) => node.type === "button" && Array.isArray(node.props.children) && node.props.children.includes("Add videos")));
 
   function drop(file) {
     find(render(), (node) => node.props.onDrop).props.onDrop({ ...event, dataTransfer: { files: [file] } });
@@ -400,13 +399,12 @@ test("valid picker and drop selections clear only file validation and announce r
   drop({ name: "recording.webm", size: 120 });
   assert.equal(fileAlert(render()).props.children, null);
   assert.equal(dismissed.at(-1), validationKey);
-  assert.match(ready(), /recording\.webm\. Ready to upload/);
-  assert(find(render(), (node) => node.type === "p" && node.props.children?.[0] === "WEBM"));
+  assert.match(ready(), /3 videos ready to upload/);
   assert.equal(notifications.filter(({ variant }) => variant === "success").length, 0);
 
-  find(render(), (node) => node.props.children === "Remove video").props.onClick();
+  find(render(), (node) => node.type === "button" && node.props["aria-label"] === "Remove recording.webm").props.onClick();
+  assert.match(ready(), /2 videos ready to upload/);
+  find(render(), (node) => node.type === "button" && node.props.children === "Clear list").props.onClick();
   assert.equal(ready(), null);
   assert.equal(submitButton(render()).props.disabled, true);
-  assert.equal(find(render(), (node) => node.props.children === "Remove video"), undefined);
-  assert.match(uploadAlert(render()).props.children.props.children, /Unrelated upload error/);
 });
