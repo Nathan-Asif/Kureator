@@ -120,6 +120,43 @@ export interface HighlightGenerationState {
   job: JobStatus | null;
 }
 
+export type ClipStatus = "queued" | "rendering" | "ready" | "failed";
+
+export interface ClipItem {
+  id: string;
+  workspace_id: string;
+  media_id: string;
+  highlight_candidate_id?: string | null;
+  render_job_id?: string | null;
+  title: string;
+  start_seconds: number;
+  end_seconds: number;
+  storage_key?: string | null;
+  width: number;
+  height: number;
+  duration_seconds: number;
+  status: ClipStatus;
+  error_message?: string | null;
+  render_config_json: Record<string, unknown>;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PaginatedClipsResponse {
+  items: ClipItem[];
+  pagination: {
+    page: number;
+    page_size: number;
+    total_items: number;
+    total_pages: number;
+  };
+}
+
+export interface ClipExportAccepted {
+  clip: ClipItem;
+  job: JobStatus;
+}
+
 export interface MediaUploadResponse {
   media: MediaItem;
   job: {

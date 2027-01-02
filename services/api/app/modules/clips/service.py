@@ -2,7 +2,7 @@ import math
 from pathlib import Path
 import re
 from typing import Iterator
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
@@ -11,14 +11,20 @@ from sqlalchemy.orm import Session
 from app.core.config import Settings
 from app.core.errors import ApiError
 from app.core.storage import StorageProvider, StorageValidationError, sanitize_filename
+from app.modules.billing.service import (
+    lock_workspace_subscription_for_update,
+    reserve_workspace_quota,
+    resolve_workspace_entitlements,
+)
 from app.modules.clips.models import Clip
-from app.modules.clips.schemas import ClipCreateRequest
+from app.modules.clips.schemas import ClipCreateRequest, ClipExportRequest
 from app.modules.highlights.models import HighlightCandidate
 from app.modules.media.models import ProcessingJob, utc_now
-from app.modules.media.service import get_workspace_media
+from app.modules.media.service import CLIP_EXPORT_JOB_TYPE, get_workspace_media
 
 
 CLIP_RENDER_JOB_TYPE = "clip.render"
+CLIP_EXPORT_QUOTA_FEATURE = "clip_exports_monthly"
 ACTIVE_CLIP_STATUSES = ("queued", "rendering")
 _RANGE_HEADER_RE = re.compile(r"^bytes=(\d*)-(\d*)$")
 _STREAM_CHUNK_BYTES = 256 * 1024  # 256 KiB
@@ -213,6 +219,234 @@ def create_clip_render_job(
             status_code=409,
             code="CLIP_RENDER_ALREADY_ACTIVE",
             message="A render job is already queued or running for this clip.",
+        ) from exc
+
+    db.refresh(clip)
+    db.refresh(job)
+    return clip, job
+
+
+def _even_dimension(value: float) -> int:
+    rounded = int(round(value))
+    return max(2, rounded - (rounded % 2))
+
+
+def resolve_export_resolution_height(summary, max_supported_height: int) -> int:
+    """Resolve the plan's maximum export height, capped at the currently supported height."""
+    entitlement = summary.entitlements.get("export_resolution")
+    raw_value = None
+    if entitlement is not None and entitlement.config_json:
+        raw_value = entitlement.config_json.get("value")
+    parsed = 720
+    if isinstance(raw_value, int):
+        parsed = raw_value
+    elif isinstance(raw_value, str):
+        token = raw_value.strip().lower()
+        if token in ("4k", "uhd"):
+            parsed = 2160
+        elif re.fullmatch(r"\d+k", token):
+            parsed = int(token[:-1]) * 540
+        else:
+            digits = re.sub(r"[^0-9]", "", token)
+            if digits:
+                parsed = int(digits)
+    return max(144, min(parsed, max_supported_height))
+
+
+def compute_export_dimensions(
+    source_width: int | None,
+    source_height: int | None,
+    max_height: int,
+) -> tuple[int, int]:
+    """Compute output dimensions that preserve aspect ratio and never upscale."""
+    width = source_width if source_width and source_width > 0 else 1280
+    height = source_height if source_height and source_height > 0 else 720
+    if height <= max_height:
+        return _even_dimension(width), _even_dimension(height)
+    scale = max_height / height
+    return _even_dimension(width * scale), _even_dimension(max_height)
+
+
+def resolve_export_entitlements(summary, settings: Settings) -> tuple[int, bool]:
+    """Return (max_output_height, apply_kureator_watermark) for the active plan."""
+    max_height = resolve_export_resolution_height(
+        summary, settings.clip_export_max_resolution_height
+    )
+    removal = summary.entitlements.get("custom_branding_watermark_removal")
+    watermark_free = bool(removal is not None and removal.bool_value is True)
+    return max_height, not watermark_free
+
+
+def create_highlight_export_job(
+    db: Session,
+    settings: Settings,
+    workspace_id: UUID,
+    payload: ClipExportRequest,
+) -> tuple[Clip, ProcessingJob]:
+    """Validate highlight ownership and bounds, reserve an export, and queue a clip.export job."""
+    highlight = db.scalar(
+        select(HighlightCandidate).where(
+            HighlightCandidate.id == payload.highlight_candidate_id,
+            HighlightCandidate.workspace_id == workspace_id,
+        )
+    )
+    if highlight is None:
+        raise ApiError(
+            status_code=404,
+            code="RESOURCE_NOT_FOUND",
+            message="The requested highlight candidate was not found in this workspace.",
+        )
+
+    media = get_workspace_media(db=db, workspace_id=workspace_id, media_id=highlight.media_id)
+    if media.status != "ready" or media.duration_seconds is None or media.duration_seconds <= 0:
+        raise ApiError(
+            status_code=422,
+            code="MEDIA_NOT_READY",
+            message=(
+                "Media asset must be in 'ready' status with a valid duration before "
+                f"exporting clips (current: '{media.status}')."
+            ),
+        )
+
+    start_seconds = float(highlight.start_seconds)
+    end_seconds = float(highlight.end_seconds)
+    if end_seconds > media.duration_seconds and (end_seconds - media.duration_seconds) <= 0.1:
+        end_seconds = float(media.duration_seconds)
+
+    if start_seconds < 0.0 or end_seconds <= start_seconds:
+        raise ApiError(
+            status_code=422,
+            code="INVALID_CLIP_RANGE",
+            message="Highlight start must be >= 0 and end must be greater than start.",
+        )
+    if end_seconds > media.duration_seconds:
+        raise ApiError(
+            status_code=422,
+            code="INVALID_CLIP_RANGE",
+            message=(
+                f"Highlight end ({end_seconds:.2f}s) exceeds media duration "
+                f"({media.duration_seconds:.2f}s)."
+            ),
+        )
+
+    duration_seconds = round(end_seconds - start_seconds, 3)
+    if duration_seconds < 0.1:
+        raise ApiError(
+            status_code=422,
+            code="INVALID_CLIP_RANGE",
+            message="Clip duration must be at least 0.1 seconds.",
+        )
+
+    existing_active = db.scalar(
+        select(Clip).where(
+            Clip.workspace_id == workspace_id,
+            Clip.media_id == media.id,
+            Clip.highlight_candidate_id == highlight.id,
+            Clip.status.in_(ACTIVE_CLIP_STATUSES),
+        )
+    )
+    if existing_active is not None:
+        raise ApiError(
+            status_code=409,
+            code="CLIP_EXPORT_ALREADY_ACTIVE",
+            message="An export is already queued or rendering for this highlight.",
+            details={
+                "clip_id": str(existing_active.id),
+                "job_id": str(existing_active.render_job_id)
+                if existing_active.render_job_id
+                else None,
+            },
+        )
+
+    # Serialize concurrent export quota reservations on the workspace subscription row.
+    lock_workspace_subscription_for_update(db, workspace_id=workspace_id)
+    summary = resolve_workspace_entitlements(db, workspace_id=workspace_id)
+    max_height, apply_watermark = resolve_export_entitlements(summary, settings)
+    out_width, out_height = compute_export_dimensions(media.width, media.height, max_height)
+
+    now = utc_now()
+    job_id = uuid4()
+    clip_id = uuid4()
+    job = ProcessingJob(
+        id=job_id,
+        media_id=media.id,
+        workspace_id=workspace_id,
+        job_type=CLIP_EXPORT_JOB_TYPE,
+        state="queued",
+        progress=0,
+        created_at=now,
+    )
+    clip = Clip(
+        id=clip_id,
+        workspace_id=workspace_id,
+        media_id=media.id,
+        highlight_candidate_id=highlight.id,
+        render_job_id=job_id,
+        title=_derive_clip_title(
+            payload.title, media.title, highlight, start_seconds, end_seconds
+        ),
+        start_seconds=start_seconds,
+        end_seconds=end_seconds,
+        storage_key=None,
+        width=out_width,
+        height=out_height,
+        duration_seconds=duration_seconds,
+        status="queued",
+        error_message=None,
+        render_config_json={
+            "mode": "highlight_export",
+            "aspect_ratio": "source",
+            "source_width": media.width,
+            "source_height": media.height,
+            "width": out_width,
+            "height": out_height,
+            "resolution": f"{max_height}p",
+            "watermark": apply_watermark,
+            "watermark_text": (
+                settings.clip_export_watermark_text if apply_watermark else None
+            ),
+            "watermark_font_file": (
+                settings.clip_export_watermark_font_file if apply_watermark else None
+            ),
+            "has_audio": media.audio_codec is not None,
+            "crf": settings.clip_export_crf,
+            "preset": settings.clip_export_preset,
+            "audio_bitrate": settings.clip_export_audio_bitrate,
+            "highlight_rank": highlight.rank,
+            "highlight_score": highlight.score,
+            "plan_code": summary.plan_code,
+        },
+        created_at=now,
+        updated_at=now,
+    )
+    db.add(job)
+    try:
+        db.flush()
+        db.add(clip)
+        db.flush()
+        reserve_workspace_quota(
+            db,
+            workspace_id=workspace_id,
+            feature_key=CLIP_EXPORT_QUOTA_FEATURE,
+            amount=1,
+            idempotency_key=f"clip_export:reserve:{job_id}",
+            resource_type="clip_export",
+            resource_id=str(job_id),
+            metadata={
+                "clip_id": str(clip_id),
+                "media_id": str(media.id),
+                "highlight_candidate_id": str(highlight.id),
+            },
+        )
+    except ApiError:
+        db.rollback()
+        raise
+    except IntegrityError as exc:
+        db.rollback()
+        raise ApiError(
+            status_code=409,
+            code="CLIP_EXPORT_ALREADY_ACTIVE",
+            message="An export is already queued or rendering for this highlight.",
         ) from exc
 
     db.refresh(clip)

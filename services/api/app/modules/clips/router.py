@@ -10,6 +10,7 @@ from app.core.database import get_db
 from app.core.storage import StorageProvider
 from app.modules.clips.schemas import (
     ClipCreateRequest,
+    ClipExportRequest,
     ClipItem,
     ClipJobAccepted,
     PaginatedClipsResponse,
@@ -17,6 +18,7 @@ from app.modules.clips.schemas import (
 from app.modules.clips.service import (
     InvalidByteRangeError,
     create_clip_render_job,
+    create_highlight_export_job,
     get_workspace_clip,
     iter_file_range,
     list_workspace_clips,
@@ -48,6 +50,35 @@ def create_clip(
     settings: Settings = Depends(get_settings),
 ) -> ClipJobAccepted:
     clip, job = create_clip_render_job(
+        db=db,
+        settings=settings,
+        workspace_id=identity.workspace_id,
+        payload=payload,
+    )
+    return ClipJobAccepted(
+        clip=ClipItem.model_validate(clip),
+        job=JobStatus.model_validate(job),
+    )
+
+
+@router.post(
+    "/clips/export",
+    tags=["Clips"],
+    status_code=status.HTTP_202_ACCEPTED,
+    response_model=ClipJobAccepted,
+    summary="Export a ranked highlight as an MP4 clip",
+    description=(
+        "Reserves a monthly clip export, validates highlight bounds and plan entitlements, "
+        "and queues an aspect-preserving FFmpeg MP4 export job with optional watermark."
+    ),
+)
+def export_highlight_clip(
+    payload: ClipExportRequest,
+    identity: AuthContext = Depends(require_auth_context),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> ClipJobAccepted:
+    clip, job = create_highlight_export_job(
         db=db,
         settings=settings,
         workspace_id=identity.workspace_id,

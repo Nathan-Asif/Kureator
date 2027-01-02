@@ -3,7 +3,7 @@ import type { IconName } from "./icons";
 export const destinations = [
   { href: "/dashboard", label: "Home", icon: "home", description: "Overview of media and workflow activity." },
   { href: "/dashboard/library", label: "Library", icon: "library", description: "Upload and review your source recordings." },
-  { href: "/dashboard/clips", label: "Clips Studio", icon: "clips", description: "Clip review, caption controls, and export are planned." },
+  { href: "/dashboard/clips", label: "Clips Studio", icon: "clips", description: "Review exported highlight clips and download completed MP4 files." },
   { href: "/dashboard/ai-studio", label: "AI Studio", icon: "studio", description: "AI-assisted content planning is planned." },
   { href: "/dashboard/workflows", label: "Workflows", icon: "workflows", description: "Processing job status and workflow history will appear here when connected." },
   { href: "/dashboard/publishing", label: "Publishing", icon: "publishing", description: "Publishing drafts and scheduling are planned." },

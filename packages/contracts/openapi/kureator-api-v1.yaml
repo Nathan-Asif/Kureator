@@ -21,6 +21,7 @@ info:
       - `POST /api/v1/media/{media_id}/highlights/generate` (queue baseline highlight generation with processing-minute reservation)
       - `GET /api/v1/media/{media_id}/highlights/generation` (latest highlight generation job state)
       - `POST /api/v1/clips` (queue FFmpeg 9:16 vertical clip render job)
+      - `POST /api/v1/clips/export` (queue aspect-preserving highlight MP4 export with plan entitlements)
       - `GET /api/v1/clips` (workspace-scoped paginated clips)
       - `GET /api/v1/clips/{clip_id}` (clip metadata, status, and render config)
       - `GET /api/v1/clips/{clip_id}/download` (download rendered MP4)
@@ -564,6 +565,47 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+
+  /api/v1/clips/export:
+    post:
+      tags: [Clips]
+      summary: Export a ranked highlight as an MP4 clip
+      description: |
+        Implemented in M4-03. Validates highlight ownership and timestamps, reserves one
+        monthly clip export (`clip_exports_monthly`), applies the active plan's export
+        resolution and watermark entitlements (4K is capped to 1080p), and queues an
+        asynchronous aspect-preserving `clip.export` FFmpeg job.
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClipExportRequest"
+      responses:
+        "202":
+          description: Clip export job accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClipJobAccepted"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "402":
+          description: Monthly clip export quota exceeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
 
   /api/v1/clips:
     post:
@@ -1825,6 +1867,17 @@ components:
           type: [integer, "null"]
           minimum: 1
           maximum: 4
+
+    ClipExportRequest:
+      type: object
+      required: [highlight_candidate_id]
+      properties:
+        highlight_candidate_id:
+          type: string
+          format: uuid
+        title:
+          type: [string, "null"]
+          maxLength: 200
 
     ClipCreateRequest:
       type: object

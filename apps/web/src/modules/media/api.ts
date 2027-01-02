@@ -1,18 +1,21 @@
-import { apiRequest, uploadMultipart } from "@/lib/api-client";
+import { ApiClientError, apiRequest, getApiBaseUrl, uploadMultipart } from "@/lib/api-client";
 import type {
+  ClipExportAccepted,
+  ClipItem,
   HighlightGenerationState,
   JobStatus,
   MediaItem,
   MediaPage,
   MediaUploadRequest,
   MediaUploadResponse,
+  PaginatedClipsResponse,
   PaginatedHighlightsResponse,
   TranscriptionState,
   TranscriptItem,
 } from "./types";
 
-export function listMedia(page: number, signal: AbortSignal) {
-  return apiRequest<MediaPage>(`/media?page=${page}&page_size=20`, { signal, cache: "no-store" });
+export function listMedia(page: number, signal: AbortSignal, pageSize = 20) {
+  return apiRequest<MediaPage>(`/media?page=${page}&page_size=${pageSize}`, { signal, cache: "no-store" });
 }
 
 export function getMedia(id: string, signal: AbortSignal) {
@@ -59,6 +62,66 @@ export function listHighlights(mediaId: string, signal?: AbortSignal) {
     `/media/${encodeURIComponent(mediaId)}/highlights?page=1&page_size=50`,
     { signal, cache: "no-store" },
   );
+}
+
+export function exportHighlightClip(highlightCandidateId: string, title?: string) {
+  return apiRequest<ClipExportAccepted>("/clips/export", {
+    method: "POST",
+    body: JSON.stringify({
+      highlight_candidate_id: highlightCandidateId,
+      ...(title ? { title } : {}),
+    }),
+  });
+}
+
+export function listClips(
+  options: { mediaId?: string; page?: number; pageSize?: number } = {},
+  signal?: AbortSignal,
+) {
+  const page = options.page ?? 1;
+  const pageSize = options.pageSize ?? 50;
+  const mediaQuery = options.mediaId
+    ? `&media_id=${encodeURIComponent(options.mediaId)}`
+    : "";
+  return apiRequest<PaginatedClipsResponse>(
+    `/clips?page=${page}&page_size=${pageSize}${mediaQuery}`,
+    { signal, cache: "no-store" },
+  );
+}
+
+export function getClip(clipId: string, signal?: AbortSignal) {
+  return apiRequest<ClipItem>(`/clips/${encodeURIComponent(clipId)}`, {
+    signal,
+    cache: "no-store",
+  });
+}
+
+export async function downloadClipFile(clipId: string, suggestedName?: string): Promise<void> {
+  const response = await fetch(`${getApiBaseUrl()}/clips/${encodeURIComponent(clipId)}/download`, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    const detail = (body as { error?: { code?: string; message?: string } } | null)?.error;
+    throw new ApiClientError(response.status, {
+      code: detail?.code ?? `HTTP_${response.status}`,
+      message: detail?.message ?? "Could not download this clip.",
+    });
+  }
+  const blob = await response.blob();
+  const disposition = response.headers?.get?.("Content-Disposition") ?? "";
+  const match = /filename="?([^";]+)"?/i.exec(disposition);
+  const filename = (suggestedName || match?.[1] || `clip-${clipId}.mp4`).replace(/[^A-Za-z0-9._ -]+/g, "_");
+  if (typeof document === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return;
+  const objectUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = objectUrl;
+  anchor.download = filename.endsWith(".mp4") ? filename : `${filename}.mp4`;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
 }
 
 export function deleteMedia(id: string): Promise<void> {

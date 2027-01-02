@@ -791,6 +791,56 @@ def refund_workspace_quota(
     )
 
 
+def finalize_workspace_quota(
+    db: Session,
+    *,
+    workspace_id: UUID,
+    feature_key: str,
+    idempotency_key: str,
+    resource_type: str | None = None,
+    resource_id: str | None = None,
+    metadata: dict[str, Any] | None = None,
+) -> bool:
+    """Mark a reserved quota item as successfully finalized exactly once.
+
+    The reservation already incremented the monthly counter. Finalization records a
+    zero-delta ledger marker with its own idempotency key so retries never double-charge.
+    Returns True only for the first finalization.
+    """
+    definition = get_feature_definition(feature_key)
+    existing = db.execute(
+        select(UsageLedgerEvent).where(
+            UsageLedgerEvent.workspace_id == workspace_id,
+            UsageLedgerEvent.idempotency_key == idempotency_key,
+        )
+    ).scalar_one_or_none()
+    if existing is not None:
+        return False
+
+    sub, _ = resolve_workspace_subscription(db, workspace_id=workspace_id)
+    enriched_meta = dict(metadata or {})
+    enriched_meta.setdefault("kind", "finalize")
+    ledger_event = UsageLedgerEvent(
+        workspace_id=workspace_id,
+        subscription_id=sub.id,
+        metric_key=definition.key,
+        delta=0,
+        idempotency_key=idempotency_key,
+        resource_type=resource_type,
+        resource_id=resource_id,
+        metadata_json=enriched_meta,
+        created_at=utc_now(),
+    )
+    try:
+        with db.begin_nested():
+            db.add(ledger_event)
+            db.flush()
+    except IntegrityError:
+        return False
+    db.commit()
+    return True
+
+
 def record_media_storage_delta(
     db: Session,
     *,

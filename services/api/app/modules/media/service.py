@@ -26,10 +26,13 @@ from app.modules.media.ffprobe import (
     MediaInspectionError,
     probe_video,
 )
+from app.modules.clips.models import Clip
 from app.modules.media.models import Media, ProcessingJob, utc_now
 
 TRANSCRIBE_JOB_TYPE = "media.transcribe"
 HIGHLIGHT_GENERATION_JOB_TYPE = "media.generate_highlights"
+CLIP_RENDER_JOB_TYPE = "clip.render"
+CLIP_EXPORT_JOB_TYPE = "clip.export"
 
 
 def _derive_title(raw_title: str | None, sanitized_filename: str) -> str:
@@ -303,34 +306,71 @@ def delete_workspace_media(
             message="The requested media asset was not found in this workspace.",
         )
 
-    # Release any processing-minute reservation held by active transcription or highlight jobs.
+    # Capture related clip output keys so their files can be removed after the DB commit.
+    related_clips = [
+        item
+        for item in db.scalars(
+            select(Clip).where(
+                Clip.media_id == media.id,
+                Clip.workspace_id == workspace_id,
+            )
+        ).all()
+        if isinstance(item, Clip)
+    ]
+    clip_storage_keys = [clip.storage_key for clip in related_clips if clip.storage_key]
+
+    # Release reservations held by active processing, highlight, or clip export jobs.
     active_jobs = list(
         db.scalars(
             select(ProcessingJob).where(
                 ProcessingJob.media_id == media.id,
                 ProcessingJob.job_type.in_(
-                    (TRANSCRIBE_JOB_TYPE, HIGHLIGHT_GENERATION_JOB_TYPE)
+                    (
+                        TRANSCRIBE_JOB_TYPE,
+                        HIGHLIGHT_GENERATION_JOB_TYPE,
+                        CLIP_RENDER_JOB_TYPE,
+                        CLIP_EXPORT_JOB_TYPE,
+                    )
                 ),
                 ProcessingJob.state.in_(("queued", "running")),
             )
         ).all()
     )
     for active_job in active_jobs:
-        idem_prefix = (
-            "transcription:refund"
-            if active_job.job_type == TRANSCRIBE_JOB_TYPE
-            else "highlights:refund"
-        )
-        refund_workspace_quota(
-            db,
-            workspace_id=workspace_id,
-            feature_key="processing_minutes_monthly",
-            amount=estimate_processing_minutes(media.duration_seconds),
-            idempotency_key=f"{idem_prefix}:{active_job.id}",
-            resource_type="processing_job",
-            resource_id=str(active_job.id),
-            metadata={"reason": "media_deleted"},
-        )
+        if active_job.job_type == TRANSCRIBE_JOB_TYPE:
+            refund_workspace_quota(
+                db,
+                workspace_id=workspace_id,
+                feature_key="processing_minutes_monthly",
+                amount=estimate_processing_minutes(media.duration_seconds),
+                idempotency_key=f"transcription:refund:{active_job.id}",
+                resource_type="processing_job",
+                resource_id=str(active_job.id),
+                metadata={"reason": "media_deleted"},
+            )
+        elif active_job.job_type == HIGHLIGHT_GENERATION_JOB_TYPE:
+            refund_workspace_quota(
+                db,
+                workspace_id=workspace_id,
+                feature_key="processing_minutes_monthly",
+                amount=estimate_processing_minutes(media.duration_seconds),
+                idempotency_key=f"highlights:refund:{active_job.id}",
+                resource_type="processing_job",
+                resource_id=str(active_job.id),
+                metadata={"reason": "media_deleted"},
+            )
+        elif active_job.job_type == CLIP_EXPORT_JOB_TYPE:
+            # Only active (unfinalized) exports are refunded. Completed exports stay charged.
+            refund_workspace_quota(
+                db,
+                workspace_id=workspace_id,
+                feature_key="clip_exports_monthly",
+                amount=1,
+                idempotency_key=f"clip_export:refund:{active_job.id}",
+                resource_type="clip_export",
+                resource_id=str(active_job.id),
+                metadata={"reason": "media_deleted"},
+            )
         active_job.state = "cancelled"
         active_job.error_message = "Media asset was deleted."
         active_job.completed_at = utc_now()
@@ -357,3 +397,8 @@ def delete_workspace_media(
         storage.delete(storage_key)
     except Exception:
         pass
+    for clip_key in clip_storage_keys:
+        try:
+            storage.delete(clip_key)
+        except Exception:
+            pass

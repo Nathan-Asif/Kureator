@@ -19,6 +19,11 @@ class ClipCaptionConfig(BaseModel):
     max_lines: int | None = Field(default=None, ge=1, le=4)
 
 
+class ClipExportRequest(BaseModel):
+    highlight_candidate_id: UUID
+    title: str | None = Field(default=None, max_length=200)
+
+
 class ClipCreateRequest(BaseModel):
     media_id: UUID
     highlight_candidate_id: UUID | None = None

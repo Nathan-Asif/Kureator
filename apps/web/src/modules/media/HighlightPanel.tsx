@@ -4,12 +4,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Badge, Card } from "@/components/ui";
 import { ApiClientError } from "@/lib/api-client";
 import {
+  downloadClipFile,
+  exportHighlightClip,
   getHighlightGeneration,
+  listClips,
   listHighlights,
   startHighlightGeneration,
 } from "./api";
 import { formatDuration, formatTimestamp, statusLabel } from "./format";
-import type { HighlightCandidateItem, HighlightGenerationState } from "./types";
+import type {
+  ClipItem,
+  HighlightCandidateItem,
+  HighlightGenerationState,
+} from "./types";
 
 const POLL_INTERVAL_MS = 2000;
 
@@ -21,9 +28,28 @@ function isAlreadyActiveError(error: unknown): boolean {
   return error instanceof ApiClientError && error.detail.code === "JOB_ALREADY_ACTIVE";
 }
 
+function isExportActiveError(error: unknown): boolean {
+  return error instanceof ApiClientError && error.detail.code === "CLIP_EXPORT_ALREADY_ACTIVE";
+}
+
+function isQuotaError(error: unknown): boolean {
+  return (
+    error instanceof ApiClientError &&
+    (error.detail.code === "QUOTA_EXCEEDED" || error.statusCode === 402)
+  );
+}
+
 function scoringMethodLabel(method: string): string {
   if (method.startsWith("baseline_heuristic")) return "Baseline heuristic";
   return method;
+}
+
+function clipStatusLabel(status: string): string {
+  if (status === "queued") return "Queued";
+  if (status === "rendering") return "Rendering";
+  if (status === "ready") return "Completed";
+  if (status === "failed") return "Failed";
+  return status;
 }
 
 function progressLabel(progress: number, state?: string | null): string {
@@ -41,23 +67,36 @@ export function HighlightPanel({
 }) {
   const [state, setState] = useState<HighlightGenerationState | null>(null);
   const [candidates, setCandidates] = useState<HighlightCandidateItem[]>([]);
+  const [clips, setClips] = useState<ClipItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
+  const [exportingId, setExportingId] = useState<string | null>(null);
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const startingRef = useRef(false);
+  const exportingRef = useRef(false);
 
   const load = useCallback(
     async (signal?: AbortSignal) => {
       try {
-        const [nextState, nextHighlights] = await Promise.all([
+        const clipsRequest =
+          typeof listClips === "function"
+            ? listClips({ mediaId }, signal)
+            : Promise.resolve({
+                items: [] as ClipItem[],
+                pagination: { page: 1, page_size: 50, total_items: 0, total_pages: 0 },
+              });
+        const [nextState, nextHighlights, nextClips] = await Promise.all([
           getHighlightGeneration(mediaId, signal),
           listHighlights(mediaId, signal),
+          clipsRequest,
         ]);
         if (!signal?.aborted) {
           setState(nextState);
           setCandidates(nextHighlights.items);
+          setClips(nextClips.items);
           setLoadError(null);
         }
       } catch (error) {
@@ -82,14 +121,17 @@ export function HighlightPanel({
     Boolean(state?.active) ||
     state?.job?.state === "queued" ||
     state?.job?.state === "running";
+  const anyClipActive = clips.some(
+    (clip) => clip.status === "queued" || clip.status === "rendering",
+  );
 
   useEffect(() => {
-    if (!active) return;
+    if (!active && !anyClipActive) return;
     const timer = setInterval(() => {
       void load();
     }, POLL_INTERVAL_MS);
     return () => clearInterval(timer);
-  }, [active, load]);
+  }, [active, anyClipActive, load]);
 
   async function handleGenerate() {
     if (startingRef.current) return;
@@ -108,6 +150,44 @@ export function HighlightPanel({
     } finally {
       startingRef.current = false;
       setStarting(false);
+    }
+  }
+
+  async function handleExport(highlightId: string) {
+    if (exportingRef.current) return;
+    exportingRef.current = true;
+    setExportingId(highlightId);
+    setActionError(null);
+    try {
+      await exportHighlightClip(highlightId);
+      setAttempt((previous) => previous + 1);
+    } catch (error) {
+      if (isExportActiveError(error)) {
+        setAttempt((previous) => previous + 1);
+      } else if (isQuotaError(error)) {
+        setActionError(
+          `Export quota reached: ${errorMessage(error, "Monthly clip export limit exceeded.")} ` +
+            "Upgrade your plan or wait for the next billing period.",
+        );
+      } else {
+        setActionError(errorMessage(error, "Could not start clip export."));
+      }
+    } finally {
+      exportingRef.current = false;
+      setExportingId(null);
+    }
+  }
+
+  async function handleDownload(clip: ClipItem) {
+    if (downloadingId) return;
+    setDownloadingId(clip.id);
+    setActionError(null);
+    try {
+      await downloadClipFile(clip.id, clip.title);
+    } catch (error) {
+      setActionError(errorMessage(error, "Could not download this clip."));
+    } finally {
+      setDownloadingId(null);
     }
   }
 
@@ -202,29 +282,96 @@ export function HighlightPanel({
                 predictions.
               </p>
               <ol className="space-y-3" aria-label="Ranked highlight suggestions">
-                {candidates.map((item) => (
-                  <li
-                    key={item.id}
-                    className="space-y-2 border-t border-[var(--border)] pt-3"
-                  >
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge>#{item.rank}</Badge>
-                      <span className="font-mono text-sm text-[var(--muted)]">
-                        {formatTimestamp(item.start_seconds)} – {formatTimestamp(item.end_seconds)}
-                      </span>
-                      <span className="text-sm text-[var(--muted)]">
-                        {formatDuration(item.end_seconds - item.start_seconds)}
-                      </span>
-                      <span className="text-sm font-medium">
-                        Score {item.score.toFixed(2)}
-                      </span>
-                      <span className="text-xs text-[var(--muted)]">
-                        {scoringMethodLabel(item.scoring_method)}
-                      </span>
-                    </div>
-                    <p className="break-words text-sm">{item.explanation}</p>
-                  </li>
-                ))}
+                {candidates.map((item) => {
+                  const clip =
+                    clips.find((entry) => entry.highlight_candidate_id === item.id) ?? null;
+                  const clipActive =
+                    clip?.status === "queued" || clip?.status === "rendering";
+                  const isExporting = exportingId === item.id;
+                  const exportDisabled =
+                    !mediaReady ||
+                    Boolean(clipActive) ||
+                    isExporting ||
+                    exportingId !== null;
+                  return (
+                    <li
+                      key={item.id}
+                      className="space-y-2 border-t border-[var(--border)] pt-3"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge>#{item.rank}</Badge>
+                        <span className="font-mono text-sm text-[var(--muted)]">
+                          {formatTimestamp(item.start_seconds)} – {formatTimestamp(item.end_seconds)}
+                        </span>
+                        <span className="text-sm text-[var(--muted)]">
+                          {formatDuration(item.end_seconds - item.start_seconds)}
+                        </span>
+                        <span className="text-sm font-medium">
+                          Score {item.score.toFixed(2)}
+                        </span>
+                        <span className="text-xs text-[var(--muted)]">
+                          {scoringMethodLabel(item.scoring_method)}
+                        </span>
+                      </div>
+                      <p className="break-words text-sm">{item.explanation}</p>
+                      {clip && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge>{clipStatusLabel(clip.status)}</Badge>
+                          {clip.status === "ready" && (
+                            <button
+                              className="button button-secondary disabled:opacity-50"
+                              type="button"
+                              disabled={downloadingId !== null}
+                              onClick={() => handleDownload(clip)}
+                            >
+                              {downloadingId === clip.id ? "Downloading…" : "Download MP4"}
+                            </button>
+                          )}
+                          {clip.status !== "ready" && (
+                            <button
+                              className="button button-secondary disabled:opacity-50"
+                              type="button"
+                              disabled={exportDisabled}
+                              onClick={() => handleExport(item.id)}
+                            >
+                              {clipActive
+                                ? `${clipStatusLabel(clip.status)}…`
+                                : isExporting
+                                  ? "Starting…"
+                                  : clip.status === "failed"
+                                    ? "Retry Export"
+                                    : "Export Clip"}
+                            </button>
+                          )}
+                          {clipActive && (
+                            <span role="status" className="text-sm text-[var(--muted)]">
+                              {clip.status === "queued"
+                                ? "Export queued for background rendering."
+                                : "Rendering MP4 export…"}
+                            </span>
+                          )}
+                          {clip.status === "failed" && clip.error_message && (
+                            <p role="alert" className="w-full text-sm text-[var(--muted)]">
+                              {clip.error_message}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                      {!clip && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            className="button button-secondary disabled:opacity-50"
+                            type="button"
+                            disabled={exportDisabled}
+                            onClick={() => handleExport(item.id)}
+                          >
+                            {isExporting ? "Starting…" : "Export Clip"}
+                          </button>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
               </ol>
             </>
           )}

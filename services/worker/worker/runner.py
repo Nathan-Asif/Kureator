@@ -15,6 +15,9 @@ from worker.tasks.generate_highlights import (  # noqa: E402
     HIGHLIGHT_JOB_TYPE,
     process_generate_highlights_job,
 )
+from worker.tasks.export_clip import (  # noqa: E402
+    process_clip_export_job,
+)
 from worker.tasks.render_clip import (  # noqa: E402
     CLIP_RENDER_JOB_TYPE,
     process_clip_render_job,
@@ -30,11 +33,13 @@ from worker.tasks.transcribe_media import (  # noqa: E402
 )
 
 logger = logging.getLogger("kureator.worker")
+CLIP_EXPORT_JOB_TYPE = "clip.export"
 SUPPORTED_WORKER_JOB_TYPES = (
     TRANSCRIBE_ONLY_JOB_TYPE,
     HIGHLIGHT_JOB_TYPE,
     TRANSCRIBE_HIGHLIGHT_JOB_TYPE,
     CLIP_RENDER_JOB_TYPE,
+    CLIP_EXPORT_JOB_TYPE,
 )
 
 
@@ -53,6 +58,13 @@ def run_once(model_manager: WhisperModelManager | None = None) -> bool:
         logger.info("Claimed job %s (%s) for media %s", job.id, job.job_type, job.media_id)
         if job.job_type == CLIP_RENDER_JOB_TYPE:
             process_clip_render_job(
+                db=db,
+                job=job,
+                storage=storage,
+                settings=settings,
+            )
+        elif job.job_type == CLIP_EXPORT_JOB_TYPE:
+            process_clip_export_job(
                 db=db,
                 job=job,
                 storage=storage,

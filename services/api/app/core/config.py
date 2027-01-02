@@ -45,6 +45,14 @@ class Settings(BaseSettings):
     clip_caption_max_chars_per_line: int = 28
     clip_caption_max_lines: int = 2
 
+    # Highlight highlight-export (M4-03): aspect-preserving MP4 with optional watermark
+    clip_export_crf: int = 20
+    clip_export_preset: str = "medium"
+    clip_export_audio_bitrate: str = "128k"
+    clip_export_watermark_text: str = "Kureator"
+    clip_export_watermark_font_file: str | None = None
+    clip_export_max_resolution_height: int = 1080
+
     # Faster-Whisper transcription settings (M2-01, M4-01)
     transcription_extract_audio: bool = True
     whisper_model_size: str = "base"
@@ -125,6 +133,7 @@ class Settings(BaseSettings):
         "auth_cookie_domain",
         "stripe_secret_key",
         "stripe_webhook_secret",
+        "clip_export_watermark_font_file",
         mode="before",
     )
     @classmethod
